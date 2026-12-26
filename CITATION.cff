@@ -1,6 +1,6 @@
-# 업데이트: 2026-12-26 18:25 KST
+# 업데이트: 2026-12-26 19:10 KST
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771; the v1.3.0 Version DOI will be assigned at Release v1.3.0) and the two prior papers it builds on."
+message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771; v1.3.0 Version DOI 10.5281/zenodo.25652888) and the two prior papers it builds on."
 type: software
 title: "Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis"
 abstract: >-
@@ -50,6 +50,7 @@ abstract: >-
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
+    orcid: "https://orcid.org/0009-0007-7658-6561"
 version: "1.3.0"
 date-released: 2026-12-26
 license: CC-BY-4.0
@@ -73,11 +74,14 @@ keywords:
   - Trx2 bridge
   - Claude Conjecture 292
   - 14q22.1
-doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.2.0 Version DOI: 10.5281/zenodo.25650617; v1.0.0 Version DOI: 10.5281/zenodo.25649771; v1.3.0 Version DOI to be assigned at Release v1.3.0
+doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.3.0 Version DOI: 10.5281/zenodo.25652888; v1.2.0 Version DOI: 10.5281/zenodo.25650617; v1.0.0 Version DOI: 10.5281/zenodo.25649771
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25649770"
     description: "Concept DOI (Paper 3 series, always latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25652888"
+    description: "Version DOI of v1.3.0"
   - type: doi
     value: "10.5281/zenodo.25650617"
     description: "Version DOI of v1.2.0"
@@ -91,6 +95,7 @@ references:
     authors:
       - name: "Gilboda (@gilboda1), Ph.D."
         alias: gilboda1
+        orcid: "https://orcid.org/0009-0007-7658-6561"
     date-released: 2026-12-26
     version: "1.3.0"
     doi: "10.5281/zenodo.25646247"
@@ -101,6 +106,7 @@ references:
     authors:
       - name: "Gilboda (@gilboda1), Ph.D."
         alias: gilboda1
+        orcid: "https://orcid.org/0009-0007-7658-6561"
     date-released: 2026-12-26
     version: "1.0.0"
     doi: "10.5281/zenodo.25647942"

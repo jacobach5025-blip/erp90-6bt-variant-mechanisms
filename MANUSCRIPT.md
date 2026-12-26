@@ -1,13 +1,13 @@
 # Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis
 
-**Author:** Gilboda (@gilboda1), Ph.D.  
+**Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)  
 **Affiliation:** Independent researcher (open-science computational study)  
-**Version:** 1.3.0 · **업데이트: 2026-12-26 18:25 KST**  
+**Version:** 1.3.0 · **업데이트: 2026-12-26 19:10 KST**  
 **Preprint status:** Not peer reviewed; computational reanalysis of public data and AlphaFold Server models, no new wet-lab experiments  
 **Series (prior work):**  
 - Paper 1 — Gilboda (@gilboda1), Ph.D. *ERFAD–ERp90–FAD–NADPH holo complex at Claude Conjecture #292*, v1.3.0, Zenodo. **DOI: 10.5281/zenodo.25646247** (Concept DOI: 10.5281/zenodo.25646246)  
 - Paper 2 — Gilboda (@gilboda1), Ph.D. *Genetic Dissection of the 14q22.1 (TXNDC16–ERO1A) Locus for Human 6-Bromotryptophan*, v1.0.0, Zenodo. **DOI: 10.5281/zenodo.25647942** (Concept DOI: 10.5281/zenodo.25647941)  
-**This record (Paper 3):** Concept DOI **10.5281/zenodo.25649770** (always-latest / series citation); v1.2.0 Version DOI **10.5281/zenodo.25650617**; v1.0.0 Version DOI **10.5281/zenodo.25649771**; the v1.3.0 Version DOI will be assigned when Release v1.3.0 is published  
+**This record (Paper 3):** Concept DOI **10.5281/zenodo.25649770** (always-latest / series citation); v1.2.0 Version DOI **10.5281/zenodo.25650617**; v1.0.0 Version DOI **10.5281/zenodo.25649771**; v1.3.0 Version DOI **10.5281/zenodo.25652888**  
 **Repository package:** `publish/erp90-6bt-variant-mechanisms/` · **Licence:** manuscript, tables and figures CC BY 4.0; code MIT  
 **AlphaFold Server Output Terms of Use:** this information is subject to AlphaFold Server Output Terms of Use found at <https://alphafoldserver.com/output-terms> (full text in `terms_of_use.md`; non-commercial academic open publication only).
 
@@ -562,11 +562,11 @@ Terms of Use (`terms_of_use.md`).
 | Item | Value |
 |---|---|
 | Title | Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis |
-| Author | Gilboda (@gilboda1), Ph.D. |
+| Author | Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561) |
 | Version | 1.3.0 |
-| **업데이트** | **2026-12-26 18:25 KST** |
+| **업데이트** | **2026-12-26 19:10 KST** |
 | Data timestamp | 2026-12-26 14:25–15:45 KST (structure + DB; WT models); A180G AF3 run (seed 1356536054) downloaded 2026-12-26 15:43 KST; D564G and T186P AF3 runs (seed 1356536054) received 2026-12-26 (KST); v1.3.0 paradox data 17:15–17:45 KST (GTEx Portal API v2; eQTL Catalogue r8; 1000G phased); data cut-off 2026-12-26 |
-| Series | Paper 1: 10.5281/zenodo.25646247 (v1.3.0; Concept 10.5281/zenodo.25646246) · Paper 2: 10.5281/zenodo.25647942 (v1.0.0; Concept 10.5281/zenodo.25647941) · Paper 3: Concept DOI 10.5281/zenodo.25649770 (v1.2.0 version DOI 10.5281/zenodo.25650617; v1.0.0 version DOI 10.5281/zenodo.25649771; v1.3.0 version DOI to be issued at Release v1.3.0) |
+| Series | Paper 1: 10.5281/zenodo.25646247 (v1.3.0; Concept 10.5281/zenodo.25646246) · Paper 2: 10.5281/zenodo.25647942 (v1.0.0; Concept 10.5281/zenodo.25647941) · Paper 3: Concept DOI 10.5281/zenodo.25649770 (v1.2.0 version DOI 10.5281/zenodo.25650617; v1.0.0 version DOI 10.5281/zenodo.25649771; v1.3.0 version DOI 10.5281/zenodo.25652888) |
 | Licence | Manuscript, tables, figures: CC BY 4.0 · Code: MIT · AlphaFold Server output: AlphaFold Server Output Terms of Use |
 | Status | Computational preprint — not peer reviewed; no wet-lab data; not medical advice |
 
@@ -579,4 +579,6 @@ Terms of Use (`terms_of_use.md`).
 | 2026-12-26 17:30 KST | **v1.2.0** | **20-model AF3 trio (same seed 1356536054): WT 5 + A180G 5 + D564G 5 + T186P 5.** New §3.12 integrated (3.12.1 A180G unchanged; 3.12.2 D564G: pLDDT 537 CA 86.04 → 82.12, Δ −3.92 ± 0.20; Tyr533 OH–537 2.54 → 3.41 Å vs OD1/OD2-removed control 3.27 Å and backbone-only control 4.78 Å; turn 534–544 Cα RMSD 0.554 ± 0.024 Å, 537 Cα 1.39 ± 0.07 Å; 3.12.3 T186P: IUPAC φ159 −99.1 → −78.3°, ψ159 −37.1 → −23.4°, ψ158 −21.7 → −51.4°; turn 155–163 RMSD 0.186 ± 0.035 Å, 159 Cα 0.40 ± 0.05 Å; pLDDT unchanged; 3.12.4 20-model summary, Figure 4, WT within-run nulls, honest limits), Tables 13–16, new `scripts/analyze_af3_trio.py` + `results/af3_trio_comparison.json/.csv`, `af3_trio_summary.csv`, `af3_trio_twenty_models.csv`, `figures/fig4_af3_trio_fingerprints.png`; official DOI (Concept 10.5281/zenodo.25649770; v1.0.0 Version DOI 10.5281/zenodo.25649771) replacing the placeholder; CITATION.cff 1.2.0; verified_numbers.json v1.2.0 | [calc], [inference], [unverified] |
 | 2026-12-26 18:25 KST | **v1.3.0** | **§3.13 The "3.7× paradox" stress-test and the Trx2 bridge (new; §2.6 methods).** Same variant rs113569986: INTERVAL whole blood −0.6446 vs GTEx v10 whole blood −0.1840 ± 0.0400 (3.5× smaller, z = 9.56, p = 1.2×10⁻²¹) → slope 1.319 ± 0.330, full-loss prediction −1.319 ± 0.330 SD, A180G 0.68× (z = +1.25, p = 0.21); two-eQTL slope heterogeneity 0.377 vs 0.959 (z = 5.62, p = 1.95×10⁻⁸, I² = 96.8 %, random-effects 0.663 ± 0.291); tissue d50 0.95–2.82 SD with GTEx-v10 tissue eQTLs → obs/pred 0.56–1.26 (all \|z\| ≤ 1.21, p ≥ 0.23; INTERVAL whole blood 2.52× z = −8.01 only); random-effects z = −0.96 (p = 0.34); within-cohort ratio A180G/rs113569986 3.71 (3.04–4.52; Q = 1.4, p = 0.50) replicated across CLSA/GCKD/Yang; A180G–T186P independence r² = 0.00010, 0/5,180 co-occurring haplotypes, conditional z = −5.12; rs113569986 negative in all 45 significant GTEx v10 tissues, E486K = GTEx whole-blood eQTL haplotype (rs117748435, D′ = 1); Trx2 sole Trx1–Trx3 core bridge (Trx1–Trx2 1,334 ± 13, Trx2–Trx3 1,053 ± 25 Å², Trx1–Trx3 0/20; Trx2 vs Trx5: conservation 52.5 % vs 35.7 %, WT RMSD 0.213 vs 0.416 Å, disulfide C189–C199 vs none, ERFAD BSA 183 ± 165 vs 799 ± 15 Å²); H1–H4 re-adjudication (H2 leading, H1 possible but necessity weakened, H3 partial, H4 unsupported); Tables 17–21, Figure 5, `scripts/paradox/` (11 scripts + build_paradox_summary.py), `results/paradox_summary.json`, `results/paradox_*.csv`; v1.2.0 Version DOI 10.5281/zenodo.25650617, CITATION.cff 1.3.0, NOTICE/README live-state wording corrected, verified_numbers.json v1.3.0 | [DB], [calc], [inference], [unverified] |
 
-*업데이트: 2026-12-26 18:25 KST*
+| 2026-12-26 19:10 KST | **v1.3.0 (metadata update)** | **Official v1.3.0 Version DOI 10.5281/zenodo.25652888 recorded** (Concept DOI 10.5281/zenodo.25649770 unchanged; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771); author ORCID **0009-0007-7658-6561** added to the author line; no scientific number, table, figure or script changed. | [metadata] |
+
+*업데이트: 2026-12-26 19:10 KST*

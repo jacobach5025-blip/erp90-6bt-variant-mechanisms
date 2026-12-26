@@ -1,6 +1,8 @@
 # NOTICE — attribution, source-data terms and licence scope
 
-**Version 1.3.0 · 업데이트: 2026-12-26 18:25 KST**
+**Version 1.3.0 · 업데이트: 2026-12-26 19:10 KST**
+
+> **Metadata update (2026-12-26 19:10 KST):** the assigned **v1.3.0 Version DOI is `10.5281/zenodo.25652888`** (Concept DOI `10.5281/zenodo.25649770`); author ORCID `0009-0007-7658-6561` added to `CITATION.cff`/`README.md`/`MANUSCRIPT.md`. No scientific content changed.
 
 > v1.3.0 (2026-12-26 18:25 KST) adds the **"3.7× paradox" stress test and the Trx2 bridge** — `MANUSCRIPT.md` §3.13 (Tables 17–21, Figure 5), §2.6 methods, `scripts/paradox/` (11 analysis scripts + `build_paradox_summary.py`), `results/paradox_summary.json`, `results/paradox_tissue_models.csv` / `paradox_ratios.csv` / `paradox_ld_phased.csv` / `paradox_slopes.csv`, `figures/fig5_paradox_falsification.png`; new public data sources GTEx Portal API v2 (v8/v10), eQTL Catalogue r8 (QTS000015, GTEx v10) and 1000 Genomes 30× phased VCF; records the assigned v1.2.0 Version DOI `10.5281/zenodo.25650617` and corrects the package-status wording to the live record.
 >
@@ -12,11 +14,11 @@
 
 This repository is the GitHub/Zenodo record of a **computational preprint package** (Paper 3 in the ERFAD–ERp90 /
 6-BT series) dissecting the mechanism of four `TXNDC16` (ERp90) 6-bromotryptophan GWAS signals, prepared on
-2026-12-26 (KST). **Live record:** v1.0.0 (Version DOI `10.5281/zenodo.25649771`) and v1.2.0 (Version DOI
-`10.5281/zenodo.25650617`, issued with Release v1.2.0) are published on GitHub
+2026-12-26 (KST). **Live record:** v1.0.0 (Version DOI `10.5281/zenodo.25649771`), v1.2.0 (Version DOI
+`10.5281/zenodo.25650617`, issued with Release v1.2.0) and v1.3.0 (Version DOI `10.5281/zenodo.25652888`,
+issued with Release v1.3.0) are published on GitHub
 (`jacobach5025-blip/erp90-6bt-variant-mechanisms`) and Zenodo; the Paper 3 **Concept DOI is
-`10.5281/zenodo.25649770`**. The present **v1.3.0 is prepared locally** and the Release v1.3.0 is to be published
-after review; the v1.3.0 Version DOI will be assigned at that Release.
+`10.5281/zenodo.25649770`**.
 
 ## 2. Licences
 
@@ -78,6 +80,6 @@ This work builds on and extends:
 
 ## 6. Contact / citation
 
-Use `CITATION.cff` and the BibTeX entry in `README.md`. Paper 3 Concept DOI: `10.5281/zenodo.25649770` (v1.2.0 Version DOI
-`10.5281/zenodo.25650617`; v1.0.0 Version DOI `10.5281/zenodo.25649771`; the v1.3.0 Version DOI is assigned at Release
-v1.3.0).
+Use `CITATION.cff` and the BibTeX entry in `README.md`. Paper 3 Concept DOI: `10.5281/zenodo.25649770` (v1.3.0 Version DOI
+`10.5281/zenodo.25652888`; v1.2.0 Version DOI `10.5281/zenodo.25650617`; v1.0.0 Version DOI `10.5281/zenodo.25649771`).
+Author ORCID: `0009-0007-7658-6561` (<https://orcid.org/0009-0007-7658-6561>).
