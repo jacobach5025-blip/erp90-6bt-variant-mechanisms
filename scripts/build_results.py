@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DB = RES / "db"
 
-UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-26 17:30 KST"
-VERSION = "1.2.0"
+UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-26 18:25 KST"
+VERSION = "1.3.0"
 
 # ------------------------------------------------------------------ load
 SA = json.loads((RES / "structure_analysis.json").read_text())
@@ -42,6 +42,8 @@ AF3_A180G_PATH = RES / "af3_a180g_comparison.json"
 AF3_A180G = json.loads(AF3_A180G_PATH.read_text()) if AF3_A180G_PATH.exists() else None
 AF3_TRIO_PATH = RES / "af3_trio_comparison.json"
 AF3_TRIO = json.loads(AF3_TRIO_PATH.read_text()) if AF3_TRIO_PATH.exists() else None
+PARADOX_PATH = RES / "paradox_summary.json"
+PARADOX = json.loads(PARADOX_PATH.read_text()) if PARADOX_PATH.exists() else None
 
 VEP = json.loads((DB / "vep_predictors_key_variants.json").read_text())
 GNO = json.loads((DB / "gnomad_key_variants.json").read_text())
@@ -228,8 +230,9 @@ VN = {
             "paper2_version": "v1.0.0",
             "paper3_concept_doi": "10.5281/zenodo.25649770",
             "paper3_version_doi_v1_0_0": "10.5281/zenodo.25649771",
+            "paper3_version_doi_v1_2_0": "10.5281/zenodo.25650617",
+            "paper3_version_doi_v1_3_0": "to be issued at Release v1.3.0 (local-only at 2026-12-26)",
             "paper3_doi": "10.5281/zenodo.25649770",
-            "paper3_version_doi_v1_2_0": "to be issued at Release v1.2.0 (not yet published at 2026-12-26)",
         },
         "grade_legend": {"DB확인": "public DB/API raw response", "자체분석": "direct calculation on coordinates/MSA",
                          "문헌확인": "paper/abstract", "추론": "interpretation", "미확인": "not verified"},
@@ -283,6 +286,7 @@ VN = {
         "dosage_slope_6BT_per_expression_SD": round(0.243 / 0.645, 3),
         "expected_single_allele_loss_SD": [-0.4, -0.2],
         "observed_excess_vs_eQTL": {"A180G": "3.7x", "T186P": "3.7x", "D564G": "1.7x", "E486K": "1.2x"},
+        "paradox_stress_test_v1_3_0": "see VN['paradox'] (MANUSCRIPT §3.13, Figure 5): the 3.7x excess holds only under the INTERVAL whole-blood eQTL anchor (slope 0.377); GTEx v10 whole blood 3.5x smaller (z=9.56), tissue d50 obs/pred 0.56-1.26, random-effects z=-0.96",
         "gtex_v10_note": "rs113569986 multi-tissue NES -0.20 to -0.52; A180G whole blood P=0.71, tibial artery P=1.6e-5 NES +0.29",
         "METSIM_lead_p": "6.8e-100",
     },
@@ -390,6 +394,8 @@ with open(RES / "verified_numbers.json", "w") as fh:
                 for tag in ("WT", "A180G", "D564G", "T186P")
             },
         }
+    if PARADOX is not None:
+        VN["paradox"] = PARADOX
     json.dump(VN, fh, ensure_ascii=False, indent=1)
 
 # ------------------------------------------------------------------ 9. summary_tables.md
@@ -783,6 +789,98 @@ if AF3_TRIO is not None:
                  "ERFAD–ERp90 ipTM 0.78–0.80 and FAD(N5)–NADPH(C4N) 4.66–4.95 Å: the holo complex fold and catalytic "
                  "geometry are unchanged by all three substitutions. Honest limitation (repeated): AF3 gives static geometry "
                  "and confidence only — ΔΔG, stability and ERAD (M1) are not measured.\n")
+
+if PARADOX is not None:
+    PX = PARADOX
+    sl = PX["slope"]
+    lines.append("\n## Table 16. v1.3.0 §3.13 paradox stress-test — slope(s), eQTL source, hypothesis tests [자체분석·DB확인]\n")
+    a1 = sl["rs113569986_INTERVAL_whole_blood"]
+    a2 = sl["rs7155490_E486K_INTERVAL_whole_blood"]
+    g = sl["GTEx_v10_whole_blood_slope_rs113569986"]
+    lines.append(md_table(
+        ["eQTL variant (source)", "eQTL β (SE)", "6-BT β CLSA (SE)", "slope (SE)", "95% CI"],
+        [["rs113569986 A (INTERVAL whole blood)", f"{a1['eQTL_beta']} ({a1['eQTL_se']})", f"{a1['gwas_beta_CLSA']} ({a1['gwas_se_CLSA']})",
+          f"{a1['slope']} ({a1['se']})", f"{a1['ci95_delta'][0]}–{a1['ci95_delta'][1]} (bootstrap {a1['ci95_bootstrap_20000'][0]}–{a1['ci95_bootstrap_20000'][1]})"],
+         ["rs7155490 T / E486K (INTERVAL whole blood)", f"{a2['eQTL_beta']} ({a2['eQTL_se']})", f"{a2['gwas_beta_CLSA']} ({a2['gwas_se_CLSA']})",
+          f"{a2['slope']} ({a2['se']})", f"{a2['ci95_delta'][0]}–{a2['ci95_delta'][1]}"],
+         ["rs113569986 A (GTEx v10 whole blood)", f"{g['eQTL_beta']} ({g['eQTL_se']})", f"{a1['gwas_beta_CLSA']} ({a1['gwas_se_CLSA']})",
+          f"{g['slope_of_6BT_on_expression']} ({g['slope_se']})", "—"]]))
+    bt = sl["between_two_eQTL_variants"]; rf = sl["random_effects_DerSimonian_Laird"]; iv = sl["INTERVAL_vs_GTEx_whole_blood_same_variant"]
+    lines.append(f"\nBetween the two INTERVAL eQTL variants: slope diff {bt['diff']}, z={bt['z']}, p={bt['p']:.2e}; "
+                 f"fixed-effect IVW {sl['fixed_effect_IVW']['pooled']} ({sl['fixed_effect_IVW']['se']}), Q={sl['fixed_effect_IVW']['Q']}, "
+                 f"I²={rf['I2']*100:.1f}%, DerSimonian–Laird random-effects {rf['mu']} ± {rf['se']} (τ={rf['tau']}). "
+                 f"Same variant rs113569986: INTERVAL −0.6446 vs GTEx v10 whole blood −0.1840 → {iv['ratio_INTERVAL_over_GTEx']}× smaller, "
+                 f"z={iv['z']}, p={iv['p']:.2e}.\n")
+    im = PX["prediction_tests"]
+    lines.append(md_table(
+        ["test (A180G observed −0.9015)", "prediction (SE)", "obs/pred", "z", "p", "verdict"],
+        [["original: β_exp −1.0 SD × slope 0.377 (INTERVAL)", f"{im['original_assumption_beta_exp_minus1SD_slope_INTERVAL']['pred']} ({im['original_assumption_beta_exp_minus1SD_slope_INTERVAL']['pred_se']})",
+          str(im['original_assumption_beta_exp_minus1SD_slope_INTERVAL']['obs_over_pred']), str(im['original_assumption_beta_exp_minus1SD_slope_INTERVAL']['z']),
+          f"{im['original_assumption_beta_exp_minus1SD_slope_INTERVAL']['p']:.2e}", "excess (under this assumption only)"],
+         ["β_exp −1.0 SD × GTEx v10 whole-blood slope 1.319", f"{im['same_assumption_with_GTEx_v10_whole_blood_slope_A180G']['pred']} ({im['same_assumption_with_GTEx_v10_whole_blood_slope_A180G']['pred_se']})",
+          str(im['same_assumption_with_GTEx_v10_whole_blood_slope_A180G']['obs_over_pred']), str(im['same_assumption_with_GTEx_v10_whole_blood_slope_A180G']['z']),
+          f"{im['same_assumption_with_GTEx_v10_whole_blood_slope_A180G']['p']:.2f}", "no excess"],
+         ["random-effects slope × whole-blood d50 0.95", f"{im['random_effects_slope_x_whole_blood_d50_A180G']['pred']} ({im['random_effects_slope_x_whole_blood_d50_A180G']['pred_se']})",
+          str(im['random_effects_slope_x_whole_blood_d50_A180G']['obs_over_pred']), str(im['random_effects_slope_x_whole_blood_d50_A180G']['z']),
+          f"{im['random_effects_slope_x_whole_blood_d50_A180G']['p']:.2f}", "no excess"],
+         ["tissue-specific d50 scales (8 tissues)", "−0.71 to −1.61 SD", "0.56–1.26", "|z| ≤ 1.21", "≥ 0.23", "no excess"]]))
+    lines.append("\n→ The 3.7× excess survives only under the original INTERVAL whole-blood anchor (β_exp = −1 SD, slope 0.377). "
+                 "T186P under the same original assumption: 2.41×, z=−2.78, p=0.0055; D564G 1.11× (p=0.54); E486K 0.79× (p=0.14).\n")
+
+    lines.append("\n## Table 17. Tissue eQTL × d50 — full-loss-of-function prediction vs observed A180G [DB확인·자체분석]\n")
+    rows17 = []
+    for k, v in PX["tissue_models"].items():
+        rows17.append([k, f"{v['eqtl_beta']} ({v['eqtl_se']})", f"{v['slope']} ({v['slope_se']})",
+                       f"{v['d50_SD']} ({v['d50_boot_sd']})", f"{v['full_LoF_prediction_obs_A180G']} ({v['prediction_se']})",
+                       v['obs_over_pred'], v['z'], f"{v['p']:.2f}" if v['p'] is not None else "—"])
+    lines.append(md_table(["tissue (GTEx v10)", "eQTL β rs113569986 (SE)", "slope_T (SE)", "d50 SD (boot SD)", "prediction −s·d50 (SE)", "obs/pred", "z", "p"], rows17))
+    lines.append("\n→ d50 = SD size of a 50% median TPM reduction (GTEx v10 empirical inverse-normal). obs/pred 0.56–1.26, "
+                 "all |z| ≤ 1.21 (p ≥ 0.23) except the INTERVAL whole-blood row (2.52×, z=−8.01). "
+                 "θ/d50 (A180G) = 252% INTERVAL WB, 72% GTEx WB, 56–127% tissue scales.\n")
+
+    lines.append("\n## Table 18. Within-cohort relative ratios (SD unit cancels) [자체분석]\n")
+    rows18 = []
+    for var in ("A180G", "T186P", "D564G", "E486K"):
+        b = PX["within_cohort_ratios"][var]
+        rows18.append([var] + [f"{b['cohorts'][c]['ratio']} ± {b['cohorts'][c]['se']}" if c in b["cohorts"] else "—"
+                               for c in ("CLSA", "GCKD_plasma", "GCKD_urine5BT", "Yang_EUR")]
+                      + [f"{b['pooled_ratio']} ({b['ci95'][0]}–{b['ci95'][1]})", f"Q={b['Q']}, p={b['p_heterogeneity']}" if b['p_heterogeneity'] is not None else "—"])
+    lines.append(md_table(["variant", "CLSA", "GCKD plasma", "GCKD urine 5-BT", "Yang EUR", "pooled (95% CI)", "heterogeneity"], rows18))
+    lines.append("\n→ A180G/rs113569986 = 3.71 (3.04–4.52), replicated (Q=1.4, df 2, p=0.50). Absolute β are 5–10× heterogeneous "
+                 "across cohorts (A180G Q=659, I²=99.4%; T186P Q=0.7, p=0.40).\n")
+
+    lines.append("\n## Table 19. 1000 Genomes phased LD and A180G–T186P independence [DB확인·자체분석]\n")
+    rows19 = []
+    for pop in ("EUR", "ALL"):
+        for p in ("A180G_T186P", "A180G_E486K", "rs113569986_E486K", "GTExWBtop_rs117748435_E486K"):
+            e = PX["ld_phased_1000g"][pop][p]
+            rows19.append([pop, p, e["n_haps"], e["r"], e["r2"], e["Dprime"], "/".join(str(x) for x in e["haps_11_10_01_00"])])
+    lines.append(md_table(["pop", "pair", "n hap", "r", "r²", "D′", "hap [11,10,01,00]"], rows19))
+    cz = PX["ld_phased_1000g"]["notes"]["conditional_z_EUR"]
+    lines.append(f"\n→ A180G–T186P: EUR r²=0.00010; 0 co-occurring haplotypes in 5,180; conditional z (T186P | A180G) = {cz['z_T186P_given_A180G']} "
+                 f"(p={cz['p_T186P_given_A180G']:.1e}), conditional β unchanged −0.907; reverse z = {cz['z_A180G_given_T186P']}. "
+                 "D′=−1 is a rarity artefact.\n")
+
+    lines.append("\n## Table 20. Trx2 vs Trx5 domain asymmetry (20 AF3 models; WT 5-model BSA; Deep MSA n=9,560) [자체분석]\n")
+    da = PX["domain_asymmetry_Trx2_vs_Trx5"]["domain_summary"]
+    rows20 = []
+    for d in ("Trx1", "Trx2", "Trx3", "linker1", "Trx4", "linker2", "Trx5", "Cterm"):
+        e = da[d]
+        rows20.append([d, e["deep_msa_mean_conservation_pct"], e["ERFAD_interface_models_of_20"],
+                       f"{e['ERFAD_interface_residues_mean']} ± {e['sd']}",
+                       f"{e['ERFAD_interface_BSA_ERp90_side_A2']['mean']} ± {e['ERFAD_interface_BSA_ERp90_side_A2']['sd']}",
+                       e["WT_within_run_CA_RMSD_A"]["mean"], e["mean_SASA_per_res_A2"], e["hydrophobic_SASA_frac"],
+                       e["charged_SASA_frac"], e["plddt_CA_mean_20models"]])
+    lines.append(md_table(["domain", "MSA cons %", "ERFAD iface models /20", "iface res", "ERFAD BSA (Å²)", "WT RMSD (Å)", "SASA/res (Å²)", "hydrophobic frac", "charged frac", "pLDDT"], rows20))
+    kb = PX["domain_asymmetry_Trx2_vs_Trx5"]["key_facts"]
+    lines.append("\n→ Trx1–Trx2 20/20 (1,334 ± 13 Å²); Trx2–Trx3 20/20 (1,053 ± 25 Å²); Trx1–Trx3 0/20 → Trx2 is the sole bridge of the Trx1–Trx3 core. "
+                 "Trx5: linker2–Trx5 2,789 ± 28 Å², Trx4–Trx5 547 ± 9, Cterm–Trx5 1,239 ± 13, no core contact. "
+                 f"Conservation 52.5% vs 35.7%; disulfide C189–C199 vs none; WT RMSD 0.213 vs 0.416 Å; {kb['N_glycosylation']}.\n")
+
+    lines.append("\n## Table 21. v1.3.0 hypothesis re-adjudication H1–H4 [판정·추론]\n")
+    hv = PX["hypothesis_verdicts"]
+    lines.append(md_table(["id", "claim", "verdict", "support", "against"],
+                          [[k, hv[k]["claim"], hv[k]["verdict"], hv[k]["support"], hv[k]["against"]] for k in ("H1", "H2", "H3", "H4")]))
 
 (RES / "summary_tables.md").write_text("\n".join(lines) + f"\n\n*업데이트: {UPDATE_TS}*\n")
 print("wrote", [p.name for p in sorted(RES.glob('*')) if p.is_file()])

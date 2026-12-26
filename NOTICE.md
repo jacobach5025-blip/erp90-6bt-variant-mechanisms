@@ -1,18 +1,22 @@
 # NOTICE — attribution, source-data terms and licence scope
 
-**Version 1.2.0 · 업데이트: 2026-12-26 17:30 KST**
+**Version 1.3.0 · 업데이트: 2026-12-26 18:25 KST**
 
+> v1.3.0 (2026-12-26 18:25 KST) adds the **"3.7× paradox" stress test and the Trx2 bridge** — `MANUSCRIPT.md` §3.13 (Tables 17–21, Figure 5), §2.6 methods, `scripts/paradox/` (11 analysis scripts + `build_paradox_summary.py`), `results/paradox_summary.json`, `results/paradox_tissue_models.csv` / `paradox_ratios.csv` / `paradox_ld_phased.csv` / `paradox_slopes.csv`, `figures/fig5_paradox_falsification.png`; new public data sources GTEx Portal API v2 (v8/v10), eQTL Catalogue r8 (QTS000015, GTEx v10) and 1000 Genomes 30× phased VCF; records the assigned v1.2.0 Version DOI `10.5281/zenodo.25650617` and corrects the package-status wording to the live record.
+>
 > v1.2.0 (2026-12-26 17:30 KST) adds the complete same-seed (1356536054) AF3 trio — WT 5 + ERp90 p.Ala180Gly 5 + p.Asp564Gly 5 + p.Thr186Pro 5 (20 models) — `MANUSCRIPT.md` §3.12 (Tables 13–16, Figure 4), `scripts/analyze_af3_trio.py`, `results/af3_trio_*`, `figures/fig4_af3_trio_fingerprints.png`; official Paper 3 Concept DOI `10.5281/zenodo.25649770` (v1.0.0 Version DOI `10.5281/zenodo.25649771`) replaces the placeholder (AlphaFold Server output, same Terms of Use).
 >
 > v1.1.0 (2026-12-26 16:10 KST) added the same-seed (1356536054) AF3 ERp90 p.Ala180Gly run (models 0–4) compared with the WT models 0–4 — `MANUSCRIPT.md` §3.12, `scripts/analyze_af3_a180g.py`, `results/af3_a180g_*`.
 
 ## 1. Scope
 
-This repository contains a **local, computational preprint package** (Paper 3 in the ERFAD–ERp90 / 6-BT series)
-dissecting the mechanism of four `TXNDC16` (ERp90) 6-bromotryptophan GWAS signals. It was prepared on 2026-12-26 (KST)
-as a local git repository. It has **not** been pushed to GitHub, uploaded through a browser, or deposited to Zenodo at the
-time of writing. The Paper 3 record carries its official **Concept DOI `10.5281/zenodo.25649770`** (v1.2.0 Version DOI
-`10.5281/zenodo.25650617`, issued with Release v1.2.0; v1.0.0 Version DOI `10.5281/zenodo.25649771`) in `CITATION.cff`.
+This repository is the GitHub/Zenodo record of a **computational preprint package** (Paper 3 in the ERFAD–ERp90 /
+6-BT series) dissecting the mechanism of four `TXNDC16` (ERp90) 6-bromotryptophan GWAS signals, prepared on
+2026-12-26 (KST). **Live record:** v1.0.0 (Version DOI `10.5281/zenodo.25649771`) and v1.2.0 (Version DOI
+`10.5281/zenodo.25650617`, issued with Release v1.2.0) are published on GitHub
+(`jacobach5025-blip/erp90-6bt-variant-mechanisms`) and Zenodo; the Paper 3 **Concept DOI is
+`10.5281/zenodo.25649770`**. The present **v1.3.0 is prepared locally** and the Release v1.3.0 is to be published
+after review; the v1.3.0 Version DOI will be assigned at that Release.
 
 ## 2. Licences
 
@@ -55,14 +59,17 @@ This work builds on and extends:
 | UniProt KB | `Q9P2K2` (TXNDC16), `Q8IWF2` (FOXRED2) | https://www.uniprot.org |
 | InterPro / Pfam API | domain entries for `Q9P2K2` | https://www.ebi.ac.uk/interpro |
 | ClinVar E-utilities | esearch/esummary for the four rsIDs and `TXNDC16[gene]` | https://www.ncbi.nlm.nih.gov/clinvar |
-| GTEx Portal API v10 | single-tissue eQTL for key variants | https://gtexportal.org |
+| GTEx Portal API v2 | v8/v10 `singleTissueEqtl` for 5 variants; gene-level eQTLs for TXNDC16 (24 tissues); v10 `geneExpression` / `medianGeneExpression` | https://gtexportal.org/api/v2 |
+| eQTL Catalogue r8 | QTS000015 (GTEx v10, ge) nominal values for 8 tissues (whole blood, liver, kidney cortex, small intestine, pancreas, colon, stomach, testis) | http://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/ |
+| 1000 Genomes 30× phased VCF | chr14 CCDG_14151… phased VCF (2,590 unrelated; 5,180 haplotypes) at 6 coordinates (LD/haplotype counts) | https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/ |
 | Europe PMC REST | literature searches | https://europepmc.org |
 | AlphaFold Server | holo-complex model and Deep MSA (obtained in Paper 1) | https://alphafoldserver.com |
 
 ## 5. Analytical caveats (summary)
 
 - Static AF3 model only: no ΔΔG, no half-life, no abundance; no hydrogens, so H-bonds are distance-based candidates. The 20-model same-seed trio (§3.12) gives local static fingerprints only (D564G: pLDDT −3.9 at B:537 Cα, turn 534–544 shift; T186P: φ/ψ shift, turn 155–163 shift; A180G: deleted Cβ only).
-- Trx2–ERFAD contact is present in only 4 of 10 models (PAE ~29); low confidence.
+- v1.3.0 §3.13 stress test: the 3.7× effect-size excess holds only under the INTERVAL whole-blood eQTL anchor (slope 0.377). GTEx v10 whole blood for the same variant is 3.5× smaller (β −0.184 ± 0.040; the cause of the discrepancy is unknown); tissue d50 is an empirical-TPM approximation; the 6-BT-producing tissue is unknown; FOXRED2 expression returned no GTEx v10 rows; T186P LD power is limited (5 haplotypes).
+- Trx2–ERFAD contact is present in only 4 of 10 models in v1.0–1.2 (PAE ~29); in the 20-model analysis 15/20 models but BSA 183 ± 165 Å² (weak).
 - Conservation and substitution spectra come from the AF3 Deep MSA (9,560 unpaired; 18,277 paired sequences).
 - AlphaMissense/REVEL measure disease pathogenicity, not a quantitative-trait loss-of-function axis.
 - No EAS validation for Asp564Gly/Thr186Pro (0 % in gnomAD v4 EAS); pQTL unverified.
@@ -72,4 +79,5 @@ This work builds on and extends:
 ## 6. Contact / citation
 
 Use `CITATION.cff` and the BibTeX entry in `README.md`. Paper 3 Concept DOI: `10.5281/zenodo.25649770` (v1.2.0 Version DOI
-`10.5281/zenodo.25650617`; v1.0.0 Version DOI `10.5281/zenodo.25649771`).
+`10.5281/zenodo.25650617`; v1.0.0 Version DOI `10.5281/zenodo.25649771`; the v1.3.0 Version DOI is assigned at Release
+v1.3.0).

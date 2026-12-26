@@ -11,8 +11,10 @@
 **Why do four independent 6-bromotryptophan GWAS variants in ERp90 (`TXNDC16`) — Ala180Gly, Thr186Pro, Asp564Gly and
 the expression eQTL lead rs113569986 — lower plasma 6-BT so strongly when they sit 52–79 Å from the catalytic FAD-C4a?**
 
-**Author:** Gilboda (@gilboda1), **Ph.D.** · **Version 1.2.0** · **업데이트: 2026-12-26 17:30 KST** · **Status:** computational preprint (not peer reviewed; no new wet-lab data)
+**Author:** Gilboda (@gilboda1), **Ph.D.** · **Version 1.3.0** · **업데이트: 2026-12-26 18:25 KST** · **Status:** computational preprint (not peer reviewed; no new wet-lab data)
 
+> **v1.3.0 (2026-12-26 18:25 KST):** the **"3.7× paradox" stress test and the Trx2 bridge** — new §3.13 of `MANUSCRIPT.md` (Tables 17–21, **Figure 5**), `scripts/paradox/`, `results/paradox_summary.json`, `results/paradox_*.csv`, `figures/fig5_paradox_falsification.png`. The 3.7× excess holds only under the INTERVAL whole-blood eQTL anchor (slope 0.377): the same variant in GTEx v10 whole blood is 3.5× smaller (β −0.184 ± 0.040; z = 9.56), giving A180G obs/pred 0.68 (z = +1.25, p = 0.21); tissue d50 scales give 0.56–1.26 (all |z| ≤ 1.21); random-effects slope z = −0.96 (p = 0.34). What survives: within-cohort ratio A180G/rs113569986 = 3.71 (3.04–4.52), A180G–T186P independence (r² = 0.00010; conditional z = −5.12), Trx2 as the sole Trx1–Trx3 core bridge. Hypothesis re-adjudication **H1–H4** (H2 leading; H1 possible but no longer necessary; H3 partial; H4 unsupported). Also records the assigned v1.2.0 Zenodo Version DOI **10.5281/zenodo.25650617**.
+>
 > **v1.2.0 (2026-12-26 17:30 KST):** the complete same-seed (1356536054) AF3 **trio — WT 5 + Ala180Gly 5 + Asp564Gly 5 + Thr186Pro 5 = 20 models** — integrated in §3.12 of `MANUSCRIPT.md` (Tables 13–16, **Figure 4**), new `scripts/analyze_af3_trio.py`, `results/af3_trio_comparison.json/.csv`, `af3_trio_summary.csv`, `af3_trio_twenty_models.csv`, `figures/fig4_af3_trio_fingerprints.png`; official Paper 3 DOI (Concept `10.5281/zenodo.25649770`; v1.0.0 Version DOI `10.5281/zenodo.25649771`) replaces the placeholder.
 >
 > **v1.1.0 (2026-12-26 16:10 KST):** added the completed same-seed (1356536054) AF3 **ERp90 p.Ala180Gly** run (models 0–4) vs WT (models 0–4) — §3.12 in `MANUSCRIPT.md`, Tables 10–12, `scripts/analyze_af3_a180g.py`, `results/af3_a180g_*`.
@@ -24,8 +26,8 @@ the expression eQTL lead rs113569986 — lower plasma 6-BT so strongly when they
 - **Paper 2** — Gilboda (@gilboda1), Ph.D. *Genetic Dissection of the 14q22.1 (TXNDC16–ERO1A) Locus for Human 6-Bromotryptophan*,
   v1.0.0, Zenodo. **DOI [`10.5281/zenodo.25647942`](https://doi.org/10.5281/zenodo.25647942)** · Concept DOI `10.5281/zenodo.25647941` ·
   <https://github.com/jacobach5025-blip/ero1a-txndc16-6bt-finemapping>
-- **Paper 3 (this record, v1.2.0)** — **Concept DOI [`10.5281/zenodo.25649770`](https://doi.org/10.5281/zenodo.25649770)** · v1.2.0 Version DOI [`10.5281/zenodo.25650617`](https://doi.org/10.5281/zenodo.25650617) · v1.0.0 Version DOI `10.5281/zenodo.25649771`.
-  This is a **local-only** package: v1.2.0 is not yet pushed to GitHub and Release v1.2.0 is not yet published.
+- **Paper 3 (this record, v1.3.0)** — **Concept DOI [`10.5281/zenodo.25649770`](https://doi.org/10.5281/zenodo.25649770)** · v1.2.0 Version DOI [`10.5281/zenodo.25650617`](https://doi.org/10.5281/zenodo.25650617) · v1.0.0 Version DOI `10.5281/zenodo.25649771` · GitHub <https://github.com/jacobach5025-blip/erp90-6bt-variant-mechanisms>.
+  **Live record:** v1.0.0 and v1.2.0 are published on GitHub and Zenodo; **v1.3.0 is prepared locally and the Release v1.3.0 is to be published** (the v1.3.0 Version DOI will be assigned at that Release).
 
 ---
 
@@ -51,13 +53,38 @@ the expression eQTL lead rs113569986 — lower plasma 6-BT so strongly when they
    No conserved (≥80 %) contact path connects any variant to the ERFAD interface (M3 unsupported). SpliceAI ≤0.03, no sequon change,
    DKEL and N433 glycosylation 23.5–89.7 Å away (M5 unlikely). **AlphaMissense/REVEL are low only because they score disease
    pathogenicity, not a quantitative-trait loss-of-function axis** — they must not be read as "no risk".
-7. **One puzzle remains — the effect-size paradox.** The eQTL allele (−0.645 SD expression → −0.243 SD 6-BT; slope 0.38) predicts
-   about −0.2 to −0.4 SD for a single-allele expression loss. **Ala180Gly (−0.902) and Thr186Pro (−0.907) are 3.7× that** (Asp564Gly
-   −0.418, 1.7×; Glu486Lys −0.297, 1.2×). A dominant-negative / co-ERAD "dead complex" mechanism is proposed and remains
-   **[미확인]** — testable by E1–E7 (CHX chase, co-IP, Tm, cellular 6-BT LC-MS/MS).
+7. **The "3.7× effect-size paradox" was a scale (v1.3.0 §3.13).** The INTERVAL whole-blood eQTL allele (−0.645 SD expression → −0.243 SD 6-BT; slope 0.377) predicts about −0.2 to −0.4 SD for a single-allele expression loss, and **Ala180Gly (−0.902) and Thr186Pro (−0.907) are 3.7× that** (Asp564Gly −0.418, 1.7×; Glu486Lys −0.297, 1.2×). But the same variant `rs113569986` in **GTEx v10 whole blood** is **3.5× smaller** (−0.184 ± 0.040; z = 9.56, p = 1.2×10⁻²¹) → slope 1.32 → full-loss prediction −1.32 ± 0.33 SD → A180G **0.68×** (z = +1.25, p = 0.21); with tissue-specific **d50** scales (0.95–2.82 SD; d50 = SD size of a 50 % median-expression reduction) obs/pred is **0.56–1.26** (all |z| ≤ 1.21, p ≥ 0.23); the random-effects slope across two eQTL variants (0.663 ± 0.291; I² = 96.8 %) gives z = −0.96 (p = 0.34). **What survives:** (i) the within-cohort relative ratio **A180G/rs113569986 = 3.71 (95 % CI 3.04–4.52)** replicated in CLSA, GCKD plasma and Yang EUR; (ii) **A180G–T186P complete independence** (EUR r² = 0.00010; 0 of 5,180 phased haplotypes co-occur; conditional z = −5.12, p ≈ 3×10⁻⁷); (iii) **Trx2 as the sole Trx1–Trx3 core bridge** (Trx1–Trx2 1,334 ± 13 Å², Trx2–Trx3 1,053 ± 25 Å², Trx1–Trx3 0/20; conservation 52.5 % vs Trx5 35.7 %; WT RMSD 0.213 vs 0.416 Å; disulfide C189–C199). Hypothesis re-adjudication: **H2 (tissue/eQTL scale illusion) leading**; H1 (dominant-negative/co-ERAD) possible but no longer necessary; H3 (D564G partial loss) partial; H4 unsupported.
 8. **Gene constraint agrees with a quantitative-trait, not a Mendelian, mechanism.** TXNDC16 is LoF-tolerant (pLI ≈ 4.5×10⁻²²,
    LOEUF 1.049, observed/expected LoF 74/85.6); homozygotes exist for every variant (669 / 544 / 5 / 261 / 23,624); ClinVar has 0 records
    for the four variants and 0 pathogenic records for the gene.
+
+---
+
+## NEW in v1.3.0 — §3.13 "3.7× paradox" stress test & the Trx2 bridge
+
+`MANUSCRIPT.md` §3.13 (Tables 17–21, **Figure 5** `figures/fig5_paradox_falsification.png`), methods §2.6;
+`scripts/paradox/` (11 analysis scripts + `build_paradox_summary.py`), `results/paradox_summary.json`,
+`results/paradox_tissue_models.csv`, `results/paradox_ratios.csv`, `results/paradox_ld_phased.csv`, `results/paradox_slopes.csv`.
+New data: GTEx Portal API v2 (v8/v10 eQTL; v10 expression), eQTL Catalogue r8 QTS000015 (GTEx v10, 8 tissues),
+1000 Genomes 30× phased haplotypes (2,590 unrelated; 5,180 haplotypes), 20-model domain BSA/conservation.
+
+| Test | Result | Verdict |
+|---|---|---|
+| Slope from two INTERVAL eQTL variants | rs113569986 0.377 (0.279–0.474) vs rs7155490 E486K 0.959 (0.781–1.138); Δ 0.583, z = 5.62, p = 1.95×10⁻⁸; Q = 31.5, I² = 96.8 %; random-effects 0.663 ± 0.291 (τ = 0.405) | slope is not unique |
+| Same variant, two whole-blood eQTLs | INTERVAL −0.6446 vs GTEx v10 −0.1840 (0.0400), P = 4.9×10⁻⁶ → **3.5× smaller**, z = 9.56, p = 1.2×10⁻²¹ | anchor differs between studies |
+| Original assumption (β_exp = −1 SD, slope 0.377) | A180G 2.39× (z = −7.83, p = 4.8×10⁻¹⁵); T186P 2.41× (z = −2.78, p = 0.0055); D564G 1.11× (p = 0.54); E486K 0.79× (p = 0.14) | excess only under this assumption |
+| GTEx v10 whole-blood slope 1.319 ± 0.330 | prediction −1.319 ± 0.330 SD → A180G **0.68×** (z = +1.25, p = 0.21); T186P 0.69× (z = +1.09, p = 0.28) | no paradox |
+| Tissue d50 scales (8 tissues; d50 0.95–2.82 SD) | prediction −0.71 to −1.61 SD; obs/pred **0.56–1.26**; all |z| ≤ 1.21 (p ≥ 0.23); only INTERVAL whole blood 2.52× (z = −8.01) | no paradox |
+| Random-effects slope × whole-blood d50 | prediction −0.630 ± 0.279 → 1.43×, z = −0.96, p = 0.34 | no paradox |
+| Within-cohort ratio (SD cancels) | **A180G/rs113569986 3.71 (3.04–4.52)**; CLSA 3.71, GCKD plasma 4.29, GCKD urine 5.05, Yang EUR 2.97; Q = 1.4 (p = 0.50); T186P 3.74 (2.34–5.96); D564G 1.90 (1.49–2.42); E486K 1.29 (1.04–1.59) | relative hierarchy is real |
+| A180G–T186P independence | EUR r = −0.010, r² = 0.00010, hap [0, 27, 4, 1,019]; ALL 5,180 hap [0, 75, 5, 5,100]; conditional z = −5.12 (p = 3.1×10⁻⁷), β unchanged −0.907; reverse z = −20.03 | two independent signals |
+| GTEx v10 rs113569986 | significant in 45 tissues, **all negative**; whole blood smallest (NES −0.199), solid tissues 2–3× larger; liver/kidney cortex 0 significant eQTLs; top variant rs117748435 = E486K proxy (D′ = 1) | no tissue sign flip |
+| Trx2 vs Trx5 (20 AF3 models) | Trx1–Trx2 1,334 ± 13 Å², Trx2–Trx3 1,053 ± 25 Å², **Trx1–Trx3 0/20**; linker2–Trx5 2,789 ± 28 Å²; ERFAD BSA 183 ± 165 vs 799 ± 15 Å²; conservation 52.5 % vs 35.7 %; WT RMSD 0.213 vs 0.416 Å; disulfide C189–C199 vs none | Trx2 = sole core bridge, Trx5 = terminal ERFAD-facing domain |
+
+**Hypotheses H1–H4.** H2 (tissue/eQTL scale illusion) leading; H1 (dominant-negative/co-ERAD) possible but its necessity
+much weakened; H3 (D564G partial loss) partially supported; H4 unsupported. Limits: the cause of the INTERVAL–GTEx 3.5×
+discrepancy is unknown; the 6-BT-producing tissue is unknown; d50 is an empirical-TPM approximation (conservative);
+FOXRED2 expression returned no GTEx v10 rows; T186P LD power is limited (5 haplotypes).
 
 ---
 
@@ -174,16 +201,17 @@ ERFAD (FOXRED2): pLI 1.1×10⁻⁶, LOEUF 0.819 (32/52.5).
 
 | Path | Content |
 |---|---|
-| [`MANUSCRIPT.md`](MANUSCRIPT.md) | English formal preprint: Abstract, Introduction, Methods, Results, Nomenclature & Distance Corrections, Hypotheses M1–M5, Effect-Size Paradox, Experiments E1–E7, Limitations, Reproducibility, References (incl. Papers 1 & 2) |
-| [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) | Korean research-paper edition (A4, ReportLab/Noto Sans KR, 4 figures, tables) — identical copy at `reports/2026-292-ERp90-6BT-변이-기전-분석논문.pdf` |
+| [`MANUSCRIPT.md`](MANUSCRIPT.md) | English formal preprint: Abstract, Introduction, Methods (incl. §2.6 paradox stress-test), Results (§3.13 paradox stress-test & Trx2 bridge), Nomenclature & Distance Corrections, Hypotheses M1–M5, Effect-Size Paradox H1–H4, Experiments E1–E7, Limitations, Reproducibility, References (incl. Papers 1 & 2) |
+| [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) | Korean research-paper edition (A4, ReportLab/Noto Sans KR, 5 figures, tables) — identical copy at `reports/2026-292-ERp90-6BT-변이-기전-분석논문.pdf` |
 | [`figures/fig1_erp90_domain_and_distances.png`](figures/fig1_erp90_domain_and_distances.png) | ERp90 domain map (Trx1–5, 3 disulfide bridges, ERFAD interface ticks) + distance map to FAD-C4a / ERFAD (300 dpi) |
 | [`figures/fig2_conservation_and_predictors.png`](figures/fig2_conservation_and_predictors.png) | Deep-MSA conservation profile (n = 9,560), substitution spectra, predictor heatmap (300 dpi) |
 | [`figures/fig3_dosage_paradox_and_hypotheses.png`](figures/fig3_dosage_paradox_and_hypotheses.png) | Effect-size (dosage) paradox and M1–M5 verdict board (300 dpi) |
 | [`figures/fig4_af3_trio_fingerprints.png`](figures/fig4_af3_trio_fingerprints.png) | AF3 trio fingerprints (20 models): (A) ΔpLDDT at the variant Cα, (B) local turn Cα RMSD vs WT within-run null, (C) representative geometry change per variant (300 dpi) |
-| [`scripts/`](scripts/) | `structlib.py`, `analyze_structure.py`, `analyze_msa.py`, `analyze_paths.py`, `analyze_extras.py`, `analyze_cavity.py`, `fetch_dbs.py` (analysis code, logic unchanged), **`analyze_af3_a180g.py`** (same-seed WT vs A180G 5-model comparison, v1.1.0), **`analyze_af3_trio.py`** (20-model WT/A180G/D564G/T186P comparison, v1.2.0), `build_results.py`, `make_figures.py`, `requirements.txt` |
-| [`results/`](results/) | `verified_numbers.json` (v1.2.0), `summary_tables.md`, `structure_variants.csv`, `distance_targets.csv`, `predictor_comparison.csv`, `gnomad_frequencies.csv`, `msa_substitution_spectra.csv`, `effect_sizes.csv`, `hypothesis_verdicts.csv`; **`af3_a180g_comparison.json` / `.csv`, `af3_a180g_summary.csv`, `af3_a180g_matched_pairs.csv`** (v1.1.0 A180G AF3 validation); **`af3_trio_comparison.json` / `.csv`, `af3_trio_summary.csv`, `af3_trio_twenty_models.csv`** (v1.2.0 20-model trio); raw analysis JSONs (`structure_analysis.json`, `msa_analysis.json`, `msa_conservation.json`, `path_analysis.json`, `extras.json`, `atom_neighbor_counts.json`, `cavity_proxy.json`); `db/` = sliced public-DB responses (VEP predictors, gnomAD variants + constraint, ClinVar summary, UniProt fields) |
+| [`figures/fig5_paradox_falsification.png`](figures/fig5_paradox_falsification.png) | v1.3.0 3.7× paradox stress-test (4 panels, 300 dpi, 4,650×3,750): (A) full-loss prediction per scale vs observed A180G (obs/pred, z), (B) slope heterogeneity & eQTL source, (C) Trx2 vs Trx5 interface/domain BSA, (D) conservation / WT RMSD / pLDDT per domain |
+| [`scripts/`](scripts/) | `structlib.py`, `analyze_structure.py`, `analyze_msa.py`, `analyze_paths.py`, `analyze_extras.py`, `analyze_cavity.py`, `fetch_dbs.py` (analysis code, logic unchanged), **`analyze_af3_a180g.py`** (same-seed WT vs A180G 5-model comparison, v1.1.0), **`analyze_af3_trio.py`** (20-model WT/A180G/D564G/T186P comparison, v1.2.0), **`paradox/`** (v1.3.0 §3.13: 11 analysis scripts, `build_paradox_summary.py`, `README.md`), `build_results.py`, `make_figures.py`, `requirements.txt` |
+| [`results/`](results/) | `verified_numbers.json` (v1.3.0), `summary_tables.md`, `structure_variants.csv`, `distance_targets.csv`, `predictor_comparison.csv`, `gnomad_frequencies.csv`, `msa_substitution_spectra.csv`, `effect_sizes.csv`, `hypothesis_verdicts.csv`; **`af3_a180g_comparison.json` / `.csv`, `af3_a180g_summary.csv`, `af3_a180g_matched_pairs.csv`** (v1.1.0 A180G AF3 validation); **`af3_trio_comparison.json` / `.csv`, `af3_trio_summary.csv`, `af3_trio_twenty_models.csv`** (v1.2.0 20-model trio); **`paradox_summary.json`, `paradox_tissue_models.csv`, `paradox_ratios.csv`, `paradox_ld_phased.csv`, `paradox_slopes.csv`** (v1.3.0 §3.13); raw analysis JSONs (`structure_analysis.json`, `msa_analysis.json`, `msa_conservation.json`, `path_analysis.json`, `extras.json`, `atom_neighbor_counts.json`, `cavity_proxy.json`); `db/` = sliced public-DB responses (VEP predictors, gnomAD variants + constraint, ClinVar summary, UniProt fields) |
 | [`af3_inputs/`](af3_inputs/) | AF3 job JSONs (seed 1356536054): `05` Ala180Gly, `06` Asp564Gly, `07` Thr186Pro — **completed and analysed (§3.12, 20 models)**; `08` Ala180Gly+Asp564Gly, `09` Ala180Gly+Thr186Pro — **prepared, not submitted** (+ README) |
-| [`CITATION.cff`](CITATION.cff) | Citation metadata (v1.2.0; Concept DOI 10.5281/zenodo.25649770, v1.2.0 Version DOI 10.5281/zenodo.25650617, v1.0.0 Version DOI 10.5281/zenodo.25649771; Papers 1 & 2 DOIs included) |
+| [`CITATION.cff`](CITATION.cff) | Citation metadata (v1.3.0; Concept DOI 10.5281/zenodo.25649770, v1.2.0 Version DOI 10.5281/zenodo.25650617, v1.0.0 Version DOI 10.5281/zenodo.25649771; Papers 1 & 2 DOIs included) |
 | [`LICENSE`](LICENSE), [`LICENSE-DATA`](LICENSE-DATA), [`NOTICE.md`](NOTICE.md) | MIT code; CC BY 4.0 manuscript/tables/figures; attribution and data-source notice |
 | [`terms_of_use.md`](terms_of_use.md) | AlphaFold Server Output Terms of Use (full text) |
 | [`.gitignore`](.gitignore) | Excludes large raw inputs (mmCIF, A3M, full API caches) and caches |
@@ -201,7 +229,10 @@ python3 scripts/build_results.py            # rebuilds results/*.csv, verified_n
 python3 scripts/make_figures.py             # rebuilds figures/*.png at 300 dpi
 python3 scripts/analyze_af3_a180g.py        # rebuilds results/af3_a180g_* (needs AF3 WT and A180G model 0-4 CIF + summary JSON)
 python3 scripts/analyze_af3_trio.py         # rebuilds results/af3_trio_* (WT, A180G, D564G, T186P model 0-4 CIF + summary JSON)
+python3 scripts/paradox/build_paradox_summary.py --data-dir research/erfad-6bt/paradox-trx2-vs-trx5/data   # rebuilds results/paradox_summary.json + paradox_*.csv (v1.3.0, no network)
 ```
+
+The v1.3.0 §3.13 analysis scripts live in `scripts/paradox/` (see its `README.md`): the five `fetch_*.py` (GTEx Portal API v2, eQTL Catalogue r8, 1000 Genomes phased VCF), `analyze_domains.py`, `analyze_bsa.py`, `analyze_seq_domains.py`, `compute_stats.py`, `compute_stats2.py`, `make_figure.py`, and `build_paradox_summary.py`. They were run from `research/erfad-6bt/paradox-trx2-vs-trx5/`; that raw working tree (API caches, VCF tabix index, GTEx sample-level TPM JSON) is not redistributed — the curated numbers are in `results/paradox_summary.json` and `results/paradox_*.csv`.
 
 `build_results.py` and `make_figures.py` need only the files shipped in this package. `analyze_af3_a180g.py` reads the WT
 (`research/erfad-6bt/af3/fold_erfad_erp90_fad_ndp_npb29_model_0-4.cif`) and A180G
@@ -234,7 +265,7 @@ AF3 numbering. ERFAD (Q8IWF2) offset is 26 (mature 658 aa).
                   GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis},
   year         = {2026},
   month        = dec,
-  version      = {1.2.0},
+  version      = {1.3.0},
   note         = {Computational preprint; not peer reviewed. Builds on doi:10.5281/zenodo.25646247
                   (Paper 1) and doi:10.5281/zenodo.25647942 (Paper 2)},
   doi          = {10.5281/zenodo.25649770}
@@ -254,7 +285,7 @@ AF3 numbering. ERFAD (Q8IWF2) offset is 26 (mature 658 aa).
 - **AlphaFold Server output (structures, PAE, pLDDT, MSA-derived statistics):** provided under and subject to the AlphaFold Server
   Output Terms of Use — see [`terms_of_use.md`](terms_of_use.md). Used here for non-commercial academic research and open
   publication only; no commercial use, no ligand-docking automation, no model training.
-- **Source data:** UniProt, InterPro/Pfam, Ensembl VEP/variation, gnomAD v4, ClinVar, GTEx, Europe PMC — see [`NOTICE.md`](NOTICE.md).
+- **Source data:** UniProt, InterPro/Pfam, Ensembl VEP/variation, gnomAD v4, ClinVar, GTEx Portal API v2 (v8/v10), eQTL Catalogue r8 (QTS000015, GTEx v10), 1000 Genomes 30× phased VCF, Europe PMC — see [`NOTICE.md`](NOTICE.md).
   No individual-level human data are redistributed.
 
 ---
@@ -262,7 +293,7 @@ AF3 numbering. ERFAD (Q8IWF2) offset is 26 (mature 658 aa).
 ## 국문 요약
 
 **「ERp90(TXNDC16) 6-BT GWAS 변이 4개의 기전 해부 — Ala180Gly · Thr186Pro · Asp564Gly · rs113569986」** — Gilboda (@gilboda1), **Ph.D.** ·
-v1.2.0 · **업데이트: 2026-12-26 17:30 KST** · 제3편 Concept DOI **`10.5281/zenodo.25649770`** (v1.2.0 버전 DOI `10.5281/zenodo.25650617`; v1.0.0 버전 DOI `10.5281/zenodo.25649771`) · 제1편 공식 DOI **`10.5281/zenodo.25646247`**
+v1.3.0 · **업데이트: 2026-12-26 18:25 KST** · 제3편 Concept DOI **`10.5281/zenodo.25649770`** (v1.2.0 버전 DOI `10.5281/zenodo.25650617`; v1.0.0 버전 DOI `10.5281/zenodo.25649771`; v1.3.0 버전 DOI는 Release v1.3.0 발행 시) · 제1편 공식 DOI **`10.5281/zenodo.25646247`**
 (v1.3.0, Concept `10.5281/zenodo.25646246`) · 제2편 공식 DOI **`10.5281/zenodo.25647942`** (v1.0.0, Concept `10.5281/zenodo.25647941`)의 후속
 독립 프리프린트.
 
@@ -295,11 +326,24 @@ v1.2.0 · **업데이트: 2026-12-26 17:30 KST** · 제3편 Concept DOI **`10.52
    (Pro 영역), **ψ159 −37.1 → −23.4°**, **ψ158 −21.7 → −51.4°**, ω159 trans, Pro 고리 N–CD 1.45 Å; 159 Cα **0.40 ± 0.05 Å**
    (턴 155–163 Cα RMSD **0.186 ± 0.035 Å**; WT 영-분포 0.107/0.089 Å); pLDDT 불변(−0.24 ± 0.58). **A180G**: 잡음 수준(153 Cα 0.14 Å).
    AF3는 ΔΔG를 보고하지 않는다 → 세 지문은 국소 물리 지문이며 M1의 직접 증명이 아니다(입력 08·09 미제출).
+9. **[v1.3.0 신규] 「3.7× 역설」 자기반증과 Trx2 가교 — §3.13(표 17–21, 그림 5, `scripts/paradox/`, `results/paradox_*`).**
+   제3편 v1.0–1.2의 3.7× 초과는 **INTERVAL 전혈 eQTL 한 점(기울기 0.377)과 전혈 SD 단위 하나**에만 조건부였다. 같은 변이
+   `rs113569986`의 **GTEx v10 전혈 β는 −0.184 ± 0.040(p=4.9×10⁻⁶)로 3.5배 작고**(z=9.56, p=1.2×10⁻²¹) → 기울기 1.319 ± 0.330,
+   완전-LoF 예측 −1.319 ± 0.330 SD → 관측 A180G(−0.902)는 **0.68×(z=+1.25, p=0.21, 역설 소멸)**. 조직별 **d50**(중앙값 50 % 감소의 SD 크기;
+   전혈 0.95, 간 1.58, 신장 1.20, 소장 2.59, 췌장 1.39, 결장 1.81, 위 1.79, 고환 2.82 SD)으로 스케일하면 예측 −0.71~−1.61 SD,
+   **obs/pred 0.56–1.26, 모두 |z|≤1.21(p≥0.23)**; 랜덤효과 기울기(0.663 ± 0.291, I²=96.8 %)에서는 z=−0.96(p=0.34).
+   **살아남은 세 사실**: ① 코호트 내 **상대비 A180G/rs113569986 = 3.71(95 % CI 3.04–4.52, Q=1.4, p=0.50)** — CLSA·GCKD·Yang 재현
+   (T186P 3.74, D564G 1.90, E486K 1.29); ② **A180G–T186P 완전 독립**(EUR r²=0.00010, 5,180 hap 중 동시 존재 0회, 조건부 z=−5.12,
+   조건부 β 불변 −0.907); ③ **Trx2 = Trx1–Trx3 코어의 유일한 가교**(Trx1–Trx2 1,334 ± 13 Å², Trx2–Trx3 1,053 ± 25 Å², Trx1–Trx3 0/20;
+   보존도 52.5 % vs Trx5 35.7 %, WT RMSD 0.213 vs 0.416 Å, 이황화 C189–C199 vs 없음, ERFAD BSA 183 ± 165 vs 799 ± 15 Å²).
+   부수: `rs113569986`은 GTEx 유의 45개 조직 전부 음(−), E486K가 GTEx 전혈 최강 eQTL 하플로타입(D′=1).
+   가설 재판정: **H2(eQTL 스케일 착시) 최우선**, H1(우성-음성/동반 ERAD) 가능하나 필요성 약화, H3(D564G 부분 상실) 부분 지지, H4 미지지.
 
 ### 정직한 한계
 
 - ΔΔG·단백질 반감기·발현량·복합체 양 **직접 측정 없음**(모두 정적 프록시). H-bond는 수소 원자 부재로 거리 기준만.
 - **AF3 정적 한계**: 20모델 삼인방(§3.12)은 전역 접힘·계면·Gate·FAD–NADPH 기하 불변, has_clash 0 가운데 세 국소 지문(D564G: pLDDT −3.92·턴 534–544 이동; T186P: φ/ψ 이동·턴 155–163 이동; A180G: Cβ 소실뿐)만 보인다. AF3는 ΔΔG를 보고하지 않으므로 M1을 판정하지 못한다(입력 08·09 미제출).
-- Trx2–ERFAD 접촉은 10개 AF3 모델 중 4개에서만(PAE ~29) → 저신뢰. 캐비티 정량은 격자 flood-fill로 판정 불가 → [미확인].
+- Trx2–ERFAD 접촉은 10개 AF3 모델 중 4개에서만(PAE ~29) → 저신뢰(v1.3.0 20모델 분석: 15/20이나 BSA 183 ± 165 Å²로 약함). 캐비티 정량은 격자 flood-fill로 판정 불가 → [미확인].
+- **v1.3.0 §3.13 한계**: INTERVAL 전혈(−0.645) vs GTEx v10 전혈(−0.184) 3.5배 불일치의 원인 미상[미확인]; 6-BT 생성 조직 미확립; d50은 TPM 경험적 역정규 근사(보수적); FOXRED2 발현 데이터 GTEx v10 0행(공발현 미분석); T186P LD 검정력 제한(5 hap).
 - EAS에서 Asp564Gly·Thr186Pro 사실상 부재(gnomADg EAS 0 %)로 동아시아 검증 불가.
 - pQTL [미확인]. Twins/조직 eQTL 크기 차이는 검증하지 않음. 본 문서는 계산 프리프린트이며 의료 조언이 아니다.

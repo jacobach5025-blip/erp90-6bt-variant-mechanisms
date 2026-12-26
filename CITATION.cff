@@ -1,6 +1,6 @@
-# 업데이트: 2026-12-26 17:30 KST
+# 업데이트: 2026-12-26 18:25 KST
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771) and the two prior papers it builds on."
+message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771; the v1.3.0 Version DOI will be assigned at Release v1.3.0) and the two prior papers it builds on."
 type: software
 title: "Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis"
 abstract: >-
@@ -33,10 +33,24 @@ abstract: >-
   beyond noise (153 CA 0.14 A). These are static local fingerprints, not a ddG or stability measurement.
   AlphaMissense/REVEL low scores reflect a disease-pathogenicity axis, not a quantitative-trait loss-of-function
   axis. AF3 variant inputs 05-09 (seed 1356536054): 05 (A180Gly), 06 (D564Gly) and 07 (Thr186Pro) completed and analysed; 08, 09 not submitted.
+  v1.3.0 stress test of the 3.7x effect-size paradox (Section 3.13, Figure 5): the excess holds only under the INTERVAL whole-blood
+  eQTL anchor (beta_exp -0.6446, slope 0.377). Same variant rs113569986 in GTEx v10 whole blood: beta -0.1840 +/- 0.0400 (P = 4.9e-6),
+  3.5x smaller (z = 9.56, p = 1.2e-21) -> slope 1.319 +/- 0.330 -> full-loss prediction -1.319 +/- 0.330 SD -> A180G obs/pred 0.68
+  (z = +1.25, p = 0.21). Two eQTL variants give slopes 0.377 vs 0.959 (diff z = 5.62, p = 1.95e-8; I2 = 96.8 %; DerSimonian-Laird
+  random-effects 0.663 +/- 0.291). Tissue d50 (SD size of a 50 % median TPM reduction: whole blood 0.95, liver 1.58, kidney cortex 1.20,
+  small intestine 2.59, pancreas 1.39, colon 1.81, stomach 1.79, testis 2.82 SD) with GTEx v10 tissue eQTLs gives obs/pred 0.56-1.26,
+  all |z| <= 1.21 (p >= 0.23); random-effects slope x whole-blood d50 z = -0.96 (p = 0.34). What survives: within-cohort ratio
+  A180G/rs113569986 = 3.71 (95 % CI 3.04-4.52; Q = 1.4, p = 0.50; CLSA 3.71, GCKD plasma 4.29, Yang EUR 2.97); A180G-T186P
+  independence (EUR r = -0.010, r2 = 0.00010; 0 of 5,180 phased haplotypes co-occurring; conditional z = -5.12, p = 3.1e-7); Trx2 as the
+  sole Trx1-Trx3 core bridge (Trx1-Trx2 1,334 +/- 13 A2, Trx2-Trx3 1,053 +/- 25 A2, Trx1-Trx3 0/20 models; conservation 52.5 % vs Trx5
+  35.7 %; WT within-run CA RMSD 0.213 vs 0.416 A; disulfide C189-C199 vs none; ERFAD-interface BSA 183 +/- 165 vs 799 +/- 15 A2).
+  rs113569986 is negative in all 45 significant GTEx v10 tissues; E486K is the GTEx whole-blood eQTL haplotype (rs117748435, D' = 1).
+  Hypothesis re-adjudication H1-H4: H2 (tissue/eQTL scale illusion) leading; H1 (dominant-negative/co-ERAD) possible but its
+  necessity much weakened; H3 (D564G partial loss) partially supported; H4 unsupported.
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
-version: "1.2.0"
+version: "1.3.0"
 date-released: 2026-12-26
 license: CC-BY-4.0
 keywords:
@@ -54,16 +68,19 @@ keywords:
   - Asp564Gly
   - rs113569986
   - effect-size paradox
+  - eQTL scale
+  - tissue d50
+  - Trx2 bridge
   - Claude Conjecture 292
   - 14q22.1
-doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.2.0 Version DOI: 10.5281/zenodo.25650617; v1.0.0 Version DOI: 10.5281/zenodo.25649771
+doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.2.0 Version DOI: 10.5281/zenodo.25650617; v1.0.0 Version DOI: 10.5281/zenodo.25649771; v1.3.0 Version DOI to be assigned at Release v1.3.0
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25649770"
     description: "Concept DOI (Paper 3 series, always latest version)"
   - type: doi
     value: "10.5281/zenodo.25650617"
-    description: "Version DOI of v1.2.0 (current release)"
+    description: "Version DOI of v1.2.0"
   - type: doi
     value: "10.5281/zenodo.25649771"
     description: "Version DOI of v1.0.0 (first edition)"

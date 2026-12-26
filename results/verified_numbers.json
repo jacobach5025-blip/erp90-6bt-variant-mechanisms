@@ -2,9 +2,9 @@
  "_meta": {
   "title": "ERp90 (TXNDC16) 6-BT GWAS variant mechanisms - machine-readable key values",
   "author": "Gilboda (@gilboda1), Ph.D.",
-  "version": "1.2.0",
-  "updated": "2026-12-26 17:30 KST",
-  "업데이트": "2026-12-26 17:30 KST",
+  "version": "1.3.0",
+  "updated": "2026-12-26 18:25 KST",
+  "업데이트": "2026-12-26 18:25 KST",
   "data_date": "2026-12-26 (KST)",
   "series": {
    "paper1_doi": "10.5281/zenodo.25646247",
@@ -15,8 +15,9 @@
    "paper2_version": "v1.0.0",
    "paper3_concept_doi": "10.5281/zenodo.25649770",
    "paper3_version_doi_v1_0_0": "10.5281/zenodo.25649771",
-   "paper3_doi": "10.5281/zenodo.25649770",
-   "paper3_version_doi_v1_2_0": "to be issued at Release v1.2.0 (not yet published at 2026-12-26)"
+   "paper3_version_doi_v1_2_0": "10.5281/zenodo.25650617",
+   "paper3_version_doi_v1_3_0": "to be issued at Release v1.3.0 (local-only at 2026-12-26)",
+   "paper3_doi": "10.5281/zenodo.25649770"
   },
   "grade_legend": {
    "DB확인": "public DB/API raw response",
@@ -2303,6 +2304,7 @@
    "D564G": "1.7x",
    "E486K": "1.2x"
   },
+  "paradox_stress_test_v1_3_0": "see VN['paradox'] (MANUSCRIPT §3.13, Figure 5): the 3.7x excess holds only under the INTERVAL whole-blood eQTL anchor (slope 0.377); GTEx v10 whole blood 3.5x smaller (z=9.56), tissue d50 obs/pred 0.56-1.26, random-effects z=-0.96",
   "gtex_v10_note": "rs113569986 multi-tissue NES -0.20 to -0.52; A180G whole blood P=0.71, tibial artery P=1.6e-5 NES +0.29",
   "METSIM_lead_p": "6.8e-100"
  },
@@ -18210,5 +18212,1453 @@
     }
    ]
   }
+ },
+ "paradox": {
+  "_meta": {
+   "title": "Paper 3 v1.3.0 §3.13 — '3.7× paradox' stress-test and Trx2 bridge: machine-readable key values",
+   "author": "Gilboda (@gilboda1), Ph.D.",
+   "version": "1.3.0",
+   "updated": "2026-12-26 18:25 KST",
+   "업데이트": "2026-12-26 18:25 KST",
+   "source_report": "research/erfad-6bt/paradox-trx2-vs-trx5-2026-12-26.md (v1.0, 2026-12-26 17:50 KST)",
+   "source_scripts": "research/erfad-6bt/paradox-trx2-vs-trx5/*.py (copied to scripts/paradox/)",
+   "figure": "figures/fig5_paradox_falsification.png (4 panels, 300 dpi, 4,650×3,750 px)",
+   "data": [
+    "GTEx Portal API v2 (v8, v10) singleTissueEqtl / geneExpression / medianGeneExpression",
+    "eQTL Catalogue r8 QTS000015 (GTEx v10, ge) 8 tissues",
+    "1000 Genomes 30x high-coverage phased VCF chr14 (2,590 unrelated = 5,180 haplotypes; EUR 1,050)",
+    "CLSA (GCST90200201), GCKD plasma (GCST90264725), GCKD urine 5-BT (GCST90264678), Yang EUR (GCST90616200), METSIM PheWeb C100020414",
+    "20 same-seed (1356536054) AF3 models; WT 5-model SASA BSA; Deep MSA n=9,560"
+   ],
+   "grades": {
+    "DB확인": "public DB/API raw response",
+    "자체분석": "direct calculation",
+    "추론": "interpretation",
+    "미확인": "not verified"
+   },
+   "one_line_conclusion": "The 3.7× excess exists only under the INTERVAL whole-blood eQTL anchor and the whole-blood SD unit; what survives is the replicated within-cohort relative ratio (3.71, 95% CI 3.04–4.52), the complete A180G–T186P independence (r²=0.00010; 0/5,180 co-occurring haplotypes; conditional z=−5.12), and Trx2 as the sole Trx1–Trx3 core bridge."
+  },
+  "slope": {
+   "rs113569986_INTERVAL_whole_blood": {
+    "eQTL_beta": -0.644585,
+    "eQTL_se": 0.0269012,
+    "gwas_beta_CLSA": -0.242728,
+    "gwas_se_CLSA": 0.0302926,
+    "slope": 0.3766,
+    "se": 0.0496,
+    "ci95_delta": [
+     0.2794,
+     0.4737
+    ],
+    "ci95_bootstrap_20000": [
+     0.2812,
+     0.4763
+    ]
+   },
+   "rs7155490_E486K_INTERVAL_whole_blood": {
+    "eQTL_beta": -0.309618,
+    "eQTL_se": 0.0196525,
+    "gwas_beta_CLSA": -0.297,
+    "gwas_se_CLSA": 0.021,
+    "slope": 0.9592,
+    "se": 0.0911,
+    "ci95_delta": [
+     0.7806,
+     1.1379
+    ]
+   },
+   "between_two_eQTL_variants": {
+    "diff": 0.5827,
+    "z": 5.616,
+    "p": 1.948900554928857e-08
+   },
+   "fixed_effect_IVW": {
+    "pooled": 0.5095,
+    "se": 0.0435,
+    "Q": 31.54,
+    "Q_p": 1.94890055492885e-08
+   },
+   "random_effects_DerSimonian_Laird": {
+    "mu": 0.6629,
+    "se": 0.2913,
+    "tau": 0.4054,
+    "tau2": 0.16438,
+    "I2": 0.9683
+   },
+   "GTEx_v10_whole_blood_slope_rs113569986": {
+    "eQTL_beta": -0.184025,
+    "eQTL_se": 0.0399751,
+    "eQTL_p": 4.88815e-06,
+    "gtex_api_NES": -0.1994973123073578,
+    "gtex_api_p": 3.835610129526643e-08,
+    "n": 800,
+    "slope_of_6BT_on_expression": 1.319,
+    "slope_se": 0.3304
+   },
+   "INTERVAL_vs_GTEx_whole_blood_same_variant": {
+    "INTERVAL_beta": -0.644585,
+    "GTEx_v10_beta": -0.184025,
+    "ratio_INTERVAL_over_GTEx": 3.5,
+    "diff": -0.461,
+    "z": -9.56,
+    "p": 1.1960295532457889e-21
+   }
+  },
+  "prediction_tests": {
+   "original_assumption_beta_exp_minus1SD_slope_INTERVAL": {
+    "obs": -0.90152,
+    "obs_se": 0.0451165,
+    "pred": -0.377,
+    "pred_se": 0.05,
+    "obs_over_pred": 2.39,
+    "z": -7.83,
+    "p": 4.750075114742524e-15
+   },
+   "original_assumption_T186P": {
+    "obs": -0.906982,
+    "obs_se": 0.184475,
+    "pred": -0.377,
+    "pred_se": 0.05,
+    "obs_over_pred": 2.41,
+    "z": -2.78,
+    "p": 0.005489001039124646
+   },
+   "original_assumption_D564G": {
+    "obs": -0.417786,
+    "obs_se": 0.045136,
+    "pred": -0.377,
+    "pred_se": 0.05,
+    "obs_over_pred": 1.11,
+    "z": -0.61,
+    "p": 0.5385673252079304
+   },
+   "original_assumption_E486K": {
+    "obs": -0.297,
+    "obs_se": 0.021,
+    "pred": -0.377,
+    "pred_se": 0.05,
+    "obs_over_pred": 0.79,
+    "z": 1.48,
+    "p": 0.1393119327542606
+   },
+   "same_assumption_with_GTEx_v10_whole_blood_slope_A180G": {
+    "obs": -0.90152,
+    "obs_se": 0.0451165,
+    "pred": -1.319,
+    "pred_se": 0.33,
+    "obs_over_pred": 0.68,
+    "z": 1.25,
+    "p": 0.21065195040525672
+   },
+   "same_assumption_with_GTEx_v10_whole_blood_slope_T186P": {
+    "obs": -0.906982,
+    "obs_se": 0.184475,
+    "pred": -1.319,
+    "pred_se": 0.33,
+    "obs_over_pred": 0.69,
+    "z": 1.09,
+    "p": 0.27628885576642365
+   },
+   "random_effects_slope_x_whole_blood_d50_A180G": {
+    "obs": -0.90152,
+    "obs_se": 0.0451165,
+    "pred": -0.63,
+    "pred_se": 0.279,
+    "obs_over_pred": 1.43,
+    "z": -0.96,
+    "p": 0.33574648085177444
+   },
+   "random_effects_slope_x_whole_blood_d50_T186P": {
+    "obs": -0.906982,
+    "obs_se": 0.184475,
+    "pred": -0.63,
+    "pred_se": 0.279,
+    "obs_over_pred": 1.44,
+    "z": -0.83,
+    "p": 0.4068262530296976
+   },
+   "implied_theta_SD_A180G": {
+    "INTERVAL": -2.39,
+    "GTExWB": -0.68,
+    "SI": -2.2,
+    "Pancreas": -1.76,
+    "Colon": -1.89,
+    "Kidney": -1.27,
+    "Liver": -0.89,
+    "Testis": -3.34
+   },
+   "theta_over_d50_pct_A180G": {
+    "INTERVAL_whole_blood": 252,
+    "GTEx_whole_blood": 72,
+    "liver": 56,
+    "kidney_cortex": 106,
+    "small_intestine": 85,
+    "pancreas": 127,
+    "colon": 105,
+    "stomach": 79,
+    "testis": 118
+   },
+   "range_obs_over_pred_tissue_scales_A180G": [
+    0.56,
+    1.26
+   ],
+   "max_abs_z_tissue_scales_A180G": 1.21,
+   "min_p_tissue_scales_A180G": 0.226
+  },
+  "tissue_models": {
+   "Whole_Blood": {
+    "eqtl_beta": -0.184,
+    "eqtl_se": 0.04,
+    "eqtl_p": 4.88815e-06,
+    "gtex_nes_api": {
+     "nes": -0.1994973123073578,
+     "p": 3.835610129526643e-08
+    },
+    "slope": 1.319,
+    "slope_se": 0.3304,
+    "d50_SD": 0.95,
+    "d50_boot_sd": 0.05,
+    "d50_ci95": [
+     0.87,
+     1.06
+    ],
+    "n_samples": 803,
+    "median_TPM": 1.3,
+    "sd_log2TPM": 1.061,
+    "full_LoF_prediction_obs_A180G": -1.253,
+    "prediction_se": 0.321,
+    "obs_over_pred": 0.72,
+    "z": 1.09,
+    "p": 0.2778361409641019
+   },
+   "Liver": {
+    "eqtl_beta": -0.2389,
+    "eqtl_se": 0.1087,
+    "eqtl_p": 0.0290406,
+    "gtex_nes_api": null,
+    "slope": 1.0161,
+    "slope_se": 0.4795,
+    "d50_SD": 1.58,
+    "d50_boot_sd": 0.13,
+    "d50_ci95": [
+     1.35,
+     1.87
+    ],
+    "n_samples": 262,
+    "median_TPM": 1.68,
+    "sd_log2TPM": 0.637,
+    "full_LoF_prediction_obs_A180G": -1.605,
+    "prediction_se": 0.769,
+    "obs_over_pred": 0.56,
+    "z": 0.91,
+    "p": 0.36086501270244903
+   },
+   "Kidney_Cortex": {
+    "eqtl_beta": -0.343,
+    "eqtl_se": 0.1916,
+    "eqtl_p": 0.0772851,
+    "gtex_nes_api": null,
+    "slope": 0.7077,
+    "slope_se": 0.4051,
+    "d50_SD": 1.2,
+    "d50_boot_sd": 0.2,
+    "d50_ci95": [
+     0.87,
+     1.66
+    ],
+    "n_samples": 104,
+    "median_TPM": 1.69,
+    "sd_log2TPM": 0.925,
+    "full_LoF_prediction_obs_A180G": -0.849,
+    "prediction_se": 0.506,
+    "obs_over_pred": 1.06,
+    "z": -0.1,
+    "p": 0.918003179642039
+   },
+   "Small_Intestine_Terminal_Ileum": {
+    "eqtl_beta": -0.5935,
+    "eqtl_se": 0.0996,
+    "eqtl_p": 1.46399e-08,
+    "gtex_nes_api": {
+     "nes": -0.5157730579376221,
+     "p": 4.0847993194086175e-08
+    },
+    "slope": 0.409,
+    "slope_se": 0.0855,
+    "d50_SD": 2.59,
+    "d50_boot_sd": 0.69,
+    "d50_ci95": [
+     1.71,
+     3.72
+    ],
+    "n_samples": 207,
+    "median_TPM": 4.9,
+    "sd_log2TPM": 0.551,
+    "full_LoF_prediction_obs_A180G": -1.059,
+    "prediction_se": 0.359,
+    "obs_over_pred": 0.85,
+    "z": 0.44,
+    "p": 0.6626178268952593
+   },
+   "Pancreas": {
+    "eqtl_beta": -0.4729,
+    "eqtl_se": 0.0728,
+    "eqtl_p": 3.41921e-10,
+    "gtex_nes_api": {
+     "nes": -0.389098584651947,
+     "p": 7.2699370210672725e-09
+    },
+    "slope": 0.5132,
+    "slope_se": 0.1017,
+    "d50_SD": 1.39,
+    "d50_boot_sd": 0.09,
+    "d50_ci95": [
+     1.22,
+     1.6
+    ],
+    "n_samples": 362,
+    "median_TPM": 2.86,
+    "sd_log2TPM": 0.609,
+    "full_LoF_prediction_obs_A180G": -0.713,
+    "prediction_se": 0.149,
+    "obs_over_pred": 1.26,
+    "z": -1.21,
+    "p": 0.2261889770812277
+   },
+   "Colon_Transverse": {
+    "eqtl_beta": -0.5097,
+    "eqtl_se": 0.0578,
+    "eqtl_p": 3.09046e-17,
+    "gtex_nes_api": {
+     "nes": -0.45042291283607483,
+     "p": 2.2034995042785968e-18
+    },
+    "slope": 0.4762,
+    "slope_se": 0.0803,
+    "d50_SD": 1.81,
+    "d50_boot_sd": 0.12,
+    "d50_ci95": [
+     1.62,
+     2.08
+    ],
+    "n_samples": 479,
+    "median_TPM": 5.44,
+    "sd_log2TPM": 0.595,
+    "full_LoF_prediction_obs_A180G": -0.862,
+    "prediction_se": 0.156,
+    "obs_over_pred": 1.05,
+    "z": -0.24,
+    "p": 0.8074662479405055
+   },
+   "Stomach": {
+    "eqtl_beta": -0.3825,
+    "eqtl_se": 0.0677,
+    "eqtl_p": 3.40442e-08,
+    "gtex_nes_api": {
+     "nes": -0.4161836802959442,
+     "p": 1.0608819466724848e-10
+    },
+    "slope": 0.6346,
+    "slope_se": 0.1375,
+    "d50_SD": 1.79,
+    "d50_boot_sd": 0.13,
+    "d50_ci95": [
+     1.61,
+     2.06
+    ],
+    "n_samples": 407,
+    "median_TPM": 5.38,
+    "sd_log2TPM": 0.557,
+    "full_LoF_prediction_obs_A180G": -1.136,
+    "prediction_se": 0.26,
+    "obs_over_pred": 0.79,
+    "z": 0.89,
+    "p": 0.37369632598492775
+   },
+   "Testis": {
+    "eqtl_beta": -0.8996,
+    "eqtl_se": 0.0576,
+    "eqtl_p": 3.51126e-42,
+    "gtex_nes_api": {
+     "nes": -0.7864792346954346,
+     "p": 1.4140004193199408e-40
+    },
+    "slope": 0.2698,
+    "slope_se": 0.0378,
+    "d50_SD": 2.82,
+    "d50_boot_sd": 0.51,
+    "d50_ci95": [
+     2.44,
+     3.72
+    ],
+    "n_samples": 414,
+    "median_TPM": 9.32,
+    "sd_log2TPM": 0.353,
+    "full_LoF_prediction_obs_A180G": -0.761,
+    "prediction_se": 0.174,
+    "obs_over_pred": 1.18,
+    "z": -0.78,
+    "p": 0.4342807807462695
+   },
+   "Whole_Blood_INTERVAL": {
+    "eqtl_beta": -0.6446,
+    "eqtl_se": 0.0269,
+    "eqtl_p": null,
+    "gtex_nes_api": null,
+    "slope": 0.3766,
+    "slope_se": 0.0496,
+    "d50_SD": 0.95,
+    "d50_boot_sd": 0.05,
+    "d50_ci95": [
+     0.87,
+     1.06
+    ],
+    "n_samples": 803,
+    "median_TPM": 1.3,
+    "sd_log2TPM": 1.061,
+    "full_LoF_prediction_obs_A180G": -0.358,
+    "prediction_se": 0.051,
+    "obs_over_pred": 2.52,
+    "z": -8.01,
+    "p": 1.1258073262052524e-15
+   }
+  },
+  "cohort_consistency_absolute_beta": {
+   "A180G": {
+    "n_cohorts": 5,
+    "Q": 659.2,
+    "df": 4,
+    "p": 2.3781284662906215e-141,
+    "I2": 99.4,
+    "cohorts": {
+     "CLSA": {
+      "beta": -0.90152,
+      "se": 0.0451165,
+      "z": -19.98
+     },
+     "GCKD_plasma": {
+      "beta": -0.433,
+      "se": 0.026861,
+      "z": -16.12
+     },
+     "GCKD_urine5BT": {
+      "beta": -0.298,
+      "se": 0.072,
+      "z": -4.14
+     },
+     "Yang_EUR": {
+      "beta": -0.0981368,
+      "se": 0.0114286,
+      "z": -8.59
+     },
+     "METSIM": {
+      "beta": -1.0,
+      "se": 0.049,
+      "z": -20.41
+     }
+    }
+   },
+   "D564G": {
+    "n_cohorts": 5,
+    "Q": 159.3,
+    "df": 4,
+    "p": 2.1038701764551614e-33,
+    "I2": 97.5,
+    "cohorts": {
+     "CLSA": {
+      "beta": -0.417786,
+      "se": 0.045136,
+      "z": -9.26
+     },
+     "GCKD_plasma": {
+      "beta": -0.249789,
+      "se": 0.030105,
+      "z": -8.3
+     },
+     "GCKD_urine5BT": {
+      "beta": -0.215,
+      "se": 0.069,
+      "z": -3.12
+     },
+     "Yang_EUR": {
+      "beta": -0.053,
+      "se": 0.013,
+      "z": -4.08
+     },
+     "METSIM": {
+      "beta": -0.48,
+      "se": 0.043,
+      "z": -11.16
+     }
+    }
+   },
+   "T186P": {
+    "n_cohorts": 2,
+    "Q": 0.7,
+    "df": 1,
+    "p": 0.4045799401240747,
+    "I2": 0,
+    "cohorts": {
+     "CLSA": {
+      "beta": -0.906982,
+      "se": 0.184475,
+      "z": -4.92
+     },
+     "METSIM": {
+      "beta": -1.1,
+      "se": 0.14,
+      "z": -7.86
+     }
+    }
+   },
+   "E486K": {
+    "n_cohorts": 5,
+    "Q": 245.1,
+    "df": 4,
+    "p": 7.322975806575859e-52,
+    "I2": 98.4,
+    "cohorts": {
+     "CLSA": {
+      "beta": -0.297,
+      "se": 0.021,
+      "z": -14.14
+     },
+     "GCKD_plasma": {
+      "beta": -0.153,
+      "se": 0.013,
+      "z": -11.77
+     },
+     "GCKD_urine5BT": {
+      "beta": -0.098,
+      "se": 0.03,
+      "z": -3.27
+     },
+     "Yang_EUR": {
+      "beta": -0.039,
+      "se": 0.005,
+      "z": -7.8
+     },
+     "METSIM": {
+      "beta": -0.23,
+      "se": 0.023,
+      "z": -10.0
+     }
+    }
+   },
+   "eQTL": {
+    "n_cohorts": 4,
+    "Q": 53.6,
+    "df": 3,
+    "p": 1.352718135313475e-11,
+    "I2": 94.4,
+    "cohorts": {
+     "CLSA": {
+      "beta": -0.242728,
+      "se": 0.0302926,
+      "z": -8.01
+     },
+     "GCKD_plasma": {
+      "beta": -0.101,
+      "se": 0.019,
+      "z": -5.32
+     },
+     "GCKD_urine5BT": {
+      "beta": -0.059,
+      "se": 0.044,
+      "z": -1.34
+     },
+     "Yang_EUR": {
+      "beta": -0.033,
+      "se": 0.007,
+      "z": -4.71
+     }
+    }
+   }
+  },
+  "within_cohort_ratios": {
+   "A180G": {
+    "cohorts": {
+     "CLSA": {
+      "ratio": 3.71,
+      "se": 0.5
+     },
+     "GCKD_plasma": {
+      "ratio": 4.29,
+      "se": 0.85
+     },
+     "GCKD_urine5BT": {
+      "ratio": 5.05,
+      "se": 3.96
+     },
+     "Yang_EUR": {
+      "ratio": 2.97,
+      "se": 0.72
+     }
+    },
+    "pooled_ratio": 3.71,
+    "ci95": [
+     3.04,
+     4.52
+    ],
+    "cohorts_used": [
+     "CLSA",
+     "GCKD_plasma",
+     "Yang_EUR"
+    ],
+    "Q": 1.4,
+    "df": 2,
+    "p_heterogeneity": 0.5045309804397036
+   },
+   "T186P": {
+    "cohorts": {
+     "CLSA": {
+      "ratio": 3.74,
+      "se": 0.89
+     }
+    },
+    "pooled_ratio": 3.74,
+    "ci95": [
+     2.34,
+     5.96
+    ],
+    "cohorts_used": [
+     "CLSA"
+    ],
+    "Q": 0.0,
+    "df": 0,
+    "p_heterogeneity": null
+   },
+   "D564G": {
+    "cohorts": {
+     "CLSA": {
+      "ratio": 1.72,
+      "se": 0.28
+     },
+     "GCKD_plasma": {
+      "ratio": 2.47,
+      "se": 0.55
+     },
+     "GCKD_urine5BT": {
+      "ratio": 3.64,
+      "se": 2.96
+     },
+     "Yang_EUR": {
+      "ratio": 1.61,
+      "se": 0.52
+     }
+    },
+    "pooled_ratio": 1.9,
+    "ci95": [
+     1.49,
+     2.42
+    ],
+    "cohorts_used": [
+     "CLSA",
+     "GCKD_plasma",
+     "Yang_EUR"
+    ],
+    "Q": 2.0,
+    "df": 2,
+    "p_heterogeneity": 0.3643014531990012
+   },
+   "E486K": {
+    "cohorts": {
+     "CLSA": {
+      "ratio": 1.22,
+      "se": 0.18
+     },
+     "GCKD_plasma": {
+      "ratio": 1.51,
+      "se": 0.31
+     },
+     "GCKD_urine5BT": {
+      "ratio": 1.66,
+      "se": 1.34
+     },
+     "Yang_EUR": {
+      "ratio": 1.18,
+      "se": 0.29
+     }
+    },
+    "pooled_ratio": 1.29,
+    "ci95": [
+     1.04,
+     1.59
+    ],
+    "cohorts_used": [
+     "CLSA",
+     "GCKD_plasma",
+     "Yang_EUR"
+    ],
+    "Q": 0.9,
+    "df": 2,
+    "p_heterogeneity": 0.6485655281013707
+   }
+  },
+  "ld_phased_1000g": {
+   "EUR": {
+    "A180G_T186P": {
+     "n_haps": 1050,
+     "f_a": 0.02571,
+     "f_b": 0.00381,
+     "r": -0.01,
+     "r2": 0.000101,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      27,
+      4,
+      1019
+     ]
+    },
+    "A180G_D564G": {
+     "n_haps": 1050,
+     "f_a": 0.02571,
+     "f_b": 0.03048,
+     "r": -0.0288,
+     "r2": 0.00083,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      27,
+      32,
+      991
+     ]
+    },
+    "A180G_rs113569986": {
+     "n_haps": 1050,
+     "f_a": 0.02571,
+     "f_b": 0.06667,
+     "r": -0.0434,
+     "r2": 0.001885,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      27,
+      70,
+      953
+     ]
+    },
+    "T186P_D564G": {
+     "n_haps": 1050,
+     "f_a": 0.00381,
+     "f_b": 0.03048,
+     "r": -0.011,
+     "r2": 0.00012,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      4,
+      32,
+      1014
+     ]
+    },
+    "T186P_rs113569986": {
+     "n_haps": 1050,
+     "f_a": 0.00381,
+     "f_b": 0.06667,
+     "r": -0.0165,
+     "r2": 0.000273,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      4,
+      70,
+      976
+     ]
+    },
+    "D564G_rs113569986": {
+     "n_haps": 1050,
+     "f_a": 0.03048,
+     "f_b": 0.06667,
+     "r": -0.0474,
+     "r2": 0.002245,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      32,
+      70,
+      948
+     ]
+    },
+    "A180G_E486K": {
+     "n_haps": 1050,
+     "f_a": 0.02571,
+     "f_b": 0.17333,
+     "r": 0.3548,
+     "r2": 0.125874,
+     "Dprime": 1.0,
+     "haps_11_10_01_00": [
+      27,
+      0,
+      155,
+      868
+     ]
+    },
+    "rs113569986_E486K": {
+     "n_haps": 1050,
+     "f_a": 0.06667,
+     "f_b": 0.17333,
+     "r": 0.5736,
+     "r2": 0.328987,
+     "Dprime": 0.983,
+     "haps_11_10_01_00": [
+      69,
+      1,
+      113,
+      867
+     ]
+    },
+    "GTExWBtop_rs117748435_E486K": {
+     "n_haps": 1050,
+     "f_a": 0.06667,
+     "f_b": 0.17333,
+     "r": 0.5837,
+     "r2": 0.340659,
+     "Dprime": 1.0,
+     "haps_11_10_01_00": [
+      70,
+      0,
+      112,
+      868
+     ]
+    }
+   },
+   "ALL": {
+    "A180G_T186P": {
+     "n_haps": 5180,
+     "f_a": 0.01448,
+     "f_b": 0.00097,
+     "r": -0.0038,
+     "r2": 1.4e-05,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      75,
+      5,
+      5100
+     ]
+    },
+    "A180G_D564G": {
+     "n_haps": 5180,
+     "f_a": 0.01448,
+     "f_b": 0.00849,
+     "r": -0.0112,
+     "r2": 0.000126,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      75,
+      44,
+      5061
+     ]
+    },
+    "A180G_rs113569986": {
+     "n_haps": 5180,
+     "f_a": 0.01448,
+     "f_b": 0.04054,
+     "r": -0.0249,
+     "r2": 0.000621,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      75,
+      210,
+      4895
+     ]
+    },
+    "T186P_D564G": {
+     "n_haps": 5180,
+     "f_a": 0.00097,
+     "f_b": 0.00849,
+     "r": -0.0029,
+     "r2": 8e-06,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      5,
+      44,
+      5131
+     ]
+    },
+    "T186P_rs113569986": {
+     "n_haps": 5180,
+     "f_a": 0.00097,
+     "f_b": 0.04054,
+     "r": -0.0064,
+     "r2": 4.1e-05,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      5,
+      210,
+      4965
+     ]
+    },
+    "D564G_rs113569986": {
+     "n_haps": 5180,
+     "f_a": 0.00849,
+     "f_b": 0.04054,
+     "r": -0.019,
+     "r2": 0.000362,
+     "Dprime": -1.0,
+     "haps_11_10_01_00": [
+      0,
+      44,
+      210,
+      4926
+     ]
+    },
+    "A180G_E486K": {
+     "n_haps": 5180,
+     "f_a": 0.01448,
+     "f_b": 0.22066,
+     "r": 0.2278,
+     "r2": 0.051889,
+     "Dprime": 1.0,
+     "haps_11_10_01_00": [
+      75,
+      0,
+      1068,
+      4037
+     ]
+    },
+    "rs113569986_E486K": {
+     "n_haps": 5180,
+     "f_a": 0.04054,
+     "f_b": 0.22066,
+     "r": 0.2707,
+     "r2": 0.073252,
+     "Dprime": 0.701,
+     "haps_11_10_01_00": [
+      161,
+      49,
+      982,
+      3988
+     ]
+    },
+    "GTExWBtop_rs117748435_E486K": {
+     "n_haps": 5180,
+     "f_a": 0.03127,
+     "f_b": 0.22066,
+     "r": 0.3377,
+     "r2": 0.114024,
+     "Dprime": 1.0,
+     "haps_11_10_01_00": [
+      162,
+      0,
+      981,
+      4037
+     ]
+    }
+   },
+   "notes": {
+    "A180G_T186P": "no co-occurring haplotype in 5,180 haplotypes (A180G 75, T186P 5); expected 0.07 under independence; P(0)=0.93; D'=-1 is a rarity artefact",
+    "conditional_z_EUR": {
+     "r_used": -0.01,
+     "z_T186P_given_A180G": -5.12,
+     "p_T186P_given_A180G": 3.1103616847131436e-07,
+     "z_A180G_given_T186P": -20.03,
+     "conditional_beta_T186P_unchanged": -0.907,
+     "z_uncond_T186P": -4.92,
+     "z_uncond_A180G": -19.98
+    },
+    "conditional_z_ALL": {
+     "r_used": -0.0038,
+     "z_T186P_given_A180G": -4.99,
+     "p_T186P_given_A180G": 5.959480482160413e-07
+    }
+   }
+  },
+  "eqtl_tissue_comparison_vs_INTERVAL": {
+   "Whole_Blood": {
+    "beta": -0.184025,
+    "se": 0.0399751,
+    "diff_vs_INTERVAL": 0.461,
+    "z_vs_INTERVAL": 9.56,
+    "p_vs_INTERVAL": 1.1960295532457889e-21
+   },
+   "Liver": {
+    "beta": -0.23888,
+    "se": 0.10872,
+    "diff_vs_INTERVAL": 0.406,
+    "z_vs_INTERVAL": 3.62,
+    "p_vs_INTERVAL": 0.000291873827392077
+   },
+   "Kidney_Cortex": {
+    "beta": -0.343001,
+    "se": 0.19162,
+    "diff_vs_INTERVAL": 0.302,
+    "z_vs_INTERVAL": 1.56,
+    "p_vs_INTERVAL": 0.11909559483189078
+   },
+   "Small_Intestine_Terminal_Ileum": {
+    "beta": -0.593481,
+    "se": 0.0995963,
+    "diff_vs_INTERVAL": 0.051,
+    "z_vs_INTERVAL": 0.5,
+    "p_vs_INTERVAL": 0.6203460741052768
+   },
+   "Pancreas": {
+    "beta": -0.47294,
+    "se": 0.0728275,
+    "diff_vs_INTERVAL": 0.172,
+    "z_vs_INTERVAL": 2.21,
+    "p_vs_INTERVAL": 0.027045318528526905
+   },
+   "Colon_Transverse": {
+    "beta": -0.509725,
+    "se": 0.0577799,
+    "diff_vs_INTERVAL": 0.135,
+    "z_vs_INTERVAL": 2.12,
+    "p_vs_INTERVAL": 0.034350070326860445
+   },
+   "Stomach": {
+    "beta": -0.382514,
+    "se": 0.0677395,
+    "diff_vs_INTERVAL": 0.262,
+    "z_vs_INTERVAL": 3.6,
+    "p_vs_INTERVAL": 0.00032358601884620547
+   },
+   "Testis": {
+    "beta": -0.899626,
+    "se": 0.0576183,
+    "diff_vs_INTERVAL": -0.255,
+    "z_vs_INTERVAL": -4.01,
+    "p_vs_INTERVAL": 6.0518184084526464e-05
+   }
+  },
+  "gtex_v10_notes": {
+   "rs113569986_significant_tissues_GTEx_v10": 45,
+   "sign_flips": 0,
+   "whole_blood_NES": -0.199,
+   "whole_blood_is_smallest": true,
+   "solid_tissue_2_to_3x_larger": true,
+   "gtex_v10_significant_eQTL_count_TXNDC16": {
+    "whole_blood": 147,
+    "small_intestine": 111,
+    "pancreas": 243,
+    "colon_sigmoid": 163,
+    "colon_transverse": 353,
+    "stomach": 193,
+    "testis": 323,
+    "artery_tibial": 435,
+    "liver": 0,
+    "kidney_cortex": 0,
+    "kidney_medulla": 0
+   },
+   "whole_blood_top_variant": {
+    "rsid": "rs117748435",
+    "NES": -0.221,
+    "p": 1.9e-09,
+    "E486K_proxy_Dprime": 1.0,
+    "E486K_r": 0.58,
+    "E486K_r2": 0.34
+   },
+   "v8_same_pattern": {
+    "whole_blood_NES": -0.202,
+    "whole_blood_p": 1.5e-06,
+    "small_intestine": -0.562,
+    "pancreas": -0.419,
+    "colon": -0.453,
+    "testis": -0.826,
+    "liver_kidney_significant": 0
+   },
+   "A180G_tissue_eQTL": {
+    "artery_tibial_NES": 0.292,
+    "artery_tibial_p": 1.6e-05,
+    "small_intestine_beta": 0.319,
+    "small_intestine_p": 0.037,
+    "testis_beta": 0.326,
+    "testis_p": 0.012,
+    "note": "small opposite-sign (+) signal; feedback hypothesis [inference]"
+   }
+  },
+  "domain_asymmetry_Trx2_vs_Trx5": {
+   "domain_summary": {
+    "Trx1": {
+     "n_res": 103,
+     "deep_msa_mean_conservation_pct": 55.0,
+     "deep_msa_median_conservation_pct": 56.1,
+     "deep_msa_mean_gap_pct": 94.6,
+     "n_positions_cons_ge80": 21,
+     "plddt_CA_mean_20models": 79.4,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 0.262,
+      "sd": 0.058,
+      "min": 0.173,
+      "max": 0.382
+     },
+     "ERFAD_interface_models_of_20": 13,
+     "ERFAD_interface_residues_mean": 2.65,
+     "sd": 2.3,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 76.9,
+      "sd": 73.9,
+      "vals": [
+       111.4,
+       107.5,
+       165.6,
+       0.0,
+       0.0
+      ]
+     },
+     "mean_SASA_per_res_A2": 57.0,
+     "total_SASA_A2": 5877.0,
+     "hydrophobic_SASA_frac": 0.228,
+     "charged_SASA_frac": 0.466,
+     "n_gly_sequons": 0
+    },
+    "Trx2": {
+     "n_res": 120,
+     "deep_msa_mean_conservation_pct": 52.5,
+     "deep_msa_median_conservation_pct": 52.0,
+     "deep_msa_mean_gap_pct": 93.8,
+     "n_positions_cons_ge80": 22,
+     "plddt_CA_mean_20models": 85.2,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 0.213,
+      "sd": 0.054,
+      "min": 0.152,
+      "max": 0.301
+     },
+     "ERFAD_interface_models_of_20": 15,
+     "ERFAD_interface_residues_mean": 4.85,
+     "sd": 3.87,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 183.3,
+      "sd": 164.5,
+      "vals": [
+       359.6,
+       289.0,
+       251.3,
+       0.0,
+       16.7
+      ]
+     },
+     "mean_SASA_per_res_A2": 46.0,
+     "total_SASA_A2": 5473.0,
+     "hydrophobic_SASA_frac": 0.335,
+     "charged_SASA_frac": 0.334,
+     "n_gly_sequons": 0
+    },
+    "Trx3": {
+     "n_res": 91,
+     "deep_msa_mean_conservation_pct": 52.2,
+     "deep_msa_median_conservation_pct": 51.5,
+     "deep_msa_mean_gap_pct": 94.2,
+     "n_positions_cons_ge80": 14,
+     "plddt_CA_mean_20models": 83.4,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 0.122,
+      "sd": 0.029,
+      "min": 0.085,
+      "max": 0.17
+     },
+     "ERFAD_interface_models_of_20": 2,
+     "ERFAD_interface_residues_mean": 0.1,
+     "sd": 0.31,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "vals": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "mean_SASA_per_res_A2": 56.0,
+     "total_SASA_A2": 5091.0,
+     "hydrophobic_SASA_frac": 0.258,
+     "charged_SASA_frac": 0.381,
+     "n_gly_sequons": 0
+    },
+    "linker1": {
+     "n_res": 52,
+     "deep_msa_mean_conservation_pct": 36.5,
+     "deep_msa_median_conservation_pct": 36.0,
+     "deep_msa_mean_gap_pct": 89.9,
+     "n_positions_cons_ge80": 1,
+     "plddt_CA_mean_20models": 71.7,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 4.551,
+      "sd": 1.754,
+      "min": 1.744,
+      "max": 6.98
+     },
+     "ERFAD_interface_models_of_20": 20,
+     "ERFAD_interface_residues_mean": 16.15,
+     "sd": 0.67,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 785.3,
+      "sd": 13.1,
+      "vals": [
+       782.4,
+       781.9,
+       804.3,
+       789.7,
+       768.4
+      ]
+     },
+     "mean_SASA_per_res_A2": 95.0,
+     "total_SASA_A2": 4939.0,
+     "hydrophobic_SASA_frac": 0.222,
+     "charged_SASA_frac": 0.588,
+     "n_gly_sequons": 0
+    },
+    "Trx4": {
+     "n_res": 100,
+     "deep_msa_mean_conservation_pct": 27.9,
+     "deep_msa_median_conservation_pct": 15.6,
+     "deep_msa_mean_gap_pct": 11.6,
+     "n_positions_cons_ge80": 8,
+     "plddt_CA_mean_20models": 93.3,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 0.093,
+      "sd": 0.008,
+      "min": 0.077,
+      "max": 0.106
+     },
+     "ERFAD_interface_models_of_20": 20,
+     "ERFAD_interface_residues_mean": 22.55,
+     "sd": 0.94,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 934.4,
+      "sd": 15.5,
+      "vals": [
+       918.1,
+       925.4,
+       952.2,
+       926.5,
+       949.8
+      ]
+     },
+     "mean_SASA_per_res_A2": 49.0,
+     "total_SASA_A2": 4912.0,
+     "hydrophobic_SASA_frac": 0.316,
+     "charged_SASA_frac": 0.35,
+     "n_gly_sequons": 2
+    },
+    "linker2": {
+     "n_res": 39,
+     "deep_msa_mean_conservation_pct": 28.0,
+     "deep_msa_median_conservation_pct": 26.4,
+     "deep_msa_mean_gap_pct": 77.3,
+     "n_positions_cons_ge80": 0,
+     "plddt_CA_mean_20models": 88.2,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 0.109,
+      "sd": 0.037,
+      "min": 0.061,
+      "max": 0.164
+     },
+     "ERFAD_interface_models_of_20": 0,
+     "ERFAD_interface_residues_mean": 0.0,
+     "sd": 0.0,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "vals": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "mean_SASA_per_res_A2": 44.0,
+     "total_SASA_A2": 1734.0,
+     "hydrophobic_SASA_frac": 0.29,
+     "charged_SASA_frac": 0.358,
+     "n_gly_sequons": 1
+    },
+    "Trx5": {
+     "n_res": 190,
+     "deep_msa_mean_conservation_pct": 35.7,
+     "deep_msa_median_conservation_pct": 31.5,
+     "deep_msa_mean_gap_pct": 88.2,
+     "n_positions_cons_ge80": 12,
+     "plddt_CA_mean_20models": 87.6,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 0.416,
+      "sd": 0.174,
+      "min": 0.148,
+      "max": 0.708
+     },
+     "ERFAD_interface_models_of_20": 20,
+     "ERFAD_interface_residues_mean": 23.1,
+     "sd": 0.85,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 799.2,
+      "sd": 15.3,
+      "vals": [
+       781.3,
+       787.0,
+       798.7,
+       812.2,
+       816.6
+      ]
+     },
+     "mean_SASA_per_res_A2": 53.0,
+     "total_SASA_A2": 10134.0,
+     "hydrophobic_SASA_frac": 0.283,
+     "charged_SASA_frac": 0.352,
+     "n_gly_sequons": 0
+    },
+    "Cterm": {
+     "n_res": 103,
+     "deep_msa_mean_conservation_pct": 52.2,
+     "deep_msa_median_conservation_pct": 51.2,
+     "deep_msa_mean_gap_pct": 96.8,
+     "n_positions_cons_ge80": 18,
+     "plddt_CA_mean_20models": 52.3,
+     "WT_within_run_CA_RMSD_A": {
+      "mean": 18.786,
+      "sd": 10.129,
+      "min": 2.623,
+      "max": 30.735
+     },
+     "ERFAD_interface_models_of_20": 20,
+     "ERFAD_interface_residues_mean": 24.3,
+     "sd": 4.82,
+     "ERFAD_interface_BSA_ERp90_side_A2": {
+      "mean": 1313.8,
+      "sd": 172.3,
+      "vals": [
+       1171.2,
+       1224.1,
+       1287.8,
+       1610.7,
+       1275.0
+      ]
+     },
+     "mean_SASA_per_res_A2": 126.0,
+     "total_SASA_A2": 13002.0,
+     "hydrophobic_SASA_frac": 0.274,
+     "charged_SASA_frac": 0.446,
+     "n_gly_sequons": 1
+    }
+   },
+   "pairwise_interface_BSA_A2": {
+    "inter_Cterm|Trx1": {
+     "mean": 324.6,
+     "sd": 121.5,
+     "n_models": 4
+    },
+    "inter_Cterm|Trx2": {
+     "mean": 709.5,
+     "sd": 510.9,
+     "n_models": 5
+    },
+    "inter_Cterm|Trx3": {
+     "mean": 392.9,
+     "sd": 431.2,
+     "n_models": 3
+    },
+    "inter_Cterm|Trx5": {
+     "mean": 1238.7,
+     "sd": 12.9,
+     "n_models": 5
+    },
+    "inter_Cterm|linker1": {
+     "mean": 594.5,
+     "sd": 222.2,
+     "n_models": 5
+    },
+    "inter_Trx1|Trx2": {
+     "mean": 1334.4,
+     "sd": 13.3,
+     "n_models": 5
+    },
+    "inter_Trx2|Trx3": {
+     "mean": 1053.2,
+     "sd": 25.0,
+     "n_models": 5
+    },
+    "inter_Trx3|linker1": {
+     "mean": 1255.8,
+     "sd": 67.8,
+     "n_models": 5
+    },
+    "inter_Trx4|Trx5": {
+     "mean": 547.2,
+     "sd": 8.7,
+     "n_models": 5
+    },
+    "inter_Trx4|linker1": {
+     "mean": 1036.4,
+     "sd": 10.8,
+     "n_models": 5
+    },
+    "inter_Trx4|linker2": {
+     "mean": 830.6,
+     "sd": 18.5,
+     "n_models": 5
+    },
+    "inter_Trx5|linker2": {
+     "mean": 2788.8,
+     "sd": 28.4,
+     "n_models": 5
+    }
+   },
+   "key_facts": {
+    "Trx1_Trx2_contact": "20/20 models, 1,334 ± 13 Å²",
+    "Trx2_Trx3_contact": "20/20 models, 1,053 ± 25 Å²",
+    "Trx1_Trx3_direct_contact": "0/20 models",
+    "Trx2_is_sole_Trx1_Trx3_bridge": true,
+    "Trx5_terminal": "linker2–Trx5 2,789 ± 28 Å² (largest pair), Trx4–Trx5 547 ± 9, Cterm–Trx5 1,239 ± 13, no contact with Trx1–3 core",
+    "Trx2_ERFAD_interface": "15/20 models, 4.85 ± 3.87 residues, ERp90-side BSA 183 ± 165 Å² (WT 5: one 0, one 16.7)",
+    "Trx5_ERFAD_interface": "20/20 models, 23.1 ± 0.85 residues, ERp90-side BSA 799 ± 15 Å²",
+    "conservation": "Trx2 52.5% vs Trx5 35.7% (gap 93.8% vs 88.2%); >=80% positions 22 vs 12; median 52.0 vs 31.5",
+    "disulfide": "Trx2 C189–C199 2.03–2.10 Å (conserved 97.3/97.8%); Trx5 none (C637 lone, 62.2%)",
+    "flexibility": "WT within-run CA RMSD Trx2 0.213 vs Trx5 0.416 Å; pLDDT 85.2 vs 87.6",
+    "surface": "Trx2 most buried (46 Å²/residue; hydrophobic SASA 0.335 highest, charged 0.334 lowest); Trx5 total SASA 10,134 Å² (largest)",
+    "N_glycosylation": "sequons only at N375, N433 (Trx4), N475 (linker2), N774 (Cterm); none in Trx2/Trx5; 0 sequons within 3 residues of variants 153/159/537"
+   }
+  },
+  "hypothesis_verdicts": {
+   "H1": {
+    "claim": "Trx2 dominant-negative / co-ERAD degradation of ERFAD",
+    "verdict": "possible but no longer necessary — evidence most weakened",
+    "support": "only under the INTERVAL whole-blood scale (A180G 2.4–2.5×, z=-7.8/-2.8); Trx2 is the Trx1–Trx3 core bridge; ERFAD face (Trx4/Trx5/Cterm) intact; LoF-tolerant gene",
+    "against": "excess disappears under GTEx whole blood (z=+1.25), tissue d50 (all |z|≤1.21) and random-effects slope (z=-0.96, p=0.34); A180G no AF3 motion; Trx2–ERFAD contact weak (BSA 183 Å²); no direct co-IP/ERAD evidence"
+   },
+   "H2": {
+    "claim": "tissue/eQTL scale illusion — whole-blood INTERVAL anchor overstates expression loss",
+    "verdict": "leading explanation — the 'paradox' is a choice of scale",
+    "support": "GTEx v10 whole-blood eQTL 3.5× smaller (z=9.56) → slope 1.32 → prediction −1.32 > observed; d50 1.2–2.8 SD in solid tissues; obs/pred 0.56–1.26, all non-significant; slope heterogeneity I²=97%; absolute β heterogeneous across cohorts (I² 99%)",
+    "against": "which tissue makes 6-BT unknown; liver/kidney eQTLs nominal only; cause of INTERVAL vs GTEx 3.5× discrepancy unexplained; d50 is an empirical-TPM approximation"
+   },
+   "H3": {
+    "claim": "D564G partial loss of function (hypomorph)",
+    "verdict": "partially supported (consistent with data) — direct activity needed",
+    "support": "D564G β = 46% of A180G; ratio 1.90 vs 3.71 across cohorts; only large local AF3 structural fingerprint (pLDDT −3.92, 1.39 Å)",
+    "against": "no residual-activity measurement; A180G/T186P θ/d50 0.56–1.27 indistinguishable from complete loss"
+   },
+   "H4": {
+    "claim": "Trx2-specific chaperone/substrate binding or ER-escape defect (T186P surface + A180G buried)",
+    "verdict": "unsupported (untestable)",
+    "support": "T186 is a partly exposed turn, A180 buried; Trx2 hydrophobic surface patch (0.335); T186P φ/ψ fingerprint; Trx2 is the core bridge",
+    "against": "no known pocket/substrate/chaperone (NPB-29 docking failed ipTM 0.16); T186P conservation 17.4%, AlphaMissense 0.118; no N-glycosylation sequon; DKEL-independent"
+   }
+  },
+  "what_survives": [
+   "within-cohort relative ratio A180G/rs113569986 = 3.71 (95% CI 3.04–4.52; Q=1.4, df 2, p=0.50) replicated in CLSA, GCKD plasma and Yang EUR (GCKD urine 5.05 ± 3.96)",
+   "A180G vs T186P fully independent: EUR r²=0.00010; 0 co-occurring haplotypes of 5,180; conditional z=−5.12 (p≈3×10⁻⁷), conditional β unchanged −0.907",
+   "Trx2 is the only bridge of the Trx1–Trx3 core (Trx1–Trx2 1,334 ± 13 Å², Trx2–Trx3 1,053 ± 25 Å², Trx1–Trx3 0/20 models); conservation 52.5% vs Trx5 35.7%; WT within-run RMSD 0.213 vs 0.416 Å; disulfide C189–C199 (vs none in Trx5)",
+   "rs113569986 is negative in all 45 GTEx v10 significant tissues (no sign flip); E486K is the GTEx whole-blood eQTL haplotype (rs117748435, D′=1)"
+  ],
+  "limitations": [
+   "INTERVAL whole-blood eQTL (−0.645) vs GTEx v10 whole blood (−0.184), same variant and pipeline, differ z=9.6 — cause not identified [미확인]",
+   "which tissue makes 6-BT is not established",
+   "d50 is an empirical inverse-normal approximation on GTEx v10 TPM (not identical to covariate-adjusted eQTL residual SD); covariate adjustment would make d50 larger, so the null conclusion is conservative [추론]",
+   "FOXRED2 (ERFAD) expression data returned 0 rows from the GTEx v10 API → co-expression not analysed [미확인]",
+   "ultra-rare T186P LD power limited (5 haplotypes in 1000G; binomial 95% upper bound ≈52%) — independence rests on conditional GWAS (z=−5.12)",
+   "E486K is a coding variant, so its slope (0.959) is not a pure eQTL slope; absolute β values are 5–10× heterogeneous across cohorts (trait scaling)",
+   "AF3 models are static (no ΔΔG); 20 models keep global fold, interface, gate, FAD–NADPH geometry; local fingerprints only",
+   "EAS validation impossible (D564G/T186P ~0% in gnomAD EAS)"
+  ]
  }
 }
