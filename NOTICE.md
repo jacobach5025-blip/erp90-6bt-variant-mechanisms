@@ -11,8 +11,8 @@
 This repository contains a **local, computational preprint package** (Paper 3 in the ERFAD–ERp90 / 6-BT series)
 dissecting the mechanism of four `TXNDC16` (ERp90) 6-bromotryptophan GWAS signals. It was prepared on 2026-12-26 (KST)
 as a local git repository. It has **not** been pushed to GitHub, uploaded through a browser, or deposited to Zenodo at the
-time of writing. The Paper 3 record carries its official **Concept DOI `10.5281/zenodo.25649770`** (v1.0.0 Version DOI
-`10.5281/zenodo.25649771`) in `CITATION.cff`; no v1.2.0 Version DOI has been issued yet — it will be minted at Release v1.2.0.
+time of writing. The Paper 3 record carries its official **Concept DOI `10.5281/zenodo.25649770`** (v1.2.0 Version DOI
+`10.5281/zenodo.25650617`, issued with Release v1.2.0; v1.0.0 Version DOI `10.5281/zenodo.25649771`) in `CITATION.cff`.
 
 ## 2. Licences
 
@@ -71,5 +71,5 @@ This work builds on and extends:
 
 ## 6. Contact / citation
 
-Use `CITATION.cff` and the BibTeX entry in `README.md`. Paper 3 Concept DOI: `10.5281/zenodo.25649770` (v1.0.0 Version DOI
-`10.5281/zenodo.25649771`); the v1.2.0 Version DOI is added only after Release v1.2.0 is actually published.
+Use `CITATION.cff` and the BibTeX entry in `README.md`. Paper 3 Concept DOI: `10.5281/zenodo.25649770` (v1.2.0 Version DOI
+`10.5281/zenodo.25650617`; v1.0.0 Version DOI `10.5281/zenodo.25649771`).

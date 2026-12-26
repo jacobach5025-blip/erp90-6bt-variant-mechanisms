@@ -1,6 +1,6 @@
 # 업데이트: 2026-12-26 17:30 KST
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.0.0 Version DOI 10.5281/zenodo.25649771; the v1.2.0 Version DOI will be assigned at Release v1.2.0) and the two prior papers it builds on."
+message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771) and the two prior papers it builds on."
 type: software
 title: "Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis"
 abstract: >-
@@ -56,11 +56,14 @@ keywords:
   - effect-size paradox
   - Claude Conjecture 292
   - 14q22.1
-doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.0.0 Version DOI: 10.5281/zenodo.25649771; v1.2.0 Version DOI to be assigned at Release v1.2.0
+doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.2.0 Version DOI: 10.5281/zenodo.25650617; v1.0.0 Version DOI: 10.5281/zenodo.25649771
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25649770"
     description: "Concept DOI (Paper 3 series, always latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25650617"
+    description: "Version DOI of v1.2.0 (current release)"
   - type: doi
     value: "10.5281/zenodo.25649771"
     description: "Version DOI of v1.0.0 (first edition)"

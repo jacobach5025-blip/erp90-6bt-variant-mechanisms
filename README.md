@@ -24,7 +24,7 @@ the expression eQTL lead rs113569986 — lower plasma 6-BT so strongly when they
 - **Paper 2** — Gilboda (@gilboda1), Ph.D. *Genetic Dissection of the 14q22.1 (TXNDC16–ERO1A) Locus for Human 6-Bromotryptophan*,
   v1.0.0, Zenodo. **DOI [`10.5281/zenodo.25647942`](https://doi.org/10.5281/zenodo.25647942)** · Concept DOI `10.5281/zenodo.25647941` ·
   <https://github.com/jacobach5025-blip/ero1a-txndc16-6bt-finemapping>
-- **Paper 3 (this record, v1.2.0)** — **Concept DOI [`10.5281/zenodo.25649770`](https://doi.org/10.5281/zenodo.25649770)** · v1.0.0 Version DOI `10.5281/zenodo.25649771` · the v1.2.0 Version DOI will be assigned when Release v1.2.0 is published.
+- **Paper 3 (this record, v1.2.0)** — **Concept DOI [`10.5281/zenodo.25649770`](https://doi.org/10.5281/zenodo.25649770)** · v1.2.0 Version DOI [`10.5281/zenodo.25650617`](https://doi.org/10.5281/zenodo.25650617) · v1.0.0 Version DOI `10.5281/zenodo.25649771`.
   This is a **local-only** package: v1.2.0 is not yet pushed to GitHub and Release v1.2.0 is not yet published.
 
 ---
@@ -183,7 +183,7 @@ ERFAD (FOXRED2): pLI 1.1×10⁻⁶, LOEUF 0.819 (32/52.5).
 | [`scripts/`](scripts/) | `structlib.py`, `analyze_structure.py`, `analyze_msa.py`, `analyze_paths.py`, `analyze_extras.py`, `analyze_cavity.py`, `fetch_dbs.py` (analysis code, logic unchanged), **`analyze_af3_a180g.py`** (same-seed WT vs A180G 5-model comparison, v1.1.0), **`analyze_af3_trio.py`** (20-model WT/A180G/D564G/T186P comparison, v1.2.0), `build_results.py`, `make_figures.py`, `requirements.txt` |
 | [`results/`](results/) | `verified_numbers.json` (v1.2.0), `summary_tables.md`, `structure_variants.csv`, `distance_targets.csv`, `predictor_comparison.csv`, `gnomad_frequencies.csv`, `msa_substitution_spectra.csv`, `effect_sizes.csv`, `hypothesis_verdicts.csv`; **`af3_a180g_comparison.json` / `.csv`, `af3_a180g_summary.csv`, `af3_a180g_matched_pairs.csv`** (v1.1.0 A180G AF3 validation); **`af3_trio_comparison.json` / `.csv`, `af3_trio_summary.csv`, `af3_trio_twenty_models.csv`** (v1.2.0 20-model trio); raw analysis JSONs (`structure_analysis.json`, `msa_analysis.json`, `msa_conservation.json`, `path_analysis.json`, `extras.json`, `atom_neighbor_counts.json`, `cavity_proxy.json`); `db/` = sliced public-DB responses (VEP predictors, gnomAD variants + constraint, ClinVar summary, UniProt fields) |
 | [`af3_inputs/`](af3_inputs/) | AF3 job JSONs (seed 1356536054): `05` Ala180Gly, `06` Asp564Gly, `07` Thr186Pro — **completed and analysed (§3.12, 20 models)**; `08` Ala180Gly+Asp564Gly, `09` Ala180Gly+Thr186Pro — **prepared, not submitted** (+ README) |
-| [`CITATION.cff`](CITATION.cff) | Citation metadata (v1.2.0; Concept DOI 10.5281/zenodo.25649770, v1.0.0 Version DOI 10.5281/zenodo.25649771; Papers 1 & 2 DOIs included) |
+| [`CITATION.cff`](CITATION.cff) | Citation metadata (v1.2.0; Concept DOI 10.5281/zenodo.25649770, v1.2.0 Version DOI 10.5281/zenodo.25650617, v1.0.0 Version DOI 10.5281/zenodo.25649771; Papers 1 & 2 DOIs included) |
 | [`LICENSE`](LICENSE), [`LICENSE-DATA`](LICENSE-DATA), [`NOTICE.md`](NOTICE.md) | MIT code; CC BY 4.0 manuscript/tables/figures; attribution and data-source notice |
 | [`terms_of_use.md`](terms_of_use.md) | AlphaFold Server Output Terms of Use (full text) |
 | [`.gitignore`](.gitignore) | Excludes large raw inputs (mmCIF, A3M, full API caches) and caches |
@@ -241,7 +241,7 @@ AF3 numbering. ERFAD (Q8IWF2) offset is 26 (mature 658 aa).
 }
 ```
 
-**Paper 3 DOI (Concept):** [`10.5281/zenodo.25649770`](https://doi.org/10.5281/zenodo.25649770) (v1.0.0 Version DOI `10.5281/zenodo.25649771`; v1.2.0 Version DOI at Release v1.2.0) ·
+**Paper 3 DOI (Concept):** [`10.5281/zenodo.25649770`](https://doi.org/10.5281/zenodo.25649770) (v1.2.0 Version DOI [`10.5281/zenodo.25650617`](https://doi.org/10.5281/zenodo.25650617); v1.0.0 Version DOI `10.5281/zenodo.25649771`) ·
 **Paper 1 DOI:** [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) (v1.3.0; Concept `10.5281/zenodo.25646246`) ·
 **Paper 2 DOI:** [`10.5281/zenodo.25647942`](https://doi.org/10.5281/zenodo.25647942) (v1.0.0; Concept `10.5281/zenodo.25647941`)
 
@@ -262,7 +262,7 @@ AF3 numbering. ERFAD (Q8IWF2) offset is 26 (mature 658 aa).
 ## 국문 요약
 
 **「ERp90(TXNDC16) 6-BT GWAS 변이 4개의 기전 해부 — Ala180Gly · Thr186Pro · Asp564Gly · rs113569986」** — Gilboda (@gilboda1), **Ph.D.** ·
-v1.2.0 · **업데이트: 2026-12-26 17:30 KST** · 제3편 Concept DOI **`10.5281/zenodo.25649770`** (v1.0.0 버전 DOI `10.5281/zenodo.25649771`; v1.2.0 버전 DOI는 Release v1.2.0 발행 시) · 제1편 공식 DOI **`10.5281/zenodo.25646247`**
+v1.2.0 · **업데이트: 2026-12-26 17:30 KST** · 제3편 Concept DOI **`10.5281/zenodo.25649770`** (v1.2.0 버전 DOI `10.5281/zenodo.25650617`; v1.0.0 버전 DOI `10.5281/zenodo.25649771`) · 제1편 공식 DOI **`10.5281/zenodo.25646247`**
 (v1.3.0, Concept `10.5281/zenodo.25646246`) · 제2편 공식 DOI **`10.5281/zenodo.25647942`** (v1.0.0, Concept `10.5281/zenodo.25647941`)의 후속
 독립 프리프린트.
 
