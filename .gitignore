@@ -1,0 +1,21 @@
+# --- Large raw inputs (download separately; see README)
+*.cif
+*.mmcif
+*.a3m
+*.pdb
+*.vcf.gz*
+*.tbi
+data/full/
+*.tsv.gz
+
+# --- Python / OS / caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# --- temporary
+*.tmp
+~$*
+*.log

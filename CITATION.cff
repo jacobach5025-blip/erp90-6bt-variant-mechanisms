@@ -1,0 +1,79 @@
+# 업데이트: 2026-12-26 15:30 KST
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset or code, please cite this record (DOI placeholder 10.5281/zenodo.XXXXXXXXX; replace after the Zenodo deposit) and the two prior papers it builds on."
+type: software
+title: "Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis"
+abstract: >-
+  Mechanism dissection of four independent 6-bromotryptophan GWAS signals in TXNDC16 (ERp90): rs117463339 p.Ala180Gly,
+  rs61744423 p.Asp564Gly, rs141268117 p.Thr186Pro (corrected from Thr186Ser) and the expression eQTL lead rs113569986.
+  AlphaFold 3 holo-complex geometry (ERFAD-ERp90-NPB-29-FAD-NADPH), Shrake-Rupley SASA, simplified DSSP, contact-graph
+  paths, PAE blocks, AF3 Deep-MSA conservation (n=9,560 unpaired; 18,277 paired), Ensembl VEP predictors (SIFT,
+  PolyPhen-2, CADD, REVEL, AlphaMissense), gnomAD v4 frequencies and constraint, ClinVar, GTEx and Europe PMC. The three
+  coding variants sit 52.3/60.5/78.9 A from FAD-C4a, 18.75/27.90/34.30 A from the ERFAD surface and 10.8/17.1/34.1 A
+  from the nearest ERFAD-interface residue (not interface residues; buried area 0.0 A2). Ala180 is a fully buried Trx2
+  core residue (side-chain SASA 0.24 A2, conservation 93.4 %, Gly 0.3 %), Asp564 a buried Trx5 H-bond residue (OD1
+  SASA 1.88 A2, Tyr533 OH 2.57 A), Thr186Pro a turn substitution (conservation 17.4 %, Ser 4.5 %, Pro 0.17 %).
+  Verdict: M1 (folding/stability/half-life loss; ERAD or reduced holo-complex amount) is the best-supported mechanism;
+  M2-M4 have no structural support; M5 is unlikely. Dosage axis established (rs113569986-A: expression beta -0.645 ->
+  6-BT beta -0.243 SD; slope 0.38), but Ala180Gly (-0.902) and Thr186Pro (-0.907) are ~3.7x the predicted effect -
+  a dominant-negative/co-ERAD effect-size paradox that remains unverified. Nomenclature corrections: rs141268117-G =
+  p.Thr186Pro, rs7155490-T = p.Glu486Lys; distance corrections: 52.3/60.5/78.9 A to FAD-C4a, ERp90 closest atom 27.63 A
+  (Lys97 NZ). AlphaMissense/REVEL low scores reflect a disease-pathogenicity axis, not a quantitative-trait loss-of-function
+  axis. Prepared AF3 variant inputs 05-09 (seed 1356536054) included but not submitted.
+authors:
+  - name: "Gilboda (@gilboda1), Ph.D."
+    alias: gilboda1
+version: "1.0.0"
+date-released: 2026-12-26
+license: CC-BY-4.0
+keywords:
+  - 6-bromotryptophan
+  - TXNDC16
+  - ERp90
+  - FOXRED2
+  - ERFAD
+  - AlphaFold 3
+  - MSA conservation
+  - protein stability
+  - ERAD
+  - Ala180Gly
+  - Thr186Pro
+  - Asp564Gly
+  - rs113569986
+  - effect-size paradox
+  - Claude Conjecture 292
+  - 14q22.1
+doi: "10.5281/zenodo.XXXXXXXXX"   # placeholder (Paper 3) - replace immediately after the Zenodo deposit
+url: "https://github.com/jacobach5025-blip/erp90-6bt-variant-mechanisms"
+references:
+  - type: generic
+    title: "ERFAD-ERp90-FAD-NADPH holo complex at Claude Conjecture #292: AlphaFold 3 structure, conservation and the ERO1A-TXNDC16 LD check"
+    authors:
+      - name: "Gilboda (@gilboda1), Ph.D."
+        alias: gilboda1
+    date-released: 2026-12-26
+    version: "1.3.0"
+    doi: "10.5281/zenodo.25646247"
+    url: "https://doi.org/10.5281/zenodo.25646247"
+    notes: "Paper 1 (prior work; version DOI 10.5281/zenodo.25646247; Concept DOI 10.5281/zenodo.25646246) — source of the AF3 holo model and Deep MSA."
+  - type: generic
+    title: "Genetic Dissection of the 14q22.1 (TXNDC16-ERO1A) Locus for Human 6-Bromotryptophan: Conditional Regression, eQTL Colocalization, and Trans-Ancestry Design"
+    authors:
+      - name: "Gilboda (@gilboda1), Ph.D."
+        alias: gilboda1
+    date-released: 2026-12-26
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25647942"
+    url: "https://doi.org/10.5281/zenodo.25647942"
+    notes: "Paper 2 (prior work; version DOI 10.5281/zenodo.25647942; Concept DOI 10.5281/zenodo.25647941) — source of the four independent 6-BT signals and GWAS effect sizes."
+  - type: generic
+    title: "Claude Conjectures — Conjecture #292: Human ERFAD, a flavoprotein known for its role in protein degradation, may also brominate tryptophan"
+    date-released: 2026-12-17
+    url: "https://conjectures.claude.com/genome-gazing/292"
+  - type: generic
+    title: "Independent 3D structural, evolutionary, and secretome audit of human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a candidate tryptophan 6-brominase"
+    authors:
+      - name: "Lucas Farias Rodrigues"
+    date-released: 2026-12-23
+    doi: "10.5281/zenodo.25575661"
+    url: "https://github.com/birnayt/erfad-structural-audit"

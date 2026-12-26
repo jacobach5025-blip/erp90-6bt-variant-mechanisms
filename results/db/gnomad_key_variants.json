@@ -1,0 +1,246 @@
+{
+ "rs117463339": {
+  "variant_id": "14-52514946-G-C",
+  "ref": "G",
+  "alt": "C",
+  "exome": {
+   "ac": 40671,
+   "an": 1459732,
+   "af": 0.02786196370292629,
+   "homozygote_count": 669,
+   "pops_pct": {
+    "amr": 1.176,
+    "fin": 2.985,
+    "nfe": 3.044,
+    "sas": 2.738,
+    "eas": 0.103,
+    "afr": 0.577
+   }
+  },
+  "genome": {
+   "ac": 3379,
+   "an": 152218,
+   "af": 0.02219842594174145,
+   "homozygote_count": 53,
+   "pops_pct": {
+    "amr": 1.63,
+    "fin": 3.358,
+    "eas": 0.347,
+    "sas": 2.693,
+    "afr": 0.77,
+    "nfe": 3.159
+   }
+  },
+  "exome_af_pct": 2.786,
+  "genome_af_pct": 2.22,
+  "genome_pops": {
+   "amr": 1.63,
+   "fin": 3.358,
+   "eas": 0.347,
+   "sas": 2.693,
+   "afr": 0.77,
+   "nfe": 3.159
+  },
+  "in_silico_predictors": {
+   "cadd": "24.8",
+   "revel_max": "0.276",
+   "spliceai_ds_max": "0.00",
+   "pangolin_largest_ds": "-0.0100",
+   "phylop": "7.01",
+   "sift_max": "0.00",
+   "polyphen_max": "0.997"
+  }
+ },
+ "rs141268117": {
+  "variant_id": "14-52514929-T-G",
+  "ref": "T",
+  "alt": "G",
+  "exome": {
+   "ac": 3963,
+   "an": 1460720,
+   "af": 0.002713045621337423,
+   "homozygote_count": 5,
+   "pops_pct": {
+    "amr": 0.119,
+    "fin": 0.648,
+    "nfe": 0.295,
+    "sas": 0.113,
+    "eas": 0.003,
+    "afr": 0.039
+   }
+  },
+  "genome": {
+   "ac": 298,
+   "an": 152294,
+   "af": 0.0019567415656559024,
+   "homozygote_count": 0,
+   "pops_pct": {
+    "amr": 0.157,
+    "fin": 0.509,
+    "eas": 0.0,
+    "sas": 0.041,
+    "afr": 0.07,
+    "nfe": 0.272
+   }
+  },
+  "exome_af_pct": 0.271,
+  "genome_af_pct": 0.196,
+  "genome_pops": {
+   "amr": 0.157,
+   "fin": 0.509,
+   "eas": 0.0,
+   "sas": 0.041,
+   "afr": 0.07,
+   "nfe": 0.272
+  },
+  "in_silico_predictors": {
+   "cadd": "17.5",
+   "revel_max": "0.0490",
+   "spliceai_ds_max": "0.0100",
+   "pangolin_largest_ds": "0.00",
+   "phylop": "1.80",
+   "sift_max": "0.0500",
+   "polyphen_max": "0.277"
+  }
+ },
+ "rs61744423": {
+  "variant_id": "14-52457102-T-C",
+  "ref": "T",
+  "alt": "C",
+  "exome": {
+   "ac": 36354,
+   "an": 1427320,
+   "af": 0.025470111817952525,
+   "homozygote_count": 544,
+   "pops_pct": {
+    "amr": 0.897,
+    "fin": 4.172,
+    "nfe": 2.894,
+    "sas": 0.503,
+    "eas": 0.0,
+    "afr": 0.401
+   }
+  },
+  "genome": {
+   "ac": 3081,
+   "an": 152266,
+   "af": 0.020234326770257313,
+   "homozygote_count": 47,
+   "pops_pct": {
+    "amr": 1.851,
+    "fin": 4.658,
+    "eas": 0.0,
+    "sas": 0.332,
+    "afr": 0.527,
+    "nfe": 2.902
+   }
+  },
+  "exome_af_pct": 2.547,
+  "genome_af_pct": 2.023,
+  "genome_pops": {
+   "amr": 1.851,
+   "fin": 4.658,
+   "eas": 0.0,
+   "sas": 0.332,
+   "afr": 0.527,
+   "nfe": 2.902
+  },
+  "in_silico_predictors": {
+   "cadd": "25.9",
+   "revel_max": "0.123",
+   "spliceai_ds_max": "0.0300",
+   "pangolin_largest_ds": "-0.0600",
+   "phylop": "6.30",
+   "sift_max": "0.0700",
+   "polyphen_max": "0.882"
+  }
+ },
+ "rs113569986": {
+  "variant_id": "14-52595817-G-A",
+  "ref": "G",
+  "alt": "A",
+  "exome": null,
+  "genome": {
+   "ac": 8358,
+   "an": 152228,
+   "af": 0.05490448537719736,
+   "homozygote_count": 261,
+   "pops_pct": {
+    "amr": 6.605,
+    "fin": 4.054,
+    "eas": 0.81,
+    "sas": 2.633,
+    "afr": 3.968,
+    "nfe": 6.8
+   }
+  },
+  "exome_af_pct": null,
+  "genome_af_pct": 5.49,
+  "genome_pops": {
+   "amr": 6.605,
+   "fin": 4.054,
+   "eas": 0.81,
+   "sas": 2.633,
+   "afr": 3.968,
+   "nfe": 6.8
+  },
+  "in_silico_predictors": {
+   "cadd": "3.37",
+   "spliceai_ds_max": "0.00",
+   "pangolin_largest_ds": "0.00",
+   "phylop": "-0.555"
+  }
+ },
+ "rs7155490": {
+  "variant_id": "14-52470537-C-T",
+  "ref": "C",
+  "alt": "T",
+  "exome": {
+   "ac": 255328,
+   "an": 1460042,
+   "af": 0.17487716106796927,
+   "homozygote_count": 23624,
+   "pops_pct": {
+    "amr": 28.24,
+    "fin": 20.544,
+    "nfe": 16.322,
+    "sas": 16.528,
+    "eas": 34.239,
+    "afr": 20.435
+   }
+  },
+  "genome": {
+   "ac": 29110,
+   "an": 152042,
+   "af": 0.19146025440338854,
+   "homozygote_count": 2931,
+   "pops_pct": {
+    "amr": 25.566,
+    "fin": 20.097,
+    "eas": 32.508,
+    "sas": 17.282,
+    "afr": 20.25,
+    "nfe": 16.243
+   }
+  },
+  "exome_af_pct": 17.488,
+  "genome_af_pct": 19.146,
+  "genome_pops": {
+   "amr": 25.566,
+   "fin": 20.097,
+   "eas": 32.508,
+   "sas": 17.282,
+   "afr": 20.25,
+   "nfe": 16.243
+  },
+  "in_silico_predictors": {
+   "cadd": "13.1",
+   "revel_max": "0.0520",
+   "spliceai_ds_max": "0.00",
+   "pangolin_largest_ds": "-0.0300",
+   "phylop": "1.81",
+   "sift_max": "0.210",
+   "polyphen_max": "0.0240"
+  }
+ }
+}

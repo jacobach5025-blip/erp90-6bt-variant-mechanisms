@@ -1,0 +1,36 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This licence applies to the manuscript (MANUSCRIPT.md, MANUSCRIPT_KO.pdf), the
+derived results (results/), the curated tables (results/summary_tables.md), the
+figures (figures/) and the AF3 input JSON files (af3_inputs/) to the extent they
+are authored works of the author.
+
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0, 2026-12-26.
+업데이트: 2026-12-26 15:30 KST
+
+You are free to:
+  • Share — copy and redistribute the material in any medium or format
+  • Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially
+
+Under the following terms:
+  • Attribution — You must give appropriate credit, provide a link to the
+    licence, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor
+    endorses you or your use.
+  • No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the licence permits.
+
+No warranties are given. The full legal text of CC BY 4.0 is available at:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+AlphaFold Server output (structures, PAE/pLDDT, MSA-derived statistics) is
+NOT relicensed here: it remains subject to the AlphaFold Server Output Terms
+of Use (terms_of_use.md / https://alphafoldserver.com/output-terms).
+
+Suggested attribution:
+  Gilboda (@gilboda1), Ph.D. "Structural and Evolutionary Dissection of the
+  ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss
+  Converges on a Dosage Axis." Version 1.0.0, 2026-12-26.
+  Prior work: doi:10.5281/zenodo.25646247 (Paper 1); doi:10.5281/zenodo.25647942 (Paper 2).

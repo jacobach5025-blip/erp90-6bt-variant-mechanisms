@@ -1,0 +1,11 @@
+target,A180G_A,T186P_A,D564G_A
+FAD-C4a,52.3,60.5,78.9
+FAD any atom,46.9,54.1,74.4
+NADPH any atom,34.6,39.7,81.9
+ERFAD nearest atom,18.75,27.9,34.3
+ERFAD nearest interface residue,10.8,17.1,34.1
+disulfide C57-C66,31.3,37.9,92.6
+disulfide C189-C199,16.4,9.7,106.4
+disulfide C422-C429,58.8,66.0,46.1
+N-glycosylation N433,60.8,69.4,42.0
+DKEL motif (mature 789),23.5,27.6,89.7

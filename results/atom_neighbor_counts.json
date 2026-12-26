@@ -1,0 +1,26 @@
+{
+ "A180G": {
+  "atoms6": 75,
+  "atoms8": 148,
+  "atoms10": 260,
+  "res6_incl_own": 15,
+  "res8_incl_own": 33,
+  "res10_incl_own": 44
+ },
+ "T186P": {
+  "atoms6": 54,
+  "atoms8": 97,
+  "atoms10": 176,
+  "res6_incl_own": 11,
+  "res8_incl_own": 21,
+  "res10_incl_own": 29
+ },
+ "D564G": {
+  "atoms6": 66,
+  "atoms8": 104,
+  "atoms10": 154,
+  "res6_incl_own": 11,
+  "res8_incl_own": 21,
+  "res10_incl_own": 26
+ }
+}

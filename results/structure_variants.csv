@@ -1,0 +1,4 @@
+variant,rsid,struct_json_key,uniprot_res,mature_res,domain,ss,ss_context,plddt_CA,plddt_mean,plddt_min,sasa_complex_A2,rsa_pct,sasa_sidechain_A2,buried_at_interface_A2,dist_FAD_C4a_A,dist_FAD_any_A,dist_NADPH_any_A,dist_ERFAD_min_A,nearest_ERFAD_atom,dist_nearest_interface_A,nearest_interface_res,neighbors_6A,neighbors_8A,neighbors_10A,msa_cons_pct,msa_gap_pct,msa_gly_pct
+p.Ala180Gly,rs117463339,A180G,180,153,Trx2 (PF24509),H,HHHHHHH,88.51,87.9,85.3,1.28,1.0,0.24,0.0,52.3,46.91,34.55,18.75,PHE547 CE1,10.79,Pro171,14,32,43,93.4,93.7,0.3
+p.Thr186Pro,rs141268117,T186S,186,159,Trx2 (PF24509),T,HTTTTEE,86.3,82.91,73.95,64.46,37.5,44.57,0.0,60.49,54.06,39.69,27.9,PHE547 CE1,17.05,Tyr164,10,20,28,17.4,93.9,0.3
+p.Asp564Gly,rs61744423,D564G,564,537,Trx5 (PF13848),T,CCTTHHH,85.99,79.5375,67.33,59.46,30.8,51.34,0.0,78.9,74.37,81.86,34.3,MET622 CE,34.1,Ser624,10,20,25,48.0,84.8,1.2

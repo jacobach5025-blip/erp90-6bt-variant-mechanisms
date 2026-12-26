@@ -1,0 +1,102 @@
+{
+ "uniprot": "Q9P2K2",
+ "length": 825,
+ "name": "Thioredoxin domain-containing protein 16",
+ "sequence": "MFSGFNVFRVGISFVIMCIFYMPTVNSLPELSPQKYFSTLQPGKASLAYFCQADSPRTSVFLEELNEAVRPLQDYGISVAKVNCVKEEISRYCGKEKDLMKAYLFKGNILLREFPTDTLFDVNAIVAHVLFALLFSEVKYITNLEDLQNIENALKGKANIIFSYVRAIGIPEHRAVMEAAFVYGTTYQFVLTTEIALLESIGSEDVEYAHLYFFHCKLVLDLTQQCRRTLMEQPLTTLNIHLFIKTMKAPLLTEVAEDPQQVSTVHLQLGLPLVFIVSQQATYEADRRTAEWVAWRLLGKAGVLLLLRDSLEVNIPQDANVVFKRAEEGVPVEFLVLHDVDLIISHVENNMHIEEIQEDEDNDMEGPDIDVQDDEVAETVFRDRKRKLPLELTVELTEETFNATVMASDSIVLFYAGWQAVSMAFLQSYIDVAVKLKGTSTMLLTRINCADWSDVCTKQNVTEFPIIKMYKKGENPVSYAGMLGTEDLLKFIQLNRISYPVNITSIQEAEEYLSGELYKDLILYSSVSVLGLFSPTMKTAKEDFSEAGNYLKGYVITGIYSEEDVLLLSTKYAASLPALLLARHTEGKIESIPLASTHAQDIVQIITDALLEMFPEITVENLPSYFRLQKPLLILFSDGTVNPQYKKAILTLVKQKYLDSFTPCWLNLKNTPVGRGILRAYFDPLPPLPLLVLVNLHSGGQVFAFPSDQAIIEENLVLWLKKLEAGLENHITILPAQEWKPPLPAYDFLSMIDAATSQRGTRKVPKCMKETDVQENDKEQHEDKSAVRKEPIETLRIKHWNRSNWFKEAEKSFRRDKELGCSKVN",
+ "features": [
+  {
+   "type": "Signal",
+   "start": 1,
+   "end": 27,
+   "description": ""
+  },
+  {
+   "type": "Chain",
+   "start": 28,
+   "end": 825,
+   "description": "Thioredoxin domain-containing protein 16"
+  },
+  {
+   "type": "Domain",
+   "start": 392,
+   "end": 495,
+   "description": "Thioredoxin"
+  },
+  {
+   "type": "Motif",
+   "start": 816,
+   "end": 819,
+   "description": "Mediates endoplasmic reticulum retention"
+  },
+  {
+   "type": "Glycosylation",
+   "start": 460,
+   "end": 460,
+   "description": "N-linked (GlcNAc...) asparagine"
+  },
+  {
+   "type": "Disulfide bond",
+   "start": 449,
+   "end": 456,
+   "description": ""
+  }
+ ],
+ "xrefs": [
+  {
+   "db": "InterPro",
+   "id": "IPR036249",
+   "props": {}
+  },
+  {
+   "db": "InterPro",
+   "id": "IPR013766",
+   "props": {}
+  },
+  {
+   "db": "InterPro",
+   "id": "IPR040090",
+   "props": {}
+  },
+  {
+   "db": "InterPro",
+   "id": "IPR057642",
+   "props": {}
+  },
+  {
+   "db": "InterPro",
+   "id": "IPR057645",
+   "props": {}
+  },
+  {
+   "db": "InterPro",
+   "id": "IPR057639",
+   "props": {}
+  },
+  {
+   "db": "Pfam",
+   "id": "PF00085",
+   "props": {}
+  },
+  {
+   "db": "Pfam",
+   "id": "PF13848",
+   "props": {}
+  },
+  {
+   "db": "Pfam",
+   "id": "PF24509",
+   "props": {}
+  },
+  {
+   "db": "Pfam",
+   "id": "PF24510",
+   "props": {}
+  },
+  {
+   "db": "Pfam",
+   "id": "PF24508",
+   "props": {}
+  }
+ ],
+ "function_comment": []
+}

@@ -1,0 +1,8 @@
+rsid,effect_or_alt_allele,protein_change,is_6bt_effect_allele,sift_score,sift_prediction,polyphen_score,polyphen_prediction,cadd_phred_vep,cadd_phred_gnomad,revel,alphamissense_score,alphamissense_class,spliceai_ds_max,phylop_gnomad
+rs117463339,C,p.Ala180Gly,True,0,deleterious,0.997,probably_damaging,25.4,24.8,0.276,0.4671,ambiguous,0.0,7.01
+rs117463339,T,p.Ala180Asp,False,0,deleterious,0.999,probably_damaging,26.4,,0.473,0.9762,likely_pathogenic,,
+rs141268117,G,p.Thr186Pro,True,0.05,tolerated,0.286,benign,17.19,17.5,0.049,0.118,likely_benign,0.01,1.8
+rs141268117,A,p.Thr186Ser,False,0.29,tolerated,0.005,benign,13.93,,0.034,0.0799,likely_benign,,
+rs61744423,C,p.Asp564Gly,True,0.01,deleterious,0.887,possibly_damaging,27.6,25.9,0.123,0.1809,likely_benign,0.03,6.3
+rs7155490,T,p.Glu486Lys,True,0.16,tolerated,0.023,benign,15.42,13.1,0.052,0.0686,likely_benign,0.0,1.81
+rs7155490,A,p.Glu486Ter,False,,,,,34,,,,,,

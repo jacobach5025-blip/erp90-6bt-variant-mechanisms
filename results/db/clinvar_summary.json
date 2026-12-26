@@ -1,0 +1,28 @@
+{
+ "queries": {
+  "TXNDC16_gene": {
+   "count": 153
+  },
+  "TXNDC16_broad": {
+   "count": 153
+  },
+  "rs117463339": {
+   "count": 0
+  },
+  "rs141268117": {
+   "count": 0
+  },
+  "rs61744423": {
+   "count": 0
+  },
+  "rs7155490": {
+   "count": 0
+  }
+ },
+ "TXNDC16_esummary_first_records_classification": {
+  "Uncertain significance": 29,
+  "Likely benign": 2,
+  "": 19
+ },
+ "note": "ClinVar queries for rs117463339, rs141268117, rs61744423, rs7155490 return 0 records [DB확인]"
+}

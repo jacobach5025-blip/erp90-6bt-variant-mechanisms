@@ -1,0 +1,38 @@
+{
+ "A180G": {
+  "removed_atoms": [
+   "CB"
+  ],
+  "n_removed_atoms": 1,
+  "wt_buried_void_local_A3": 0.0,
+  "mutant_buried_void_local_A3": 0.0,
+  "removed_atom_vdw_volume_A3": 19.5,
+  "new_buried_void_in_removed_volume_A3": 0.0,
+  "new_void_frac_of_removed_volume": 0.0
+ },
+ "T186P": {
+  "removed_atoms": [
+   "OG1",
+   "CG2"
+  ],
+  "n_removed_atoms": 2,
+  "wt_buried_void_local_A3": 0.0,
+  "mutant_buried_void_local_A3": 0.0,
+  "removed_atom_vdw_volume_A3": 33.0,
+  "new_buried_void_in_removed_volume_A3": 0.0,
+  "new_void_frac_of_removed_volume": 0.0
+ },
+ "D564G": {
+  "removed_atoms": [
+   "OD1",
+   "OD2",
+   "CG"
+  ],
+  "n_removed_atoms": 3,
+  "wt_buried_void_local_A3": 0.0,
+  "mutant_buried_void_local_A3": 0.0,
+  "removed_atom_vdw_volume_A3": 34.6,
+  "new_buried_void_in_removed_volume_A3": 0.0,
+  "new_void_frac_of_removed_volume": 0.0
+ }
+}

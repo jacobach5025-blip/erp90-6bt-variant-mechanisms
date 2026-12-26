@@ -1,0 +1,2425 @@
+{
+ "_meta": {
+  "title": "ERp90 (TXNDC16) 6-BT GWAS variant mechanisms - machine-readable key values",
+  "author": "Gilboda (@gilboda1), Ph.D.",
+  "version": "1.0.0",
+  "updated": "2026-12-26 15:30 KST",
+  "업데이트": "2026-12-26 15:30 KST",
+  "data_date": "2026-12-26 (KST)",
+  "series": {
+   "paper1_doi": "10.5281/zenodo.25646247",
+   "paper1_concept_doi": "10.5281/zenodo.25646246",
+   "paper1_version": "v1.3.0",
+   "paper2_doi": "10.5281/zenodo.25647942",
+   "paper2_concept_doi": "10.5281/zenodo.25647941",
+   "paper2_version": "v1.0.0",
+   "paper3_doi_placeholder": "10.5281/zenodo.XXXXXXXXX"
+  },
+  "grade_legend": {
+   "DB확인": "public DB/API raw response",
+   "자체분석": "direct calculation on coordinates/MSA",
+   "문헌확인": "paper/abstract",
+   "추론": "interpretation",
+   "미확인": "not verified"
+  }
+ },
+ "numbering": {
+  "TXNDC16": {
+   "uniprot": "Q9P2K2",
+   "length": 825,
+   "signal": "1-27",
+   "mature": 798,
+   "offset": 27
+  },
+  "FOXRED2": {
+   "uniprot": "Q8IWF2",
+   "length": 684,
+   "signal": "1-26",
+   "mature": 658,
+   "offset": 26
+  },
+  "mature_residues": {
+   "A180": 153,
+   "T186": 159,
+   "D564": 537,
+   "D373": 346,
+   "E486": 459
+  },
+  "domains_mature": [
+   [
+    "Trx1_PF24508",
+    1,
+    103
+   ],
+   [
+    "Trx2_PF24509",
+    104,
+    223
+   ],
+   [
+    "Trx3_PF24510",
+    224,
+    314
+   ],
+   [
+    "Trx4_PF00085",
+    367,
+    466
+   ],
+   [
+    "Trx5_PF13848",
+    506,
+    695
+   ],
+   [
+    "Cterm",
+    696,
+    798
+   ],
+   [
+    "linker_315-366",
+    315,
+    366
+   ],
+   [
+    "linker_467-505",
+    467,
+    505
+   ]
+  ],
+  "disulfides_ERp90_mature": [
+   [
+    "C57",
+    "C66",
+    1.91
+   ],
+   [
+    "C189",
+    "C199",
+    2.03
+   ],
+   [
+    "C422",
+    "C429",
+    1.93
+   ]
+  ],
+  "disulfides_ERp90_uniprot": [
+   [
+    "C84",
+    "C93"
+   ],
+   [
+    "C216",
+    "C226"
+   ],
+   [
+    "C449",
+    "C456"
+   ]
+  ],
+  "disulfides_ERFAD_mature": [
+   [
+    "C8",
+    "C149",
+    1.89
+   ],
+   [
+    "C575",
+    "C589",
+    1.98
+   ]
+  ],
+  "DKEL_uniprot": "816-819",
+  "DKEL_mature": "789-792",
+  "N_glyco_mature": [
+   375,
+   433,
+   475,
+   774
+  ]
+ },
+ "variants": {
+  "A180G": {
+   "rsid": "rs117463339",
+   "protein": "p.Ala180Gly",
+   "mature": 153,
+   "uniprot": 180,
+   "ss": "H",
+   "plddt_CA": 88.51,
+   "sasa_complex": 1.28,
+   "rsa_pct": 1.0,
+   "sasa_sidechain": 0.24,
+   "dist_FAD_C4a": 52.3,
+   "dist_ERFAD_min": 18.75,
+   "dist_nearest_interface": 10.79,
+   "conservation_pct": 93.4,
+   "gly_pct": 0.3,
+   "per_atom_sasa": {
+    "N": 0.0,
+    "CA": 0.0,
+    "C": 0.0,
+    "O": 1.15,
+    "CB": 0.24
+   },
+   "n_conserved_neighbors_ge80": 13,
+   "n_conserved_neighbors_ge90": 8,
+   "neighbor_atoms": {
+    "atoms6": 75,
+    "atoms8": 148,
+    "atoms10": 260,
+    "res6_incl_own": 15,
+    "res8_incl_own": 33,
+    "res10_incl_own": 44
+   }
+  },
+  "T186P": {
+   "rsid": "rs141268117",
+   "protein": "p.Thr186Pro",
+   "mature": 159,
+   "uniprot": 186,
+   "ss": "T",
+   "plddt_CA": 86.3,
+   "sasa_complex": 64.46,
+   "rsa_pct": 37.5,
+   "sasa_sidechain": 44.57,
+   "dist_FAD_C4a": 60.49,
+   "dist_ERFAD_min": 27.9,
+   "dist_nearest_interface": 17.05,
+   "conservation_pct": 17.4,
+   "gly_pct": 0.3,
+   "per_atom_sasa": {
+    "N": 0.0,
+    "CA": 2.59,
+    "C": 1.06,
+    "O": 16.01,
+    "CB": 0.0,
+    "OG1": 18.94,
+    "CG2": 25.47
+   },
+   "n_conserved_neighbors_ge80": 5,
+   "n_conserved_neighbors_ge90": 3,
+   "neighbor_atoms": {
+    "atoms6": 54,
+    "atoms8": 97,
+    "atoms10": 176,
+    "res6_incl_own": 11,
+    "res8_incl_own": 21,
+    "res10_incl_own": 29
+   }
+  },
+  "D564G": {
+   "rsid": "rs61744423",
+   "protein": "p.Asp564Gly",
+   "mature": 537,
+   "uniprot": 564,
+   "ss": "T",
+   "plddt_CA": 85.99,
+   "sasa_complex": 59.46,
+   "rsa_pct": 30.8,
+   "sasa_sidechain": 51.34,
+   "dist_FAD_C4a": 78.9,
+   "dist_ERFAD_min": 34.3,
+   "dist_nearest_interface": 34.1,
+   "conservation_pct": 48.0,
+   "gly_pct": 1.2,
+   "per_atom_sasa": {
+    "N": 1.17,
+    "CA": 6.84,
+    "C": 0.0,
+    "O": 0.31,
+    "CB": 18.04,
+    "CG": 4.72,
+    "OD1": 1.88,
+    "OD2": 26.26
+   },
+   "n_conserved_neighbors_ge80": 0,
+   "n_conserved_neighbors_ge90": 0,
+   "neighbor_atoms": {
+    "atoms6": 66,
+    "atoms8": 104,
+    "atoms10": 154,
+    "res6_incl_own": 11,
+    "res8_incl_own": 21,
+    "res10_incl_own": 26
+   }
+  }
+ },
+ "structure": {
+  "model": "AF3 holo complex ERFAD(A,658)-ERp90(B,798)-NPB29(C,25-53)-FAD(D)-NADPH(E), model_0",
+  "n_heavy_atoms": 12024,
+  "ERp90_closest_atom_to_FAD_C4a": {
+   "residue": "Lys97 NZ (mature 70)",
+   "model_0_A": 27.63,
+   "range_10_models_A": [
+    24.8,
+    29.7
+   ]
+  },
+  "ERFAD_closest_to_C4a": "Asp454 OD2 31.8 A (FAD O2 21.7 A)",
+  "interface_residues": {
+   "ERp90": 95,
+   "ERFAD": 86
+  },
+  "distance_targets_A": {
+   "FAD-C4a": [
+    52.3,
+    60.5,
+    78.9
+   ],
+   "FAD any atom": [
+    46.9,
+    54.1,
+    74.4
+   ],
+   "NADPH any atom": [
+    34.6,
+    39.7,
+    81.9
+   ],
+   "ERFAD nearest atom": [
+    18.75,
+    27.9,
+    34.3
+   ],
+   "ERFAD nearest interface residue": [
+    10.8,
+    17.1,
+    34.1
+   ],
+   "disulfide C57-C66": [
+    31.3,
+    37.9,
+    92.6
+   ],
+   "disulfide C189-C199": [
+    16.4,
+    9.7,
+    106.4
+   ],
+   "disulfide C422-C429": [
+    58.8,
+    66.0,
+    46.1
+   ],
+   "N-glycosylation N433": [
+    60.8,
+    69.4,
+    42.0
+   ],
+   "DKEL motif (mature 789)": [
+    23.5,
+    27.6,
+    89.7
+   ]
+  },
+  "cavity_proxy": {
+   "A180G": {
+    "removed_atoms": [
+     "CB"
+    ],
+    "removed_vdw_volume_A3": 19.5,
+    "new_buried_void_A3": 0.0
+   },
+   "T186P": {
+    "removed_atoms": [
+     "OG1",
+     "CG2"
+    ],
+    "removed_vdw_volume_A3": 33.0,
+    "new_buried_void_A3": 0.0
+   },
+   "D564G": {
+    "removed_atoms": [
+     "OD1",
+     "OD2",
+     "CG"
+    ],
+    "removed_vdw_volume_A3": 34.6,
+    "new_buried_void_A3": 0.0
+   }
+  },
+  "cavity_verdict": "[미확인] grid flood-fill finds no sealed dry cavity (static AF3 packing limitation)",
+  "domain_pae_mean": {
+   "Trx1_PF24508": {
+    "Trx2_PF24509": 11.4,
+    "Trx3_PF24510": 15.2,
+    "Trx4_PF00085": 30.2,
+    "Trx5_PF13848": 30.7,
+    "Cterm": 29.2,
+    "linker_315-366": 24.5,
+    "linker_467-505": 30.8,
+    "ERFAD_all": 29.5,
+    "ERFAD_C4a_nb": 30.0
+   },
+   "Trx2_PF24509": {
+    "Trx1_PF24508": 8.5,
+    "Trx3_PF24510": 8.3,
+    "Trx4_PF00085": 29.6,
+    "Trx5_PF13848": 30.2,
+    "Cterm": 28.5,
+    "linker_315-366": 21.6,
+    "linker_467-505": 30.4,
+    "ERFAD_all": 28.8,
+    "ERFAD_C4a_nb": 29.6
+   },
+   "Trx3_PF24510": {
+    "Trx1_PF24508": 13.8,
+    "Trx2_PF24509": 9.0,
+    "Trx4_PF00085": 30.1,
+    "Trx5_PF13848": 30.6,
+    "Cterm": 28.8,
+    "linker_315-366": 20.9,
+    "linker_467-505": 30.7,
+    "ERFAD_all": 29.4,
+    "ERFAD_C4a_nb": 30.2
+   },
+   "Trx4_PF00085": {
+    "Trx1_PF24508": 29.6,
+    "Trx2_PF24509": 28.3,
+    "Trx3_PF24510": 28.6,
+    "Trx5_PF13848": 6.3,
+    "Cterm": 21.2,
+    "linker_315-366": 12.6,
+    "linker_467-505": 5.1,
+    "ERFAD_all": 10.1,
+    "ERFAD_C4a_nb": 9.5
+   },
+   "Trx5_PF13848": {
+    "Trx1_PF24508": 30.1,
+    "Trx2_PF24509": 28.9,
+    "Trx3_PF24510": 29.0,
+    "Trx4_PF00085": 8.4,
+    "Cterm": 22.4,
+    "linker_315-366": 15.9,
+    "linker_467-505": 6.9,
+    "ERFAD_all": 14.8,
+    "ERFAD_C4a_nb": 15.1
+   },
+   "Cterm": {
+    "Trx1_PF24508": 30.3,
+    "Trx2_PF24509": 29.3,
+    "Trx3_PF24510": 29.7,
+    "Trx4_PF00085": 23.8,
+    "Trx5_PF13848": 23.7,
+    "linker_315-366": 25.2,
+    "linker_467-505": 24.4,
+    "ERFAD_all": 24.5,
+    "ERFAD_C4a_nb": 24.9
+   },
+   "linker_315-366": {
+    "Trx1_PF24508": 27.2,
+    "Trx2_PF24509": 25.1,
+    "Trx3_PF24510": 23.9,
+    "Trx4_PF00085": 18.0,
+    "Trx5_PF13848": 19.6,
+    "Cterm": 25.4,
+    "linker_467-505": 19.7,
+    "ERFAD_all": 20.8,
+    "ERFAD_C4a_nb": 21.4
+   },
+   "linker_467-505": {
+    "Trx1_PF24508": 30.2,
+    "Trx2_PF24509": 28.9,
+    "Trx3_PF24510": 29.1,
+    "Trx4_PF00085": 6.6,
+    "Trx5_PF13848": 6.8,
+    "Cterm": 23.1,
+    "linker_315-366": 15.9,
+    "ERFAD_all": 15.0,
+    "ERFAD_C4a_nb": 15.3
+   }
+  },
+  "cross_model_Trx2_contacts": {
+   "model_0": {
+    "min_to_ERFAD": 1.78,
+    "min_to_FAD_C4a": 35.99,
+    "n_contact_res": 10
+   },
+   "model_1": {
+    "min_to_ERFAD": 2.7,
+    "min_to_FAD_C4a": 35.59,
+    "n_contact_res": 7
+   },
+   "model_2": {
+    "min_to_ERFAD": 2.29,
+    "min_to_FAD_C4a": 36.3,
+    "n_contact_res": 5
+   },
+   "model_3": {
+    "min_to_ERFAD": 11.25,
+    "min_to_FAD_C4a": 53.19,
+    "n_contact_res": 0
+   },
+   "model_4": {
+    "min_to_ERFAD": 3.17,
+    "min_to_FAD_C4a": 49.79,
+    "n_contact_res": 1
+   }
+  },
+  "paths": {
+   "A180G__to_interface__hops": {
+    "n_hops": 3,
+    "path": [
+     "ALA180",
+     "VAL138",
+     "PHE131",
+     "ILE168"
+    ]
+   },
+   "A180G__to_FAD_C4a_neighborhood__hops": {
+    "n_hops": 12,
+    "path": [
+     "ALA180",
+     "VAL138",
+     "PHE131",
+     "ILE168",
+     "PHE120",
+     "GLN543",
+     "ARG548",
+     "GLN475",
+     "VAL389",
+     "TYR371",
+     "LEU382",
+     "ALA181",
+     "GLY37"
+    ]
+   },
+   "T186S(T186P)__to_interface__hops": {
+    "n_hops": 4,
+    "path": [
+     "THR186",
+     "LYS248",
+     "PHE243",
+     "LEU211",
+     "TYR164"
+    ]
+   },
+   "T186S(T186P)__to_FAD_C4a_neighborhood__hops": {
+    "n_hops": 13,
+    "path": [
+     "THR186",
+     "LYS248",
+     "PHE243",
+     "LEU211",
+     "LEU235",
+     "PRO171",
+     "GLN543",
+     "ARG548",
+     "GLN475",
+     "VAL389",
+     "TYR371",
+     "LEU382",
+     "ALA181",
+     "GLY37"
+    ]
+   },
+   "D564G__to_interface__hops": {
+    "n_hops": 7,
+    "path": [
+     "ASP564",
+     "ILE506",
+     "LEU568",
+     "LEU513",
+     "HIS584",
+     "SER525",
+     "TYR554",
+     "TYR479"
+    ]
+   },
+   "D564G__to_FAD_C4a_neighborhood__hops": {
+    "n_hops": 16,
+    "path": [
+     "ASP564",
+     "ILE506",
+     "LEU568",
+     "LEU513",
+     "HIS584",
+     "SER525",
+     "TYR554",
+     "SER478",
+     "ILE466",
+     "PHE414",
+     "CYS449",
+     "GLU442",
+     "ARG96",
+     "ARG403",
+     "LEU102",
+     "LEU43",
+     "GLY37"
+    ]
+   }
+  }
+ },
+ "msa": {
+  "unpaired_n": 9560,
+  "paired_n": 18277,
+  "overall_mean_cons": 43.4,
+  "overall_median_cons": 39.6,
+  "A180": {
+   "uniprot": 180,
+   "mature": 153,
+   "query_res": "A",
+   "nongap": 602,
+   "gap_pct": 93.7,
+   "cons_pct": 93.4,
+   "top_aa": [
+    [
+     "A",
+     562,
+     93.4
+    ],
+    [
+     "V",
+     23,
+     3.8
+    ],
+    [
+     "T",
+     6,
+     1.0
+    ],
+    [
+     "F",
+     3,
+     0.5
+    ],
+    [
+     "S",
+     2,
+     0.3
+    ],
+    [
+     "M",
+     2,
+     0.3
+    ],
+    [
+     "G",
+     2,
+     0.3
+    ],
+    [
+     "L",
+     1,
+     0.2
+    ],
+    [
+     "I",
+     1,
+     0.2
+    ]
+   ],
+   "G_pct": 0.3,
+   "S_pct": 0.3,
+   "context_11": {
+    "R147": {
+     "cons": 96.2,
+     "gap": 93.7,
+     "top": [
+      [
+       "R",
+       96.2
+      ],
+      [
+       "Y",
+       1.2
+      ],
+      [
+       "K",
+       0.7
+      ],
+      [
+       "A",
+       0.5
+      ]
+     ]
+    },
+    "A148": {
+     "cons": 54.2,
+     "gap": 93.8,
+     "top": [
+      [
+       "A",
+       54.2
+      ],
+      [
+       "S",
+       22.1
+      ],
+      [
+       "V",
+       7.7
+      ],
+      [
+       "I",
+       5.9
+      ]
+     ]
+    },
+    "V149": {
+     "cons": 43.5,
+     "gap": 93.8,
+     "top": [
+      [
+       "V",
+       43.5
+      ],
+      [
+       "F",
+       21.0
+      ],
+      [
+       "L",
+       17.1
+      ],
+      [
+       "I",
+       8.9
+      ]
+     ]
+    },
+    "M150": {
+     "cons": 87.5,
+     "gap": 93.7,
+     "top": [
+      [
+       "M",
+       87.5
+      ],
+      [
+       "L",
+       8.5
+      ],
+      [
+       "I",
+       1.2
+      ],
+      [
+       "V",
+       1.0
+      ]
+     ]
+    },
+    "E151": {
+     "cons": 96.0,
+     "gap": 93.7,
+     "top": [
+      [
+       "E",
+       96.0
+      ],
+      [
+       "K",
+       1.2
+      ],
+      [
+       "S",
+       0.5
+      ],
+      [
+       "G",
+       0.3
+      ]
+     ]
+    },
+    "A152": {
+     "cons": 47.3,
+     "gap": 93.7,
+     "top": [
+      [
+       "A",
+       47.3
+      ],
+      [
+       "T",
+       30.2
+      ],
+      [
+       "V",
+       11.6
+      ],
+      [
+       "L",
+       2.3
+      ]
+     ]
+    },
+    "A153": {
+     "cons": 93.4,
+     "gap": 93.7,
+     "top": [
+      [
+       "A",
+       93.4
+      ],
+      [
+       "V",
+       3.8
+      ],
+      [
+       "T",
+       1.0
+      ],
+      [
+       "F",
+       0.5
+      ]
+     ]
+    },
+    "F154": {
+     "cons": 65.6,
+     "gap": 93.7,
+     "top": [
+      [
+       "F",
+       65.6
+      ],
+      [
+       "Y",
+       26.7
+      ],
+      [
+       "H",
+       3.7
+      ],
+      [
+       "I",
+       0.8
+      ]
+     ]
+    },
+    "V155": {
+     "cons": 75.7,
+     "gap": 93.7,
+     "top": [
+      [
+       "V",
+       75.7
+      ],
+      [
+       "A",
+       15.3
+      ],
+      [
+       "I",
+       1.7
+      ],
+      [
+       "D",
+       1.3
+      ]
+     ]
+    },
+    "Y156": {
+     "cons": 86.7,
+     "gap": 93.7,
+     "top": [
+      [
+       "Y",
+       86.7
+      ],
+      [
+       "H",
+       5.3
+      ],
+      [
+       "F",
+       3.7
+      ],
+      [
+       "S",
+       1.3
+      ]
+     ]
+    },
+    "G157": {
+     "cons": 79.4,
+     "gap": 93.7,
+     "top": [
+      [
+       "G",
+       79.4
+      ],
+      [
+       "Q",
+       6.3
+      ],
+      [
+       "K",
+       3.2
+      ],
+      [
+       "S",
+       2.5
+      ]
+     ]
+    },
+    "T158": {
+     "cons": 37.4,
+     "gap": 93.7,
+     "top": [
+      [
+       "T",
+       37.4
+      ],
+      [
+       "S",
+       28.6
+      ],
+      [
+       "D",
+       9.5
+      ],
+      [
+       "A",
+       8.3
+      ]
+     ]
+    }
+   }
+  },
+  "T186": {
+   "uniprot": 186,
+   "mature": 159,
+   "query_res": "T",
+   "nongap": 580,
+   "gap_pct": 93.9,
+   "cons_pct": 17.4,
+   "top_aa": [
+    [
+     "K",
+     244,
+     42.1
+    ],
+    [
+     "T",
+     101,
+     17.4
+    ],
+    [
+     "V",
+     61,
+     10.5
+    ],
+    [
+     "I",
+     29,
+     5.0
+    ],
+    [
+     "S",
+     26,
+     4.5
+    ],
+    [
+     "A",
+     25,
+     4.3
+    ],
+    [
+     "R",
+     18,
+     3.1
+    ],
+    [
+     "Q",
+     15,
+     2.6
+    ],
+    [
+     "L",
+     12,
+     2.1
+    ],
+    [
+     "D",
+     12,
+     2.1
+    ],
+    [
+     "E",
+     11,
+     1.9
+    ],
+    [
+     "M",
+     10,
+     1.7
+    ]
+   ],
+   "G_pct": 0.3,
+   "S_pct": 4.5,
+   "context_11": {
+    "A153": {
+     "cons": 93.4,
+     "gap": 93.7,
+     "top": [
+      [
+       "A",
+       93.4
+      ],
+      [
+       "V",
+       3.8
+      ],
+      [
+       "T",
+       1.0
+      ],
+      [
+       "F",
+       0.5
+      ]
+     ]
+    },
+    "F154": {
+     "cons": 65.6,
+     "gap": 93.7,
+     "top": [
+      [
+       "F",
+       65.6
+      ],
+      [
+       "Y",
+       26.7
+      ],
+      [
+       "H",
+       3.7
+      ],
+      [
+       "I",
+       0.8
+      ]
+     ]
+    },
+    "V155": {
+     "cons": 75.7,
+     "gap": 93.7,
+     "top": [
+      [
+       "V",
+       75.7
+      ],
+      [
+       "A",
+       15.3
+      ],
+      [
+       "I",
+       1.7
+      ],
+      [
+       "D",
+       1.3
+      ]
+     ]
+    },
+    "Y156": {
+     "cons": 86.7,
+     "gap": 93.7,
+     "top": [
+      [
+       "Y",
+       86.7
+      ],
+      [
+       "H",
+       5.3
+      ],
+      [
+       "F",
+       3.7
+      ],
+      [
+       "S",
+       1.3
+      ]
+     ]
+    },
+    "G157": {
+     "cons": 79.4,
+     "gap": 93.7,
+     "top": [
+      [
+       "G",
+       79.4
+      ],
+      [
+       "Q",
+       6.3
+      ],
+      [
+       "K",
+       3.2
+      ],
+      [
+       "S",
+       2.5
+      ]
+     ]
+    },
+    "T158": {
+     "cons": 37.4,
+     "gap": 93.7,
+     "top": [
+      [
+       "T",
+       37.4
+      ],
+      [
+       "S",
+       28.6
+      ],
+      [
+       "D",
+       9.5
+      ],
+      [
+       "A",
+       8.3
+      ]
+     ]
+    },
+    "T159": {
+     "cons": 17.4,
+     "gap": 93.9,
+     "top": [
+      [
+       "K",
+       42.1
+      ],
+      [
+       "T",
+       17.4
+      ],
+      [
+       "V",
+       10.5
+      ],
+      [
+       "I",
+       5.0
+      ]
+     ]
+    },
+    "Y160": {
+     "cons": 58.0,
+     "gap": 93.7,
+     "top": [
+      [
+       "Y",
+       58.0
+      ],
+      [
+       "H",
+       23.3
+      ],
+      [
+       "F",
+       9.0
+      ],
+      [
+       "L",
+       2.8
+      ]
+     ]
+    },
+    "Q161": {
+     "cons": 76.0,
+     "gap": 93.7,
+     "top": [
+      [
+       "Q",
+       76.0
+      ],
+      [
+       "K",
+       10.8
+      ],
+      [
+       "V",
+       2.5
+      ],
+      [
+       "L",
+       2.0
+      ]
+     ]
+    },
+    "F162": {
+     "cons": 98.8,
+     "gap": 93.7,
+     "top": [
+      [
+       "F",
+       98.8
+      ],
+      [
+       "S",
+       0.3
+      ],
+      [
+       "H",
+       0.2
+      ],
+      [
+       "A",
+       0.2
+      ]
+     ]
+    },
+    "V163": {
+     "cons": 51.6,
+     "gap": 93.7,
+     "top": [
+      [
+       "V",
+       51.6
+      ],
+      [
+       "I",
+       21.5
+      ],
+      [
+       "A",
+       21.3
+      ],
+      [
+       "G",
+       1.8
+      ]
+     ]
+    },
+    "L164": {
+     "cons": 81.2,
+     "gap": 93.7,
+     "top": [
+      [
+       "L",
+       81.2
+      ],
+      [
+       "I",
+       5.2
+      ],
+      [
+       "V",
+       4.5
+      ],
+      [
+       "Q",
+       4.2
+      ]
+     ]
+    }
+   }
+  },
+  "D564": {
+   "uniprot": 564,
+   "mature": 537,
+   "query_res": "D",
+   "nongap": 1457,
+   "gap_pct": 84.8,
+   "cons_pct": 48.0,
+   "top_aa": [
+    [
+     "D",
+     699,
+     48.0
+    ],
+    [
+     "E",
+     202,
+     13.9
+    ],
+    [
+     "A",
+     111,
+     7.6
+    ],
+    [
+     "L",
+     110,
+     7.5
+    ],
+    [
+     "S",
+     58,
+     4.0
+    ],
+    [
+     "T",
+     47,
+     3.2
+    ],
+    [
+     "N",
+     44,
+     3.0
+    ],
+    [
+     "Q",
+     39,
+     2.7
+    ],
+    [
+     "K",
+     32,
+     2.2
+    ],
+    [
+     "P",
+     29,
+     2.0
+    ],
+    [
+     "V",
+     29,
+     2.0
+    ],
+    [
+     "G",
+     18,
+     1.2
+    ]
+   ],
+   "G_pct": 1.2,
+   "S_pct": 4.0,
+   "context_11": {
+    "G531": {
+     "cons": 75.7,
+     "gap": 84.4,
+     "top": [
+      [
+       "G",
+       75.7
+      ],
+      [
+       "A",
+       12.1
+      ],
+      [
+       "H",
+       3.5
+      ],
+      [
+       "F",
+       3.4
+      ]
+     ]
+    },
+    "I532": {
+     "cons": 15.9,
+     "gap": 84.2,
+     "top": [
+      [
+       "L",
+       20.1
+      ],
+      [
+       "A",
+       19.9
+      ],
+      [
+       "I",
+       15.9
+      ],
+      [
+       "V",
+       8.8
+      ]
+     ]
+    },
+    "Y533": {
+     "cons": 21.4,
+     "gap": 84.1,
+     "top": [
+      [
+       "T",
+       22.8
+      ],
+      [
+       "Y",
+       21.4
+      ],
+      [
+       "V",
+       11.2
+      ],
+      [
+       "S",
+       10.9
+      ]
+     ]
+    },
+    "S534": {
+     "cons": 26.7,
+     "gap": 84.5,
+     "top": [
+      [
+       "T",
+       28.1
+      ],
+      [
+       "S",
+       26.7
+      ],
+      [
+       "N",
+       10.4
+      ],
+      [
+       "A",
+       9.6
+      ]
+     ]
+    },
+    "E535": {
+     "cons": 21.6,
+     "gap": 85.4,
+     "top": [
+      [
+       "D",
+       36.8
+      ],
+      [
+       "E",
+       21.6
+      ],
+      [
+       "S",
+       8.6
+      ],
+      [
+       "G",
+       6.1
+      ]
+     ]
+    },
+    "E536": {
+     "cons": 26.1,
+     "gap": 85.2,
+     "top": [
+      [
+       "E",
+       26.1
+      ],
+      [
+       "D",
+       14.0
+      ],
+      [
+       "K",
+       11.6
+      ],
+      [
+       "A",
+       10.9
+      ]
+     ]
+    },
+    "D537": {
+     "cons": 48.0,
+     "gap": 84.8,
+     "top": [
+      [
+       "D",
+       48.0
+      ],
+      [
+       "E",
+       13.9
+      ],
+      [
+       "A",
+       7.6
+      ],
+      [
+       "L",
+       7.5
+      ]
+     ]
+    },
+    "V538": {
+     "cons": 20.8,
+     "gap": 85.5,
+     "top": [
+      [
+       "A",
+       49.0
+      ],
+      [
+       "V",
+       20.8
+      ],
+      [
+       "L",
+       9.2
+      ],
+      [
+       "S",
+       4.6
+      ]
+     ]
+    },
+    "L539": {
+     "cons": 26.2,
+     "gap": 86.1,
+     "top": [
+      [
+       "L",
+       26.2
+      ],
+      [
+       "A",
+       24.5
+      ],
+      [
+       "E",
+       10.4
+      ],
+      [
+       "I",
+       8.9
+      ]
+     ]
+    },
+    "L540": {
+     "cons": 20.7,
+     "gap": 87.0,
+     "top": [
+      [
+       "L",
+       20.7
+      ],
+      [
+       "A",
+       18.2
+      ],
+      [
+       "K",
+       15.5
+      ],
+      [
+       "I",
+       10.9
+      ]
+     ]
+    },
+    "L541": {
+     "cons": 40.2,
+     "gap": 87.4,
+     "top": [
+      [
+       "L",
+       40.2
+      ],
+      [
+       "A",
+       22.4
+      ],
+      [
+       "W",
+       12.6
+      ],
+      [
+       "I",
+       4.7
+      ]
+     ]
+    },
+    "S542": {
+     "cons": 25.9,
+     "gap": 87.0,
+     "top": [
+      [
+       "A",
+       41.4
+      ],
+      [
+       "S",
+       25.9
+      ],
+      [
+       "K",
+       7.3
+      ],
+      [
+       "E",
+       6.2
+      ]
+     ]
+    }
+   }
+  },
+  "paired": {
+   "A180": {
+    "n_total": 18277,
+    "n_len_match": 18277,
+    "cons_pct": 97.8,
+    "gap_pct": 94.7,
+    "top": [
+     [
+      "A",
+      953
+     ],
+     [
+      "V",
+      10
+     ],
+     [
+      "T",
+      6
+     ],
+     [
+      "S",
+      1
+     ]
+    ]
+   },
+   "T186": {
+    "n_total": 18277,
+    "n_len_match": 18277,
+    "cons_pct": 25.9,
+    "gap_pct": 94.8,
+    "top": [
+     [
+      "K",
+      251
+     ],
+     [
+      "T",
+      247
+     ],
+     [
+      "V",
+      164
+     ],
+     [
+      "I",
+      144
+     ]
+    ]
+   },
+   "D564": {
+    "n_total": 18277,
+    "n_len_match": 18277,
+    "cons_pct": 56.9,
+    "gap_pct": 83.5,
+    "top": [
+     [
+      "D",
+      1717
+     ],
+     [
+      "E",
+      312
+     ],
+     [
+      "N",
+      157
+     ],
+     [
+      "Q",
+      153
+     ]
+    ]
+   },
+   "E486*": {
+    "n_total": 18277,
+    "n_len_match": 18277,
+    "cons_pct": 35.5,
+    "gap_pct": 15.6,
+    "top": [
+     [
+      "E",
+      5478
+     ],
+     [
+      "D",
+      4785
+     ],
+     [
+      "S",
+      1190
+     ],
+     [
+      "A",
+      800
+     ]
+    ]
+   },
+   "D373": {
+    "n_total": 18277,
+    "n_len_match": 18277,
+    "cons_pct": 78.2,
+    "gap_pct": 92.0,
+    "top": [
+     [
+      "D",
+      1145
+     ],
+     [
+      "E",
+      141
+     ],
+     [
+      "S",
+      47
+     ],
+     [
+      "A",
+      33
+     ]
+    ]
+   }
+  }
+ },
+ "predictors": [
+  {
+   "rsid": "rs117463339",
+   "allele": "C",
+   "protein_change": "p.Ala180Gly",
+   "is_6bt_effect_allele": true,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "missense_variant"
+   ],
+   "amino_acids": "A/G",
+   "codons": "gCt/gGt",
+   "protein_start": 180,
+   "cadd_phred": 25.4,
+   "revel": 0.276,
+   "sift_score": 0,
+   "sift_prediction": "deleterious",
+   "polyphen_score": 0.997,
+   "polyphen_prediction": "probably_damaging",
+   "alphamissense_score": 0.4671,
+   "alphamissense_class": "ambiguous",
+   "cadd_phred_gnomad": 24.8,
+   "phylop_gnomad": 7.01,
+   "spliceai_ds_max": 0.0,
+   "revel_gnomad": 0.276
+  },
+  {
+   "rsid": "rs117463339",
+   "allele": "T",
+   "protein_change": "p.Ala180Asp",
+   "is_6bt_effect_allele": false,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "missense_variant"
+   ],
+   "amino_acids": "A/D",
+   "codons": "gCt/gAt",
+   "protein_start": 180,
+   "cadd_phred": 26.4,
+   "revel": 0.473,
+   "sift_score": 0,
+   "sift_prediction": "deleterious",
+   "polyphen_score": 0.999,
+   "polyphen_prediction": "probably_damaging",
+   "alphamissense_score": 0.9762,
+   "alphamissense_class": "likely_pathogenic",
+   "cadd_phred_gnomad": null,
+   "phylop_gnomad": null,
+   "spliceai_ds_max": null,
+   "revel_gnomad": null
+  },
+  {
+   "rsid": "rs141268117",
+   "allele": "G",
+   "protein_change": "p.Thr186Pro",
+   "is_6bt_effect_allele": true,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "missense_variant"
+   ],
+   "amino_acids": "T/P",
+   "codons": "Aca/Cca",
+   "protein_start": 186,
+   "cadd_phred": 17.19,
+   "revel": 0.049,
+   "sift_score": 0.05,
+   "sift_prediction": "tolerated",
+   "polyphen_score": 0.286,
+   "polyphen_prediction": "benign",
+   "alphamissense_score": 0.118,
+   "alphamissense_class": "likely_benign",
+   "cadd_phred_gnomad": 17.5,
+   "phylop_gnomad": 1.8,
+   "spliceai_ds_max": 0.01,
+   "revel_gnomad": 0.049
+  },
+  {
+   "rsid": "rs141268117",
+   "allele": "A",
+   "protein_change": "p.Thr186Ser",
+   "is_6bt_effect_allele": false,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "missense_variant"
+   ],
+   "amino_acids": "T/S",
+   "codons": "Aca/Tca",
+   "protein_start": 186,
+   "cadd_phred": 13.93,
+   "revel": 0.034,
+   "sift_score": 0.29,
+   "sift_prediction": "tolerated",
+   "polyphen_score": 0.005,
+   "polyphen_prediction": "benign",
+   "alphamissense_score": 0.0799,
+   "alphamissense_class": "likely_benign",
+   "cadd_phred_gnomad": null,
+   "phylop_gnomad": null,
+   "spliceai_ds_max": null,
+   "revel_gnomad": null
+  },
+  {
+   "rsid": "rs61744423",
+   "allele": "C",
+   "protein_change": "p.Asp564Gly",
+   "is_6bt_effect_allele": true,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "missense_variant"
+   ],
+   "amino_acids": "D/G",
+   "codons": "gAt/gGt",
+   "protein_start": 564,
+   "cadd_phred": 27.6,
+   "revel": 0.123,
+   "sift_score": 0.01,
+   "sift_prediction": "deleterious",
+   "polyphen_score": 0.887,
+   "polyphen_prediction": "possibly_damaging",
+   "alphamissense_score": 0.1809,
+   "alphamissense_class": "likely_benign",
+   "cadd_phred_gnomad": 25.9,
+   "phylop_gnomad": 6.3,
+   "spliceai_ds_max": 0.03,
+   "revel_gnomad": 0.123
+  },
+  {
+   "rsid": "rs7155490",
+   "allele": "T",
+   "protein_change": "p.Glu486Lys",
+   "is_6bt_effect_allele": true,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "missense_variant"
+   ],
+   "amino_acids": "E/K",
+   "codons": "Gaa/Aaa",
+   "protein_start": 486,
+   "cadd_phred": 15.42,
+   "revel": 0.052,
+   "sift_score": 0.16,
+   "sift_prediction": "tolerated",
+   "polyphen_score": 0.023,
+   "polyphen_prediction": "benign",
+   "alphamissense_score": 0.0686,
+   "alphamissense_class": "likely_benign",
+   "cadd_phred_gnomad": 13.1,
+   "phylop_gnomad": 1.81,
+   "spliceai_ds_max": 0.0,
+   "revel_gnomad": 0.052
+  },
+  {
+   "rsid": "rs7155490",
+   "allele": "A",
+   "protein_change": "p.Glu486Ter",
+   "is_6bt_effect_allele": false,
+   "transcript": "ENST00000281741",
+   "consequence": [
+    "stop_gained"
+   ],
+   "amino_acids": "E/*",
+   "codons": "Gaa/Taa",
+   "protein_start": 486,
+   "cadd_phred": 34,
+   "revel": null,
+   "sift_score": null,
+   "sift_prediction": null,
+   "polyphen_score": null,
+   "polyphen_prediction": null,
+   "alphamissense_score": null,
+   "alphamissense_class": null,
+   "cadd_phred_gnomad": null,
+   "phylop_gnomad": null,
+   "spliceai_ds_max": null,
+   "revel_gnomad": null
+  }
+ ],
+ "gnomad": {
+  "rs117463339": {
+   "variant_id": "14-52514946-G-C",
+   "ref": "G",
+   "alt": "C",
+   "exome": {
+    "ac": 40671,
+    "an": 1459732,
+    "af": 0.02786196370292629,
+    "homozygote_count": 669,
+    "pops_pct": {
+     "amr": 1.176,
+     "fin": 2.985,
+     "nfe": 3.044,
+     "sas": 2.738,
+     "eas": 0.103,
+     "afr": 0.577
+    }
+   },
+   "genome": {
+    "ac": 3379,
+    "an": 152218,
+    "af": 0.02219842594174145,
+    "homozygote_count": 53,
+    "pops_pct": {
+     "amr": 1.63,
+     "fin": 3.358,
+     "eas": 0.347,
+     "sas": 2.693,
+     "afr": 0.77,
+     "nfe": 3.159
+    }
+   },
+   "exome_af_pct": 2.786,
+   "genome_af_pct": 2.22,
+   "genome_pops": {
+    "amr": 1.63,
+    "fin": 3.358,
+    "eas": 0.347,
+    "sas": 2.693,
+    "afr": 0.77,
+    "nfe": 3.159
+   },
+   "in_silico_predictors": {
+    "cadd": "24.8",
+    "revel_max": "0.276",
+    "spliceai_ds_max": "0.00",
+    "pangolin_largest_ds": "-0.0100",
+    "phylop": "7.01",
+    "sift_max": "0.00",
+    "polyphen_max": "0.997"
+   }
+  },
+  "rs141268117": {
+   "variant_id": "14-52514929-T-G",
+   "ref": "T",
+   "alt": "G",
+   "exome": {
+    "ac": 3963,
+    "an": 1460720,
+    "af": 0.002713045621337423,
+    "homozygote_count": 5,
+    "pops_pct": {
+     "amr": 0.119,
+     "fin": 0.648,
+     "nfe": 0.295,
+     "sas": 0.113,
+     "eas": 0.003,
+     "afr": 0.039
+    }
+   },
+   "genome": {
+    "ac": 298,
+    "an": 152294,
+    "af": 0.0019567415656559024,
+    "homozygote_count": 0,
+    "pops_pct": {
+     "amr": 0.157,
+     "fin": 0.509,
+     "eas": 0.0,
+     "sas": 0.041,
+     "afr": 0.07,
+     "nfe": 0.272
+    }
+   },
+   "exome_af_pct": 0.271,
+   "genome_af_pct": 0.196,
+   "genome_pops": {
+    "amr": 0.157,
+    "fin": 0.509,
+    "eas": 0.0,
+    "sas": 0.041,
+    "afr": 0.07,
+    "nfe": 0.272
+   },
+   "in_silico_predictors": {
+    "cadd": "17.5",
+    "revel_max": "0.0490",
+    "spliceai_ds_max": "0.0100",
+    "pangolin_largest_ds": "0.00",
+    "phylop": "1.80",
+    "sift_max": "0.0500",
+    "polyphen_max": "0.277"
+   }
+  },
+  "rs61744423": {
+   "variant_id": "14-52457102-T-C",
+   "ref": "T",
+   "alt": "C",
+   "exome": {
+    "ac": 36354,
+    "an": 1427320,
+    "af": 0.025470111817952525,
+    "homozygote_count": 544,
+    "pops_pct": {
+     "amr": 0.897,
+     "fin": 4.172,
+     "nfe": 2.894,
+     "sas": 0.503,
+     "eas": 0.0,
+     "afr": 0.401
+    }
+   },
+   "genome": {
+    "ac": 3081,
+    "an": 152266,
+    "af": 0.020234326770257313,
+    "homozygote_count": 47,
+    "pops_pct": {
+     "amr": 1.851,
+     "fin": 4.658,
+     "eas": 0.0,
+     "sas": 0.332,
+     "afr": 0.527,
+     "nfe": 2.902
+    }
+   },
+   "exome_af_pct": 2.547,
+   "genome_af_pct": 2.023,
+   "genome_pops": {
+    "amr": 1.851,
+    "fin": 4.658,
+    "eas": 0.0,
+    "sas": 0.332,
+    "afr": 0.527,
+    "nfe": 2.902
+   },
+   "in_silico_predictors": {
+    "cadd": "25.9",
+    "revel_max": "0.123",
+    "spliceai_ds_max": "0.0300",
+    "pangolin_largest_ds": "-0.0600",
+    "phylop": "6.30",
+    "sift_max": "0.0700",
+    "polyphen_max": "0.882"
+   }
+  },
+  "rs113569986": {
+   "variant_id": "14-52595817-G-A",
+   "ref": "G",
+   "alt": "A",
+   "exome": null,
+   "genome": {
+    "ac": 8358,
+    "an": 152228,
+    "af": 0.05490448537719736,
+    "homozygote_count": 261,
+    "pops_pct": {
+     "amr": 6.605,
+     "fin": 4.054,
+     "eas": 0.81,
+     "sas": 2.633,
+     "afr": 3.968,
+     "nfe": 6.8
+    }
+   },
+   "exome_af_pct": null,
+   "genome_af_pct": 5.49,
+   "genome_pops": {
+    "amr": 6.605,
+    "fin": 4.054,
+    "eas": 0.81,
+    "sas": 2.633,
+    "afr": 3.968,
+    "nfe": 6.8
+   },
+   "in_silico_predictors": {
+    "cadd": "3.37",
+    "spliceai_ds_max": "0.00",
+    "pangolin_largest_ds": "0.00",
+    "phylop": "-0.555"
+   }
+  },
+  "rs7155490": {
+   "variant_id": "14-52470537-C-T",
+   "ref": "C",
+   "alt": "T",
+   "exome": {
+    "ac": 255328,
+    "an": 1460042,
+    "af": 0.17487716106796927,
+    "homozygote_count": 23624,
+    "pops_pct": {
+     "amr": 28.24,
+     "fin": 20.544,
+     "nfe": 16.322,
+     "sas": 16.528,
+     "eas": 34.239,
+     "afr": 20.435
+    }
+   },
+   "genome": {
+    "ac": 29110,
+    "an": 152042,
+    "af": 0.19146025440338854,
+    "homozygote_count": 2931,
+    "pops_pct": {
+     "amr": 25.566,
+     "fin": 20.097,
+     "eas": 32.508,
+     "sas": 17.282,
+     "afr": 20.25,
+     "nfe": 16.243
+    }
+   },
+   "exome_af_pct": 17.488,
+   "genome_af_pct": 19.146,
+   "genome_pops": {
+    "amr": 25.566,
+    "fin": 20.097,
+    "eas": 32.508,
+    "sas": 17.282,
+    "afr": 20.25,
+    "nfe": 16.243
+   },
+   "in_silico_predictors": {
+    "cadd": "13.1",
+    "revel_max": "0.0520",
+    "spliceai_ds_max": "0.00",
+    "pangolin_largest_ds": "-0.0300",
+    "phylop": "1.81",
+    "sift_max": "0.210",
+    "polyphen_max": "0.0240"
+   }
+  }
+ },
+ "constraint": {
+  "TXNDC16": {
+   "pLI": 4.518045009083074e-22,
+   "oe_lof": 0.8648316087851711,
+   "oe_lof_lower": 0.7169440911672263,
+   "oe_lof_upper": 1.0493716806906825,
+   "oe_mis": 1.0126969762528493,
+   "oe_mis_upper": 1.068164127515215,
+   "mis_z": -0.16663933533780728,
+   "lof_z": 1.0606931375023256,
+   "exp_lof": 85.56579020504095,
+   "obs_lof": 74,
+   "exp_mis": 946.9762648531477,
+   "obs_mis": 959,
+   "exp_syn": 326.5120208566388,
+   "obs_syn": 335
+  },
+  "FOXRED2": {
+   "pLI": 1.096902798231281e-06,
+   "oe_lof": 0.6095758573414144,
+   "oe_lof_lower": 0.4600905026392415,
+   "oe_lof_upper": 0.8187833149181828,
+   "oe_mis": 0.9045339309071437,
+   "oe_mis_upper": 0.9573220610136413,
+   "mis_z": 1.2466432951534367,
+   "lof_z": 2.3997295914462877,
+   "exp_lof": 52.49551735786228,
+   "obs_lof": 32,
+   "exp_mis": 937.4993806473941,
+   "obs_mis": 848,
+   "exp_syn": 398.11071662582106,
+   "obs_syn": 405
+  }
+ },
+ "clinvar": {
+  "queries": {
+   "TXNDC16_gene": {
+    "count": 153
+   },
+   "TXNDC16_broad": {
+    "count": 153
+   },
+   "rs117463339": {
+    "count": 0
+   },
+   "rs141268117": {
+    "count": 0
+   },
+   "rs61744423": {
+    "count": 0
+   },
+   "rs7155490": {
+    "count": 0
+   }
+  },
+  "TXNDC16_esummary_first_records_classification": {
+   "Uncertain significance": 29,
+   "Likely benign": 2,
+   "": 19
+  },
+  "note": "ClinVar queries for rs117463339, rs141268117, rs61744423, rs7155490 return 0 records [DB확인]"
+ },
+ "uniprot_txndc16": {
+  "uniprot": "Q9P2K2",
+  "length": 825,
+  "name": "Thioredoxin domain-containing protein 16",
+  "sequence": "MFSGFNVFRVGISFVIMCIFYMPTVNSLPELSPQKYFSTLQPGKASLAYFCQADSPRTSVFLEELNEAVRPLQDYGISVAKVNCVKEEISRYCGKEKDLMKAYLFKGNILLREFPTDTLFDVNAIVAHVLFALLFSEVKYITNLEDLQNIENALKGKANIIFSYVRAIGIPEHRAVMEAAFVYGTTYQFVLTTEIALLESIGSEDVEYAHLYFFHCKLVLDLTQQCRRTLMEQPLTTLNIHLFIKTMKAPLLTEVAEDPQQVSTVHLQLGLPLVFIVSQQATYEADRRTAEWVAWRLLGKAGVLLLLRDSLEVNIPQDANVVFKRAEEGVPVEFLVLHDVDLIISHVENNMHIEEIQEDEDNDMEGPDIDVQDDEVAETVFRDRKRKLPLELTVELTEETFNATVMASDSIVLFYAGWQAVSMAFLQSYIDVAVKLKGTSTMLLTRINCADWSDVCTKQNVTEFPIIKMYKKGENPVSYAGMLGTEDLLKFIQLNRISYPVNITSIQEAEEYLSGELYKDLILYSSVSVLGLFSPTMKTAKEDFSEAGNYLKGYVITGIYSEEDVLLLSTKYAASLPALLLARHTEGKIESIPLASTHAQDIVQIITDALLEMFPEITVENLPSYFRLQKPLLILFSDGTVNPQYKKAILTLVKQKYLDSFTPCWLNLKNTPVGRGILRAYFDPLPPLPLLVLVNLHSGGQVFAFPSDQAIIEENLVLWLKKLEAGLENHITILPAQEWKPPLPAYDFLSMIDAATSQRGTRKVPKCMKETDVQENDKEQHEDKSAVRKEPIETLRIKHWNRSNWFKEAEKSFRRDKELGCSKVN",
+  "features": [
+   {
+    "type": "Signal",
+    "start": 1,
+    "end": 27,
+    "description": ""
+   },
+   {
+    "type": "Chain",
+    "start": 28,
+    "end": 825,
+    "description": "Thioredoxin domain-containing protein 16"
+   },
+   {
+    "type": "Domain",
+    "start": 392,
+    "end": 495,
+    "description": "Thioredoxin"
+   },
+   {
+    "type": "Motif",
+    "start": 816,
+    "end": 819,
+    "description": "Mediates endoplasmic reticulum retention"
+   },
+   {
+    "type": "Glycosylation",
+    "start": 460,
+    "end": 460,
+    "description": "N-linked (GlcNAc...) asparagine"
+   },
+   {
+    "type": "Disulfide bond",
+    "start": 449,
+    "end": 456,
+    "description": ""
+   }
+  ],
+  "xrefs": [
+   {
+    "db": "InterPro",
+    "id": "IPR036249",
+    "props": {}
+   },
+   {
+    "db": "InterPro",
+    "id": "IPR013766",
+    "props": {}
+   },
+   {
+    "db": "InterPro",
+    "id": "IPR040090",
+    "props": {}
+   },
+   {
+    "db": "InterPro",
+    "id": "IPR057642",
+    "props": {}
+   },
+   {
+    "db": "InterPro",
+    "id": "IPR057645",
+    "props": {}
+   },
+   {
+    "db": "InterPro",
+    "id": "IPR057639",
+    "props": {}
+   },
+   {
+    "db": "Pfam",
+    "id": "PF00085",
+    "props": {}
+   },
+   {
+    "db": "Pfam",
+    "id": "PF13848",
+    "props": {}
+   },
+   {
+    "db": "Pfam",
+    "id": "PF24509",
+    "props": {}
+   },
+   {
+    "db": "Pfam",
+    "id": "PF24510",
+    "props": {}
+   },
+   {
+    "db": "Pfam",
+    "id": "PF24508",
+    "props": {}
+   }
+  ],
+  "function_comment": []
+ },
+ "genetics": {
+  "lead_CLSA": {
+   "rsid": "rs117463339",
+   "protein": "p.Ala180Gly",
+   "beta": -0.902,
+   "p": "7.9e-89"
+  },
+  "effect_sizes_CLSA_SD": {
+   "rs117463339": -0.902,
+   "rs61744423": -0.418,
+   "rs113569986": -0.243,
+   "rs141268117": -0.907,
+   "rs7155490": -0.297
+  },
+  "expression_eQTL_whole_blood": {
+   "rs113569986": {
+    "beta": -0.645,
+    "p": "9.3e-120"
+   },
+   "rs7155490": {
+    "beta": -0.31,
+    "p": "1.6e-54"
+   }
+  },
+  "dosage_slope_6BT_per_expression_SD": 0.377,
+  "expected_single_allele_loss_SD": [
+   -0.4,
+   -0.2
+  ],
+  "observed_excess_vs_eQTL": {
+   "A180G": "3.7x",
+   "T186P": "3.7x",
+   "D564G": "1.7x",
+   "E486K": "1.2x"
+  },
+  "gtex_v10_note": "rs113569986 multi-tissue NES -0.20 to -0.52; A180G whole blood P=0.71, tibial artery P=1.6e-5 NES +0.29",
+  "METSIM_lead_p": "6.8e-100"
+ },
+ "corrections": {
+  "rs141268117_G": {
+   "protein": "p.Thr186Pro",
+   "codon": "Aca>Cca",
+   "old_notation": "p.Thr186Ser",
+   "note": "Thr186Ser is the ultra-rare A allele (gnomAD exome 3 alleles, 2.1e-6)"
+  },
+  "rs7155490_T": {
+   "protein": "p.Glu486Lys",
+   "codon": "Gaa>Aaa",
+   "old_notation": "p.Glu486*",
+   "note": "Glu486Ter is the ultra-rare A allele (gnomAD 9 alleles, 6.2e-6); MAF 17-22%"
+  },
+  "distances": {
+   "old": "19-49 A (memo)",
+   "new_variant_to_FAD_C4a_A": [
+    52.3,
+    60.5,
+    78.9
+   ],
+   "new_variant_to_ERFAD_surface_A": [
+    18.75,
+    27.9,
+    34.3
+   ],
+   "new_ERp90_closest_to_C4a_A": 27.6,
+   "old_ERp90_closest_to_C4a_A": 25.38
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "M1",
+   "mechanism": "Folding / stability / half-life loss (ERAD; reduced holo-complex amount)",
+   "verdict": "most supported (primary hypothesis, with dominant-negative/co-ERAD variant)",
+   "key_evidence": "A180 fully buried CB (side-chain SASA 0.24 A2, RSA 1.0%, conservation 93.4%, Gly 0.3%); D564 buried OD1-Tyr533 OH H-bond 2.57 A; T186P turn substitution; dosage axis expression->6-BT consistent; LoF-tolerant gene (pLI~0, LOEUF 1.049)",
+   "key_counter": "A180G/T186P effect (-0.90/-0.91 SD) is 3-4x the eQTL allele (-0.24 SD); T186P predictors benign; no direct half-life measurement"
+  },
+  {
+   "id": "M2",
+   "mechanism": "Reduced ERFAD-ERp90 binding affinity",
+   "verdict": "no structural support",
+   "key_evidence": "interface 95x86 residues; ERFAD surface 18.75/27.90/34.30 A away; conserved interface is Trx4+Trx5",
+   "key_counter": "variants are not interface residues (buried area 0.0 A2; nearest interface 10.8/17.1/34.1 A); Trx2-ERFAD contact only in 4/10 models (PAE ~29)"
+  },
+  {
+   "id": "M3",
+   "mechanism": "Long-range allostery / inter-domain hinge",
+   "verdict": "possible but unsupported",
+   "key_evidence": "2-block hinge architecture (PAE ~30 between Trx1-3 and Trx4-5 block); contact paths 3-7 hops exist",
+   "key_counter": "FAD-C4a 52-79 A; no conserved (>=80%) path to interface; local packing/H-bond loss suffices"
+  },
+  {
+   "id": "M4",
+   "mechanism": "Substrate / chaperone capture pocket",
+   "verdict": "unsupported (untestable)",
+   "key_evidence": "T186 (37.5% RSA) and D564 (30.8% RSA) partly exposed",
+   "key_counter": "A180 buried; D564 OD1 buried as Tyr533 H-bond; no known pocket; NPB-29 docking failed (ipTM 0.16)"
+  },
+  {
+   "id": "M5",
+   "mechanism": "ER localization / glycosylation / secretion",
+   "verdict": "unlikely",
+   "key_evidence": "ER luminal glycoprotein",
+   "key_counter": "signal peptide cleaved; DKEL 23.5-89.7 A; N433 glycosylation 42-69 A; no sequon change; SpliceAI <=0.03"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "E1",
+   "design": "CHX chase + Western (WT / A180G / T186P / D564G / E486K; +/- MG132, ERAD inhibitor)",
+   "tests": "M1 half-life/degradation"
+  },
+  {
+   "id": "E2",
+   "design": "CD/DSF Tm, SEC (recombinant ERp90 domain or full-length, +/- ERFAD)",
+   "tests": "M1 vs M2"
+  },
+  {
+   "id": "E3",
+   "design": "co-IP ERFAD-ERp90 variants + ERFAD protein WB under co-expression",
+   "tests": "M2 + dominant-negative/co-ERAD"
+  },
+  {
+   "id": "E4",
+   "design": "cellular 6-BT LC-MS/MS (WT vs variant ERp90) with expression quantification",
+   "tests": "genetics -> cell mechanism"
+  },
+  {
+   "id": "E5",
+   "design": "T186P-specific: turn 157-160 substitutions (P/A/V) and beta-strand E161-165 compensatory mutants",
+   "tests": "why T186P is strong"
+  },
+  {
+   "id": "E6",
+   "design": "domain-wise ERFAD binding: Trx2 alone, Trx4-5 alone, full-length",
+   "tests": "low-confidence Trx2 contact"
+  },
+  {
+   "id": "E7",
+   "design": "AF3 variant inputs 05-09 (05 A180G, 06 D564G, 07 T186P, 08 A180G+D564G, 09 A180G+T186P)",
+   "tests": "hypothesis generation (not run)"
+  }
+ ],
+ "af3_inputs": {
+  "seed": 1356536054,
+  "files": [
+   "05_af3_erp90_a180g.json",
+   "06_af3_erp90_d564g.json",
+   "07_af3_erp90_t186p.json",
+   "08_af3_erp90_a180g_d564g.json",
+   "09_af3_erp90_a180g_t186p.json"
+  ],
+  "submitted": false
+ },
+ "licenses": {
+  "code": "MIT",
+  "manuscript_tables_figures": "CC-BY-4.0",
+  "af3_output": "AlphaFold Server Output Terms of Use"
+ }
+}

@@ -1,0 +1,1350 @@
+{
+ "interface_by_domain": {
+  "Trx1_PF24508": [
+   69,
+   90,
+   93,
+   94,
+   96
+  ],
+  "Trx2_PF24509": [
+   137,
+   139,
+   140,
+   141,
+   143,
+   144,
+   168,
+   172,
+   179,
+   180,
+   181
+  ],
+  "Trx3_PF24510": [],
+  "Trx4_PF00085": [
+   391,
+   392,
+   394,
+   397,
+   398,
+   400,
+   401,
+   404,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   435,
+   436,
+   437,
+   452,
+   453,
+   454,
+   455,
+   456,
+   457
+  ],
+  "Trx5_PF13848": [
+   590,
+   591,
+   592,
+   593,
+   595,
+   596,
+   597,
+   599,
+   605,
+   607,
+   639,
+   644,
+   645,
+   646,
+   647,
+   648,
+   649,
+   650,
+   652,
+   653,
+   654,
+   667,
+   669,
+   672,
+   673
+  ],
+  "Cterm": [
+   706,
+   707,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714,
+   715,
+   716,
+   717,
+   718,
+   719,
+   721,
+   722,
+   724,
+   725,
+   726,
+   728,
+   729
+  ],
+  "linker_315-366": [
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   359
+  ],
+  "linker_467-505": []
+ },
+ "domains": [
+  [
+   "Trx1_PF24508",
+   1,
+   103
+  ],
+  [
+   "Trx2_PF24509",
+   104,
+   223
+  ],
+  [
+   "Trx3_PF24510",
+   224,
+   314
+  ],
+  [
+   "Trx4_PF00085",
+   367,
+   466
+  ],
+  [
+   "Trx5_PF13848",
+   506,
+   695
+  ],
+  [
+   "Cterm",
+   696,
+   798
+  ],
+  [
+   "linker_315-366",
+   315,
+   366
+  ],
+  [
+   "linker_467-505",
+   467,
+   505
+  ]
+ ],
+ "paths": {
+  "A180G__to_interface__hops": {
+   "n_hops": 3,
+   "cost": 3.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 153,
+     "uniprot": 180,
+     "res": "ALA",
+     "cons": 93.4
+    },
+    {
+     "chain": "B",
+     "mature": 111,
+     "uniprot": 138,
+     "res": "VAL",
+     "cons": 85.5
+    },
+    {
+     "chain": "B",
+     "mature": 104,
+     "uniprot": 131,
+     "res": "PHE",
+     "cons": 72.6
+    },
+    {
+     "chain": "B",
+     "mature": 141,
+     "uniprot": 168,
+     "res": "ILE",
+     "cons": 33.7
+    }
+   ]
+  },
+  "A180G__to_FAD_C4a_neighborhood__hops": {
+   "n_hops": 12,
+   "cost": 12.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 153,
+     "uniprot": 180,
+     "res": "ALA",
+     "cons": 93.4
+    },
+    {
+     "chain": "B",
+     "mature": 111,
+     "uniprot": 138,
+     "res": "VAL",
+     "cons": 85.5
+    },
+    {
+     "chain": "B",
+     "mature": 104,
+     "uniprot": 131,
+     "res": "PHE",
+     "cons": 72.6
+    },
+    {
+     "chain": "B",
+     "mature": 141,
+     "uniprot": 168,
+     "res": "ILE",
+     "cons": 33.7
+    },
+    {
+     "chain": "B",
+     "mature": 93,
+     "uniprot": 120,
+     "res": "PHE",
+     "cons": 93.3
+    },
+    {
+     "chain": "A",
+     "mature": 517,
+     "uniprot": 543,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 522,
+     "uniprot": 548,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 449,
+     "uniprot": 475,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 363,
+     "uniprot": 389,
+     "res": "VAL",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 345,
+     "uniprot": 371,
+     "res": "TYR",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 356,
+     "uniprot": 382,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 155,
+     "uniprot": 181,
+     "res": "ALA",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 11,
+     "uniprot": 37,
+     "res": "GLY",
+     "cons": null
+    }
+   ]
+  },
+  "A180G__to_interface__cons_weighted": {
+   "n_hops": 3,
+   "cost": 5.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 153,
+     "uniprot": 180,
+     "res": "ALA",
+     "cons": 93.4
+    },
+    {
+     "chain": "B",
+     "mature": 111,
+     "uniprot": 138,
+     "res": "VAL",
+     "cons": 85.5
+    },
+    {
+     "chain": "B",
+     "mature": 164,
+     "uniprot": 191,
+     "res": "LEU",
+     "cons": 81.2
+    },
+    {
+     "chain": "B",
+     "mature": 141,
+     "uniprot": 168,
+     "res": "ILE",
+     "cons": 33.7
+    }
+   ]
+  },
+  "A180G__to_FAD_C4a_neighborhood__cons_weighted": {
+   "n_hops": 12,
+   "cost": 23.5,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 153,
+     "uniprot": 180,
+     "res": "ALA",
+     "cons": 93.4
+    },
+    {
+     "chain": "B",
+     "mature": 111,
+     "uniprot": 138,
+     "res": "VAL",
+     "cons": 85.5
+    },
+    {
+     "chain": "B",
+     "mature": 164,
+     "uniprot": 191,
+     "res": "LEU",
+     "cons": 81.2
+    },
+    {
+     "chain": "B",
+     "mature": 141,
+     "uniprot": 168,
+     "res": "ILE",
+     "cons": 33.7
+    },
+    {
+     "chain": "B",
+     "mature": 93,
+     "uniprot": 120,
+     "res": "PHE",
+     "cons": 93.3
+    },
+    {
+     "chain": "A",
+     "mature": 517,
+     "uniprot": 543,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 522,
+     "uniprot": 548,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 449,
+     "uniprot": 475,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 363,
+     "uniprot": 389,
+     "res": "VAL",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 345,
+     "uniprot": 371,
+     "res": "TYR",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 356,
+     "uniprot": 382,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 155,
+     "uniprot": 181,
+     "res": "ALA",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 11,
+     "uniprot": 37,
+     "res": "GLY",
+     "cons": null
+    }
+   ]
+  },
+  "T186S(T186P)__to_interface__hops": {
+   "n_hops": 4,
+   "cost": 4.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 159,
+     "uniprot": 186,
+     "res": "THR",
+     "cons": 17.4
+    },
+    {
+     "chain": "B",
+     "mature": 221,
+     "uniprot": 248,
+     "res": "LYS",
+     "cons": 7.5
+    },
+    {
+     "chain": "B",
+     "mature": 216,
+     "uniprot": 243,
+     "res": "PHE",
+     "cons": 73.7
+    },
+    {
+     "chain": "B",
+     "mature": 184,
+     "uniprot": 211,
+     "res": "LEU",
+     "cons": 62.0
+    },
+    {
+     "chain": "B",
+     "mature": 137,
+     "uniprot": 164,
+     "res": "TYR",
+     "cons": 78.1
+    }
+   ]
+  },
+  "T186S(T186P)__to_FAD_C4a_neighborhood__hops": {
+   "n_hops": 13,
+   "cost": 13.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 159,
+     "uniprot": 186,
+     "res": "THR",
+     "cons": 17.4
+    },
+    {
+     "chain": "B",
+     "mature": 221,
+     "uniprot": 248,
+     "res": "LYS",
+     "cons": 7.5
+    },
+    {
+     "chain": "B",
+     "mature": 216,
+     "uniprot": 243,
+     "res": "PHE",
+     "cons": 73.7
+    },
+    {
+     "chain": "B",
+     "mature": 184,
+     "uniprot": 211,
+     "res": "LEU",
+     "cons": 62.0
+    },
+    {
+     "chain": "B",
+     "mature": 208,
+     "uniprot": 235,
+     "res": "LEU",
+     "cons": 79.2
+    },
+    {
+     "chain": "B",
+     "mature": 144,
+     "uniprot": 171,
+     "res": "PRO",
+     "cons": 37.4
+    },
+    {
+     "chain": "A",
+     "mature": 517,
+     "uniprot": 543,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 522,
+     "uniprot": 548,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 449,
+     "uniprot": 475,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 363,
+     "uniprot": 389,
+     "res": "VAL",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 345,
+     "uniprot": 371,
+     "res": "TYR",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 356,
+     "uniprot": 382,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 155,
+     "uniprot": 181,
+     "res": "ALA",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 11,
+     "uniprot": 37,
+     "res": "GLY",
+     "cons": null
+    }
+   ]
+  },
+  "T186S(T186P)__to_interface__cons_weighted": {
+   "n_hops": 5,
+   "cost": 17.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 159,
+     "uniprot": 186,
+     "res": "THR",
+     "cons": 17.4
+    },
+    {
+     "chain": "B",
+     "mature": 132,
+     "uniprot": 159,
+     "res": "ASN",
+     "cons": 41.0
+    },
+    {
+     "chain": "B",
+     "mature": 188,
+     "uniprot": 215,
+     "res": "HIS",
+     "cons": 84.7
+    },
+    {
+     "chain": "B",
+     "mature": 202,
+     "uniprot": 229,
+     "res": "THR",
+     "cons": 80.8
+    },
+    {
+     "chain": "B",
+     "mature": 184,
+     "uniprot": 211,
+     "res": "LEU",
+     "cons": 62.0
+    },
+    {
+     "chain": "B",
+     "mature": 137,
+     "uniprot": 164,
+     "res": "TYR",
+     "cons": 78.1
+    }
+   ]
+  },
+  "T186S(T186P)__to_FAD_C4a_neighborhood__cons_weighted": {
+   "n_hops": 14,
+   "cost": 35.5,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 159,
+     "uniprot": 186,
+     "res": "THR",
+     "cons": 17.4
+    },
+    {
+     "chain": "B",
+     "mature": 132,
+     "uniprot": 159,
+     "res": "ASN",
+     "cons": 41.0
+    },
+    {
+     "chain": "B",
+     "mature": 161,
+     "uniprot": 188,
+     "res": "GLN",
+     "cons": 76.0
+    },
+    {
+     "chain": "B",
+     "mature": 111,
+     "uniprot": 138,
+     "res": "VAL",
+     "cons": 85.5
+    },
+    {
+     "chain": "B",
+     "mature": 164,
+     "uniprot": 191,
+     "res": "LEU",
+     "cons": 81.2
+    },
+    {
+     "chain": "B",
+     "mature": 141,
+     "uniprot": 168,
+     "res": "ILE",
+     "cons": 33.7
+    },
+    {
+     "chain": "B",
+     "mature": 93,
+     "uniprot": 120,
+     "res": "PHE",
+     "cons": 93.3
+    },
+    {
+     "chain": "A",
+     "mature": 517,
+     "uniprot": 543,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 522,
+     "uniprot": 548,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 449,
+     "uniprot": 475,
+     "res": "GLN",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 363,
+     "uniprot": 389,
+     "res": "VAL",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 345,
+     "uniprot": 371,
+     "res": "TYR",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 356,
+     "uniprot": 382,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 155,
+     "uniprot": 181,
+     "res": "ALA",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 11,
+     "uniprot": 37,
+     "res": "GLY",
+     "cons": null
+    }
+   ]
+  },
+  "D564G__to_interface__hops": {
+   "n_hops": 7,
+   "cost": 7.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 537,
+     "uniprot": 564,
+     "res": "ASP",
+     "cons": 48.0
+    },
+    {
+     "chain": "B",
+     "mature": 479,
+     "uniprot": 506,
+     "res": "ILE",
+     "cons": 12.5
+    },
+    {
+     "chain": "B",
+     "mature": 541,
+     "uniprot": 568,
+     "res": "LEU",
+     "cons": 40.2
+    },
+    {
+     "chain": "B",
+     "mature": 486,
+     "uniprot": 513,
+     "res": "LEU",
+     "cons": 52.9
+    },
+    {
+     "chain": "B",
+     "mature": 557,
+     "uniprot": 584,
+     "res": "HIS",
+     "cons": 13.9
+    },
+    {
+     "chain": "B",
+     "mature": 498,
+     "uniprot": 525,
+     "res": "SER",
+     "cons": 14.9
+    },
+    {
+     "chain": "B",
+     "mature": 527,
+     "uniprot": 554,
+     "res": "TYR",
+     "cons": 14.0
+    },
+    {
+     "chain": "B",
+     "mature": 452,
+     "uniprot": 479,
+     "res": "TYR",
+     "cons": 87.2
+    }
+   ]
+  },
+  "D564G__to_FAD_C4a_neighborhood__hops": {
+   "n_hops": 16,
+   "cost": 16.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 537,
+     "uniprot": 564,
+     "res": "ASP",
+     "cons": 48.0
+    },
+    {
+     "chain": "B",
+     "mature": 479,
+     "uniprot": 506,
+     "res": "ILE",
+     "cons": 12.5
+    },
+    {
+     "chain": "B",
+     "mature": 541,
+     "uniprot": 568,
+     "res": "LEU",
+     "cons": 40.2
+    },
+    {
+     "chain": "B",
+     "mature": 486,
+     "uniprot": 513,
+     "res": "LEU",
+     "cons": 52.9
+    },
+    {
+     "chain": "B",
+     "mature": 557,
+     "uniprot": 584,
+     "res": "HIS",
+     "cons": 13.9
+    },
+    {
+     "chain": "B",
+     "mature": 498,
+     "uniprot": 525,
+     "res": "SER",
+     "cons": 14.9
+    },
+    {
+     "chain": "B",
+     "mature": 527,
+     "uniprot": 554,
+     "res": "TYR",
+     "cons": 14.0
+    },
+    {
+     "chain": "B",
+     "mature": 451,
+     "uniprot": 478,
+     "res": "SER",
+     "cons": 4.6
+    },
+    {
+     "chain": "B",
+     "mature": 439,
+     "uniprot": 466,
+     "res": "ILE",
+     "cons": 0.9
+    },
+    {
+     "chain": "B",
+     "mature": 387,
+     "uniprot": 414,
+     "res": "PHE",
+     "cons": 94.9
+    },
+    {
+     "chain": "B",
+     "mature": 422,
+     "uniprot": 449,
+     "res": "CYS",
+     "cons": 72.1
+    },
+    {
+     "chain": "A",
+     "mature": 416,
+     "uniprot": 442,
+     "res": "GLU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 70,
+     "uniprot": 96,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 377,
+     "uniprot": 403,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 76,
+     "uniprot": 102,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 17,
+     "uniprot": 43,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 11,
+     "uniprot": 37,
+     "res": "GLY",
+     "cons": null
+    }
+   ]
+  },
+  "D564G__to_interface__cons_weighted": {
+   "n_hops": 7,
+   "cost": 33.0,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 537,
+     "uniprot": 564,
+     "res": "ASP",
+     "cons": 48.0
+    },
+    {
+     "chain": "B",
+     "mature": 479,
+     "uniprot": 506,
+     "res": "ILE",
+     "cons": 12.5
+    },
+    {
+     "chain": "B",
+     "mature": 541,
+     "uniprot": 568,
+     "res": "LEU",
+     "cons": 40.2
+    },
+    {
+     "chain": "B",
+     "mature": 486,
+     "uniprot": 513,
+     "res": "LEU",
+     "cons": 52.9
+    },
+    {
+     "chain": "B",
+     "mature": 557,
+     "uniprot": 584,
+     "res": "HIS",
+     "cons": 13.9
+    },
+    {
+     "chain": "B",
+     "mature": 498,
+     "uniprot": 525,
+     "res": "SER",
+     "cons": 14.9
+    },
+    {
+     "chain": "B",
+     "mature": 527,
+     "uniprot": 554,
+     "res": "TYR",
+     "cons": 14.0
+    },
+    {
+     "chain": "B",
+     "mature": 452,
+     "uniprot": 479,
+     "res": "TYR",
+     "cons": 87.2
+    }
+   ]
+  },
+  "D564G__to_FAD_C4a_neighborhood__cons_weighted": {
+   "n_hops": 16,
+   "cost": 55.5,
+   "path": [
+    {
+     "chain": "B",
+     "mature": 537,
+     "uniprot": 564,
+     "res": "ASP",
+     "cons": 48.0
+    },
+    {
+     "chain": "B",
+     "mature": 479,
+     "uniprot": 506,
+     "res": "ILE",
+     "cons": 12.5
+    },
+    {
+     "chain": "B",
+     "mature": 541,
+     "uniprot": 568,
+     "res": "LEU",
+     "cons": 40.2
+    },
+    {
+     "chain": "B",
+     "mature": 486,
+     "uniprot": 513,
+     "res": "LEU",
+     "cons": 52.9
+    },
+    {
+     "chain": "B",
+     "mature": 557,
+     "uniprot": 584,
+     "res": "HIS",
+     "cons": 13.9
+    },
+    {
+     "chain": "B",
+     "mature": 498,
+     "uniprot": 525,
+     "res": "SER",
+     "cons": 14.9
+    },
+    {
+     "chain": "B",
+     "mature": 527,
+     "uniprot": 554,
+     "res": "TYR",
+     "cons": 14.0
+    },
+    {
+     "chain": "B",
+     "mature": 452,
+     "uniprot": 479,
+     "res": "TYR",
+     "cons": 87.2
+    },
+    {
+     "chain": "B",
+     "mature": 440,
+     "uniprot": 467,
+     "res": "ILE",
+     "cons": 26.7
+    },
+    {
+     "chain": "B",
+     "mature": 387,
+     "uniprot": 414,
+     "res": "PHE",
+     "cons": 94.9
+    },
+    {
+     "chain": "B",
+     "mature": 422,
+     "uniprot": 449,
+     "res": "CYS",
+     "cons": 72.1
+    },
+    {
+     "chain": "A",
+     "mature": 416,
+     "uniprot": 442,
+     "res": "GLU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 70,
+     "uniprot": 96,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 377,
+     "uniprot": 403,
+     "res": "ARG",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 76,
+     "uniprot": 102,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 17,
+     "uniprot": 43,
+     "res": "LEU",
+     "cons": null
+    },
+    {
+     "chain": "A",
+     "mature": 11,
+     "uniprot": 37,
+     "res": "GLY",
+     "cons": null
+    }
+   ]
+  },
+  "conserved80_reach": {
+   "A180G": {
+    "n_nodes_reached_B": 28,
+    "n_iface_reached": 0,
+    "iface_reached": [],
+    "reaches_FAD_C4a_nb": false
+   },
+   "T186S(T186P)": {
+    "n_nodes_reached_B": 1,
+    "n_iface_reached": 0,
+    "iface_reached": [],
+    "reaches_FAD_C4a_nb": false
+   },
+   "D564G": {
+    "n_nodes_reached_B": 1,
+    "n_iface_reached": 0,
+    "iface_reached": [],
+    "reaches_FAD_C4a_nb": false
+   }
+  }
+ },
+ "domain_pae_mean": {
+  "Trx1_PF24508": {
+   "Trx2_PF24509": 11.4,
+   "Trx3_PF24510": 15.2,
+   "Trx4_PF00085": 30.2,
+   "Trx5_PF13848": 30.7,
+   "Cterm": 29.2,
+   "linker_315-366": 24.5,
+   "linker_467-505": 30.8,
+   "ERFAD_all": 29.5,
+   "ERFAD_C4a_nb": 30.0
+  },
+  "Trx2_PF24509": {
+   "Trx1_PF24508": 8.5,
+   "Trx3_PF24510": 8.3,
+   "Trx4_PF00085": 29.6,
+   "Trx5_PF13848": 30.2,
+   "Cterm": 28.5,
+   "linker_315-366": 21.6,
+   "linker_467-505": 30.4,
+   "ERFAD_all": 28.8,
+   "ERFAD_C4a_nb": 29.6
+  },
+  "Trx3_PF24510": {
+   "Trx1_PF24508": 13.8,
+   "Trx2_PF24509": 9.0,
+   "Trx4_PF00085": 30.1,
+   "Trx5_PF13848": 30.6,
+   "Cterm": 28.8,
+   "linker_315-366": 20.9,
+   "linker_467-505": 30.7,
+   "ERFAD_all": 29.4,
+   "ERFAD_C4a_nb": 30.2
+  },
+  "Trx4_PF00085": {
+   "Trx1_PF24508": 29.6,
+   "Trx2_PF24509": 28.3,
+   "Trx3_PF24510": 28.6,
+   "Trx5_PF13848": 6.3,
+   "Cterm": 21.2,
+   "linker_315-366": 12.6,
+   "linker_467-505": 5.1,
+   "ERFAD_all": 10.1,
+   "ERFAD_C4a_nb": 9.5
+  },
+  "Trx5_PF13848": {
+   "Trx1_PF24508": 30.1,
+   "Trx2_PF24509": 28.9,
+   "Trx3_PF24510": 29.0,
+   "Trx4_PF00085": 8.4,
+   "Cterm": 22.4,
+   "linker_315-366": 15.9,
+   "linker_467-505": 6.9,
+   "ERFAD_all": 14.8,
+   "ERFAD_C4a_nb": 15.1
+  },
+  "Cterm": {
+   "Trx1_PF24508": 30.3,
+   "Trx2_PF24509": 29.3,
+   "Trx3_PF24510": 29.7,
+   "Trx4_PF00085": 23.8,
+   "Trx5_PF13848": 23.7,
+   "linker_315-366": 25.2,
+   "linker_467-505": 24.4,
+   "ERFAD_all": 24.5,
+   "ERFAD_C4a_nb": 24.9
+  },
+  "linker_315-366": {
+   "Trx1_PF24508": 27.2,
+   "Trx2_PF24509": 25.1,
+   "Trx3_PF24510": 23.9,
+   "Trx4_PF00085": 18.0,
+   "Trx5_PF13848": 19.6,
+   "Cterm": 25.4,
+   "linker_467-505": 19.7,
+   "ERFAD_all": 20.8,
+   "ERFAD_C4a_nb": 21.4
+  },
+  "linker_467-505": {
+   "Trx1_PF24508": 30.2,
+   "Trx2_PF24509": 28.9,
+   "Trx3_PF24510": 29.1,
+   "Trx4_PF00085": 6.6,
+   "Trx5_PF13848": 6.8,
+   "Cterm": 23.1,
+   "linker_315-366": 15.9,
+   "ERFAD_all": 15.0,
+   "ERFAD_C4a_nb": 15.3
+  }
+ },
+ "cross_model_contacts": {
+  "model_0": {
+   "Trx1_PF24508": {
+    "min_to_ERFAD": 2.74,
+    "min_to_FAD_C4a": 27.63,
+    "n_contact_res": 4
+   },
+   "Trx2_PF24509": {
+    "min_to_ERFAD": 1.78,
+    "min_to_FAD_C4a": 35.99,
+    "n_contact_res": 10
+   },
+   "Trx3_PF24510": {
+    "min_to_ERFAD": 16.69,
+    "min_to_FAD_C4a": 60.62,
+    "n_contact_res": 0
+   },
+   "Trx4_PF00085": {
+    "min_to_ERFAD": 2.76,
+    "min_to_FAD_C4a": 31.82,
+    "n_contact_res": 22
+   },
+   "Trx5_PF13848": {
+    "min_to_ERFAD": 2.18,
+    "min_to_FAD_C4a": 55.15,
+    "n_contact_res": 23
+   }
+  },
+  "model_1": {
+   "Trx1_PF24508": {
+    "min_to_ERFAD": 2.84,
+    "min_to_FAD_C4a": 28.27,
+    "n_contact_res": 3
+   },
+   "Trx2_PF24509": {
+    "min_to_ERFAD": 2.7,
+    "min_to_FAD_C4a": 35.59,
+    "n_contact_res": 7
+   },
+   "Trx3_PF24510": {
+    "min_to_ERFAD": 19.12,
+    "min_to_FAD_C4a": 60.8,
+    "n_contact_res": 0
+   },
+   "Trx4_PF00085": {
+    "min_to_ERFAD": 2.79,
+    "min_to_FAD_C4a": 32.13,
+    "n_contact_res": 23
+   },
+   "Trx5_PF13848": {
+    "min_to_ERFAD": 2.16,
+    "min_to_FAD_C4a": 54.92,
+    "n_contact_res": 21
+   }
+  },
+  "model_2": {
+   "Trx1_PF24508": {
+    "min_to_ERFAD": 2.38,
+    "min_to_FAD_C4a": 27.77,
+    "n_contact_res": 5
+   },
+   "Trx2_PF24509": {
+    "min_to_ERFAD": 2.29,
+    "min_to_FAD_C4a": 36.3,
+    "n_contact_res": 5
+   },
+   "Trx3_PF24510": {
+    "min_to_ERFAD": 18.75,
+    "min_to_FAD_C4a": 60.65,
+    "n_contact_res": 0
+   },
+   "Trx4_PF00085": {
+    "min_to_ERFAD": 2.84,
+    "min_to_FAD_C4a": 31.4,
+    "n_contact_res": 25
+   },
+   "Trx5_PF13848": {
+    "min_to_ERFAD": 2.19,
+    "min_to_FAD_C4a": 54.43,
+    "n_contact_res": 24
+   }
+  },
+  "model_3": {
+   "Trx1_PF24508": {
+    "min_to_ERFAD": 9.64,
+    "min_to_FAD_C4a": 46.49,
+    "n_contact_res": 0
+   },
+   "Trx2_PF24509": {
+    "min_to_ERFAD": 11.25,
+    "min_to_FAD_C4a": 53.19,
+    "n_contact_res": 0
+   },
+   "Trx3_PF24510": {
+    "min_to_ERFAD": 26.91,
+    "min_to_FAD_C4a": 74.75,
+    "n_contact_res": 0
+   },
+   "Trx4_PF00085": {
+    "min_to_ERFAD": 2.82,
+    "min_to_FAD_C4a": 32.17,
+    "n_contact_res": 22
+   },
+   "Trx5_PF13848": {
+    "min_to_ERFAD": 2.16,
+    "min_to_FAD_C4a": 55.21,
+    "n_contact_res": 24
+   }
+  },
+  "model_4": {
+   "Trx1_PF24508": {
+    "min_to_ERFAD": 24.55,
+    "min_to_FAD_C4a": 76.25,
+    "n_contact_res": 0
+   },
+   "Trx2_PF24509": {
+    "min_to_ERFAD": 3.17,
+    "min_to_FAD_C4a": 49.79,
+    "n_contact_res": 1
+   },
+   "Trx3_PF24510": {
+    "min_to_ERFAD": 8.05,
+    "min_to_FAD_C4a": 49.23,
+    "n_contact_res": 0
+   },
+   "Trx4_PF00085": {
+    "min_to_ERFAD": 2.84,
+    "min_to_FAD_C4a": 32.07,
+    "n_contact_res": 23
+   },
+   "Trx5_PF13848": {
+    "min_to_ERFAD": 2.15,
+    "min_to_FAD_C4a": 54.18,
+    "n_contact_res": 23
+   }
+  }
+ }
+}
