@@ -1,6 +1,6 @@
 # Curated result tables — ERp90 (TXNDC16) 6-BT variant mechanisms (Paper 3)
 
-Gilboda (@gilboda1), Ph.D. · v1.0.0 · 업데이트: 2026-12-26 15:30 KST
+Gilboda (@gilboda1), Ph.D. · v1.2.0 · 업데이트: 2026-12-26 17:30 KST
 
 All values are rebuilt from the shipped JSON files by `scripts/build_results.py`. Grades: [DB확인] public DB/API · [자체분석] direct calculation · [추론] interpretation · [미확인] not verified.
 
@@ -106,4 +106,193 @@ Dosage slope Δ6-BT/Δexpression ≈ 0.38 (0.243/0.645) → a single-allele loss
 | variant → FAD-C4a distance | 19–49 Å | 52.3 / 60.5 / 78.9 Å | model_0 heavy-atom min distance |
 | ERp90 closest atom → FAD-C4a | 25.38 Å (Asp454 OD2) | 27.63 Å (Lys97 NZ, model_0); 24.8–29.7 Å (10 models); Asp454 OD2 31.8 Å | model_0, models 0–4 + run2 |
 
-*업데이트: 2026-12-26 15:30 KST*
+## Table 10. AF3 same-seed (1356536054) WT vs ERp90 p.Ala180Gly (mature Ala153Gly): 5-model mean ± SD [range] [자체분석]
+
+Per-model and paired values: `af3_a180g_comparison.json` / `.csv`; matched pairs: `af3_a180g_matched_pairs.csv`. Delta column = paired (each A180G model minus its best-matching WT model by global ERp90 Cα RMSD: WT indices 0,2,2,2,4 for A180G 0–4).
+
+| metric (5 models) | WT | A180G | Δ paired (A180G − matched WT) | Δ unpaired mean |
+|---|---|---|---|---|
+| Val111(min) — B:153 min heavy-atom distance | 3.59 ± 0.03 [3.54–3.62] | 4.71 ± 0.06 [4.62–4.76] | 1.12 ± 0.03 [1.08–1.15] | +1.12 |
+| 153 backbone (N/CA/C/O) → Val111 min (= WT Cβ-deleted static control) | 4.96 ± 0.03 [4.91–4.98] | 4.71 ± 0.06 [4.62–4.76] | -0.24 ± 0.03 [-0.29–-0.21] | -0.25 |
+| Val111 CG2 — 153 CA | 4.96 ± 0.03 [4.91–4.98] | 4.71 ± 0.06 [4.62–4.76] | -0.24 ± 0.03 [-0.29–-0.21] | -0.25 |
+| 153 CA — Val111 CA | 7.14 ± 0.04 [7.09–7.17] | 6.94 ± 0.06 [6.85–6.99] | -0.20 ± 0.04 [-0.24–-0.17] | -0.20 |
+| Val111 χ1 (N-CA-CB-CG1, deg) | -178.10 ± 0.23 [-178.40–-177.90] | -178.20 ± 0.28 [-178.40–-177.70] | 0.08 ± 0.08 [0.00–0.20] | -0.10 |
+| pLDDT 153 CA | 88.66 ± 0.52 [88.01–89.43] | 87.77 ± 0.71 [86.87–88.67] | -0.62 ± 0.80 [-1.17–0.66] | -0.89 |
+| pLDDT ERp90 CA mean | 80.95 ± 0.14 [80.80–81.09] | 80.86 ± 0.07 [80.77–80.94] | 0.02 ± 0.09 [-0.10–0.13] | -0.08 |
+| pLDDT Trx2 (104–223) CA mean | 85.29 ± 0.40 [84.79–85.73] | 85.31 ± 0.45 [84.69–85.83] | 0.30 ± 0.54 [-0.20–1.04] | +0.02 |
+| Contacts ≤5.0 Å: partner residues | 13.60 ± 0.55 [13.00–14.00] | 14.40 ± 0.89 [13.00–15.00] | 0.60 ± 0.89 [-1.00–1.00] | +0.80 |
+| Contacts ≤5.0 Å: partner heavy atoms | 46.00 ± 1.41 [45.00–48.00] | 46.40 ± 2.07 [44.00–49.00] | -0.40 ± 2.30 [-4.00–2.00] | +0.40 |
+| Interface ERp90 residues ≤4.5 Å | 92.60 ± 4.16 [86.00–97.00] | 95.60 ± 2.30 [92.00–98.00] | 1.20 ± 3.11 [-2.00–6.00] | +3.00 |
+| Interface ERFAD residues ≤4.5 Å | 83.40 ± 3.91 [77.00–87.00] | 84.80 ± 1.92 [82.00–87.00] | 0.00 ± 3.00 [-3.00–5.00] | +1.40 |
+| Interface Trx2 (104–223) residues ≤4.5 Å | 4.60 ± 4.16 [0.00–10.00] | 6.60 ± 4.28 [0.00–11.00] | 1.40 ± 2.07 [-1.00–4.00] | +2.00 |
+| Gate Ile79–Phe398 (ERFAD A:53–A:372) min (Å) | 4.28 ± 0.17 [4.06–4.50] | 4.30 ± 0.18 [4.03–4.51] | -0.05 ± 0.08 [-0.14–0.02] | +0.02 |
+| FAD(N5)–NADPH(C4N) (Å) | 4.75 ± 0.10 [4.67–4.91] | 4.77 ± 0.12 [4.66–4.95] | 0.02 ± 0.05 [-0.03–0.09] | +0.01 |
+| FAD(C4A)–NADPH(C4N) (Å) | 20.41 ± 0.09 [20.32–20.55] | 20.43 ± 0.08 [20.35–20.55] | 0.04 ± 0.08 [-0.01–0.19] | +0.01 |
+| Residue 153 → FAD-C4a (Å) | 60.56 ± 11.64 [51.66–75.51] | 59.83 ± 13.61 [53.14–84.13] | 3.27 ± 3.15 [0.95–8.62] | -0.73 |
+| Residue 153 → ERFAD (Å) | 22.89 ± 5.99 [17.96–29.57] | 21.13 ± 6.53 [17.09–32.65] | 0.74 ± 1.72 [-0.87–3.34] | -1.76 |
+| Complex ipTM | 0.77 ± 0.01 [0.76–0.78] | 0.77 ± 0.01 [0.76–0.78] | 0.00 ± 0.01 [0.00–0.01] | +0.00 |
+| ERFAD–ERp90 ipTM | 0.79 ± 0.00 [0.78–0.79] | 0.79 ± 0.00 [0.78–0.79] | 0.00 ± 0.00 [0.00–0.00] | +0.00 |
+| ERFAD–ERp90 PAE_min (Å) | 2.22 ± 0.19 [2.04–2.53] | 2.17 ± 0.19 [2.02–2.49] | -0.07 ± 0.07 [-0.19–0.01] | -0.05 |
+| Helix H144–156 O(i)···N(i+4) ≤3.5 Å count | 9.00 ± 0.00 [9.00–9.00] | 9.00 ± 0.00 [9.00–9.00] | 0.00 ± 0.00 [0.00–0.00] | +0.00 |
+
+**Cα RMSD (A180G vs best-match WT by global ERp90 Cα RMSD)**
+
+| RMSD metric | A180G vs WT |
+|---|---|
+| ERp90 global CA RMSD (best match) | 8.43 ± 7.03 [0.60–16.02] |
+| ERFAD global CA RMSD (same pair) | 5.95 ± 6.16 [0.41–13.60] |
+| Trx2 (104–223) local CA RMSD | 0.12 ± 0.07 [0.05–0.21] |
+| H144–156 CA RMSD (Trx2 frame) | 0.09 ± 0.05 [0.06–0.17] |
+| H144–156 CA RMSD (self-fit) | 0.04 ± 0.01 [0.03–0.06] |
+| ERFAD CA RMSD at own best-matching WT model | 1.40 ± 1.45 [0.31–3.73] |
+| All 25 WT×A180G pairs: ERp90 global CA RMSD | 15.10 ± 8.44 [0.60–26.89] |
+| All 25 WT×A180G pairs: ERFAD global CA RMSD | 6.41 ± 4.68 [0.31–13.99] |
+
+**Val111 motion after Trx2-domain (104–223) CA superposition (matched pairs)**
+
+| metric (Å) | mean ± SD [range] |
+|---|---|
+| Val111 CA displacement | 0.144 ± 0.016 [0.126–0.167] |
+| Val111 backbone (N/CA/C/O) RMSD | 0.160 ± 0.016 [0.137–0.178] |
+| Val111 sidechain (CB/CG1/CG2) RMSD | 0.158 ± 0.013 [0.145–0.174] |
+| Val111 sidechain centroid displacement | 0.156 ± 0.012 [0.144–0.173] |
+| Residue 153 backbone RMSD | 0.115 ± 0.048 [0.070–0.195] |
+| A180G val111_min_dist − WT Cβ-deleted control | -0.244 ± 0.034 [-0.290–-0.210] |
+
+→ The +1.12 Å Val111 min-distance increase is the loss of the Ala153 Cβ (WT Cβ-deleted control 4.96 Å); the A180G model is 0.24 Å *closer* than that control (Val111 CG2–153 CA 4.71 vs 4.96 Å) with Val111 χ1 unchanged (−178.2° vs −178.1°), Val111 CA displacement 0.14 Å and sidechain RMSD 0.16 Å in the Trx2 frame — i.e. no meaningful backbone or side-chain rearrangement; local fold (Trx2 CA RMSD 0.13 Å, H144–156 0.09 Å), interface, gate and FAD–NADPH geometry are unchanged. Global ERp90/ERFAD RMSD spread (0.6–16.0 / 0.3–13.6 Å) is ensemble conformational heterogeneity that is already present within each run (WT within-run ERp90 2.6–23.1 Å, ERFAD 2.0–13.0 Å). AF3 does not report ΔΔG and this static comparison does not test thermodynamic stability.
+
+
+## Table 11. AF3 same-seed (1356536054) trio overview — 20 models (WT 5 + A180G 5 + D564G 5 + T186P 5): group mean ± SD [range] [자체분석]
+
+Per-model values and paired deltas: `af3_trio_comparison.json` / `.csv`, `af3_trio_summary.csv`, `af3_trio_twenty_models.csv`; produced by `scripts/analyze_af3_trio.py`. Best-match WT partner for each variant model (by global ERp90 Cα RMSD): A180G [0, 2, 2, 2, 4], D564G [0, 2, 1, 4, 3], T186P [2, 4, 4, 1, 3].
+
+| metric (per run n = 5) | WT | A180G (B:153) | D564G (B:537) | T186P (B:159) |
+|---|---|---|---|---|
+| Complex ipTM | 0.77 ± 0.01 [0.76–0.78] | 0.77 ± 0.01 [0.76–0.78] | 0.77 ± 0.01 [0.76–0.78] | 0.78 ± 0.01 [0.77–0.78] |
+| ERFAD–ERp90 ipTM | 0.79 ± 0.00 [0.78–0.79] | 0.79 ± 0.00 [0.78–0.79] | 0.79 ± 0.01 [0.78–0.80] | 0.79 ± 0.00 [0.79–0.80] |
+| ERFAD–ERp90 PAE_min (Å) | 2.22 ± 0.19 [2.04–2.53] | 2.17 ± 0.19 [2.02–2.49] | 2.17 ± 0.18 [1.96–2.38] | 2.20 ± 0.03 [2.16–2.25] |
+| ERFAD–FAD ipTM | 0.91 ± 0.00 [0.90–0.91] | 0.91 ± 0.00 [0.90–0.91] | 0.91 ± 0.00 [0.90–0.91] | 0.91 ± 0.01 [0.91–0.92] |
+| ERFAD–NADPH ipTM | 0.88 ± 0.00 [0.87–0.88] | 0.88 ± 0.01 [0.87–0.88] | 0.87 ± 0.01 [0.87–0.88] | 0.88 ± 0.00 [0.88–0.88] |
+| Gate Ile79–Phe398 (ERFAD A:53–A:372, Å) | 4.28 ± 0.17 [4.06–4.50] | 4.30 ± 0.18 [4.03–4.51] | 4.31 ± 0.17 [4.10–4.52] | 4.29 ± 0.16 [4.14–4.50] |
+| FAD(N5)–NADPH(C4N) (Å) | 4.75 ± 0.10 [4.67–4.91] | 4.77 ± 0.12 [4.66–4.95] | 4.75 ± 0.10 [4.66–4.90] | 4.74 ± 0.07 [4.66–4.82] |
+| has_clash (AF3 flag) | 0.00 ± 0.00 [0.00–0.00] | 0.00 ± 0.00 [0.00–0.00] | 0.00 ± 0.00 [0.00–0.00] | 0.00 ± 0.00 [0.00–0.00] |
+| ERFAD↔ERp90 interface: ERp90 residues ≤4.5 Å | 92.60 ± 4.16 [86.00–97.00] | 95.60 ± 2.30 [92.00–98.00] | 97.80 ± 8.41 [91.00–112.00] | 88.80 ± 6.65 [83.00–97.00] |
+| ERFAD↔ERp90 interface: ERFAD residues ≤4.5 Å | 83.40 ± 3.91 [77.00–87.00] | 84.80 ± 1.92 [82.00–87.00] | 87.20 ± 7.73 [80.00–100.00] | 81.40 ± 4.72 [77.00–87.00] |
+| pLDDT 153 CA (variant site; WT row shared) | 88.66 ± 0.52 [88.01–89.43] | 87.77 ± 0.71 [86.87–88.67]  ·  Δ paired -0.624 ± 0.798 [-1.170–0.660] | — | — |
+| pLDDT 537 CA (variant site; WT row shared) | 86.04 ± 0.19 [85.85–86.29] | — | 82.12 ± 0.20 [81.80–82.32]  ·  Δ paired -3.920 ± 0.195 [-4.160–-3.650] | — |
+| pLDDT 159 CA (variant site; WT row shared) | 86.02 ± 0.56 [85.10–86.50] | — | — | 85.82 ± 0.41 [85.40–86.31]  ·  Δ paired -0.240 ± 0.582 [-0.810–0.410] |
+
+→ In all 20 models the complex ipTM (0.76–0.78), ERFAD–ERp90 ipTM (0.78–0.80), ERFAD–FAD/NADPH ipTM (0.90–0.92 / 0.87–0.88), gate Ile79–Phe398 (4.03–4.52 Å), FAD(N5)–NADPH(C4N) (4.66–4.95 Å) and the ERFAD–ERp90 interface (86–112 / 77–100 residues) are unchanged, and has_clash = 0.0 in every model. The only pLDDT shift beyond noise is D564G at B:537 CA (Δ −3.92 ± 0.20).
+
+
+## Table 12. AF3 same-seed WT vs ERp90 p.Asp564Gly (mature Asp537Gly): 5-model mean ± SD [range], paired Δ [자체분석]
+
+Residue identity was verified from the mmCIF `label_comp_id` in all 20 models: **B:533 is TYR (= UniProt Tyr560)** and **B:506 is PHE (= UniProt Phe533, first residue of Trx5)** — B:506 is not Tyr533. Static controls are computed on the matched WT coordinates: (i) OD1/OD2 deleted only (CB/CG kept); (ii) exact Gly substitution without relaxation (backbone N/CA/C/O only).
+
+| metric (5 models) | WT | D564G | Δ paired (D564G − matched WT) |
+|---|---|---|---|
+| Tyr533 OH – residue 537 min heavy-atom distance (Å) | 2.54 ± 0.06 [2.45–2.60] | 3.41 ± 0.06 [3.34–3.49] | +0.872 ± 0.046 [+0.790–+0.900] |
+| WT control: OD1/OD2 deleted only (CG kept) → Tyr533 OH (Å) | 3.27 ± 0.05 [3.21–3.33] | — | — |
+| WT control: backbone N/CA/C/O only (pure Gly substitution) → Tyr533 OH (Å) | 4.78 ± 0.03 [4.75–4.82] | — | — |
+| Residue 537 CA → Tyr533 OH (Å) | 5.10 ± 0.04 [5.05–5.15] | 3.41 ± 0.06 [3.34–3.49] | -1.684 ± 0.029 [-1.720–-1.660] |
+| WT Asp537 OD1 → Tyr533 OH (Å) | 2.54 ± 0.06 [2.45–2.60] | — | — |
+| WT Asp537 OD2 → Tyr533 OH (Å) | 3.39 ± 0.04 [3.35–3.45] | — | — |
+| pLDDT 537 CA | 86.04 ± 0.19 [85.85–86.29] | 82.12 ± 0.20 [81.80–82.32] | -3.920 ± 0.195 [-4.160–-3.650] |
+| pLDDT Trx5 (506–695) CA mean | 87.67 ± 0.17 [87.52–87.89] | 87.16 ± 0.17 [86.89–87.31] | -0.508 ± 0.125 [-0.640–-0.350] |
+| pLDDT turn 534–544 CA mean | 86.55 ± 0.17 [86.42–86.74] | 84.43 ± 0.20 [84.10–84.64] | -2.120 ± 0.195 [-2.320–-1.890] |
+| ERFAD↔ERp90 interface: ERp90 residues ≤4.5 Å | 92.60 ± 4.16 [86.00–97.00] | 97.80 ± 8.41 [91.00–112.00] | +5.200 ± 7.981 [+0.000–+19.000] |
+| ERFAD↔ERp90 interface: ERFAD residues ≤4.5 Å | 83.40 ± 3.91 [77.00–87.00] | 87.20 ± 7.73 [80.00–100.00] | +3.800 ± 6.979 [-1.000–+16.000] |
+| Complex ipTM | 0.77 ± 0.01 [0.76–0.78] | 0.77 ± 0.01 [0.76–0.78] | +0.002 ± 0.008 [-0.010–+0.010] |
+| ERFAD–ERp90 ipTM | 0.79 ± 0.00 [0.78–0.79] | 0.79 ± 0.01 [0.78–0.80] | +0.002 ± 0.008 [-0.010–+0.010] |
+| Gate Ile79–Phe398 (Å) | 4.28 ± 0.17 [4.06–4.50] | 4.31 ± 0.17 [4.10–4.52] | +0.024 ± 0.009 [+0.020–+0.040] |
+| FAD(N5)–NADPH(C4N) (Å) | 4.75 ± 0.10 [4.67–4.91] | 4.75 ± 0.10 [4.66–4.90] | -0.004 ± 0.013 [-0.020–+0.010] |
+| turn 534–544 CA RMSD, Trx5 frame (Å) [matched] | 0.554 ± 0.024 [0.524–0.583] |  |  |
+| turn 534–544 CA RMSD, self-fit (Å) [matched] | 0.403 ± 0.017 [0.380–0.417] |  |  |
+| Trx5 (506–695) local CA RMSD (Å) [matched] | 0.175 ± 0.021 [0.149–0.207] |  |  |
+| Residue 537 CA displacement, Trx5 frame (Å) [matched] | 1.391 ± 0.068 [1.286–1.473] |  |  |
+| Residue 537 backbone RMSD, Trx5 frame (Å) [matched] | 1.144 ± 0.071 [1.035–1.223] |  |  |
+| Max turn 534–544 CA displacement (Å) [matched] | 1.391 ± 0.068 [1.286–1.473] |  |  |
+| Tyr533 OH displacement, Trx5 frame (Å) [matched] | 0.578 ± 0.008 [0.564–0.584] |  |  |
+| Δ min distance vs WT (Å) [matched] | 0.872 ± 0.046 [0.790–0.900] |  |  |
+| Δ min distance vs WT OD1/OD2-removed control (Å) [matched] | 0.144 ± 0.034 [0.090–0.170] |  |  |
+| Δ min distance vs WT backbone-only control (Å) [matched] | -1.370 ± 0.038 [-1.410–-1.330] |  |  |
+| Δ (537 CA → Tyr533 OH) vs WT (Å) [matched] | -1.684 ± 0.029 [-1.720–-1.660] |  |  |
+
+→ WT Asp537 OD1 hydrogen-bonds Tyr533 OH (2.54 ± 0.06 Å). In D564G the nearest atom to Tyr533 OH is Gly537 CA at 3.41 ± 0.062 Å (paired Δ +0.872 ± 0.046 Å). That is 0.144 ± 0.034 Å farther than the WT OD1/OD2-removed static control (3.27 ± 0.05 Å, CG remaining) but 1.370 ± 0.038 Å closer than the pure backbone-only control (4.78 ± 0.03 Å): the AF3 Gly model does not merely delete the side chain — the turn 534–544 relaxes inward (536 CA ≈ 1.0 Å, 537 CA 1.391 ± 0.068 Å, 538 CA ≈ 0.4 Å; Tyr533 OH moves 0.578 ± 0.008 Å). This is a real local backbone/turn fingerprint (turn CA RMSD 0.554 ± 0.024 Å in the Trx5 frame; Trx5 local CA RMSD 0.175 ± 0.021 Å), unlike A180G. pLDDT at B:537 CA drops 86.04 → 82.12 (Δ −3.92 ± 0.20; turn 534–544 mean 86.55 → 84.43) — the only large pLDDT change among the three variants. Caveat: the WT Trx5 ensemble is itself flexible (within-run turn 534–544 RMSD 0.436 ± 0.165 Å, residue 537 CA 0.435 ± 0.172 Å, range 0.18–0.74), so the 1.39 Å displacement is ~3.2× but not infinitely larger than the within-run null. Global ERp90/ERFAD RMSD spread is ensemble heterogeneity as in A180G (D564G best-match global ERp90 5.28 ± 6.13 Å). AF3 reports no ΔΔG: the loss of the buried Asp564 carboxylate H-bond is a static physical fingerprint, not a stability measurement.
+
+
+## Table 13. AF3 same-seed WT vs ERp90 p.Thr186Pro (mature Thr159Pro): 5-model mean ± SD [range], paired Δ [자체분석]
+
+Backbone torsions are standard IUPAC signed dihedrals: φ = C(i−1)–N(i)–CA(i)–C(i), ψ = N(i)–CA(i)–C(i)–N(i+1), ω = CA(i−1)–C(i−1)–N(i)–CA(i). Sign convention validated against an independent plane-normal (Blondel & Karplus) implementation (200 random triplets, max |Δ| = 0.0°) and against the textbook α-helix sign (WT H144–156 φ mean -63.3°, ψ mean -41.1°). Proline φ159 = -78.3° [-79.3 to -77.2] lies inside the expected Pro region (-85.0° to -45.0°); ω159 stays trans (178.84°, Δ -5.04° circular); the Pro ring is closed (N–CD 1.454 Å, ideal 1.47 Å).
+
+| metric (5 models) | WT | T186P | Δ paired (T186P − matched WT) |
+|---|---|---|---|
+| φ159 (IUPAC, °) | -99.14 ± 3.95 [-101.80–-92.30] | -78.30 ± 0.76 [-79.30–-77.20] | +19.020 ± 4.405 [+13.800–+23.400] |
+| ψ159 (IUPAC, °) | -37.10 ± 0.38 [-37.70–-36.70] | -23.44 ± 0.54 [-24.30–-22.90] | +13.760 ± 0.654 [+12.900–+14.500] |
+| φ158 (°) | -82.68 ± 3.54 [-86.50–-77.40] | -78.84 ± 3.18 [-83.10–-75.30] | +4.760 ± 5.621 [-3.100–+11.200] |
+| ψ158 (°) | -21.70 ± 3.33 [-25.40–-17.00] | -51.36 ± 0.35 [-51.90–-51.00] | -28.220 ± 2.222 [-31.300–-25.600] |
+| ω159 (°; WT −176.3 → T186P +178.8, circular Δ −5.04 ± 1.14°) | -176.28 ± 1.03 [-177.40–-174.70] | 178.84 ± 0.81 [177.70–179.90] | -5.040 ± 1.137 [-6.200–-3.500] |
+| Pro159 N–CD ring-closure distance (Å) | — | 1.45 ± 0.01 [1.45–1.46] | — |
+| pLDDT 159 CA | 86.02 ± 0.56 [85.10–86.50] | 85.82 ± 0.41 [85.40–86.31] | -0.240 ± 0.582 [-0.810–+0.410] |
+| pLDDT Trx2 (104–223) CA mean | 85.29 ± 0.40 [84.79–85.73] | 85.31 ± 0.29 [85.00–85.74] | -0.136 ± 0.469 [-0.600–+0.380] |
+| pLDDT turn 155–163 CA mean | 87.70 ± 0.54 [86.90–88.39] | 87.39 ± 0.31 [87.07–87.76] | -0.438 ± 0.601 [-1.170–+0.200] |
+| ERFAD↔ERp90 interface: ERp90 residues ≤4.5 Å | 92.60 ± 4.16 [86.00–97.00] | 88.80 ± 6.65 [83.00–97.00] | -2.000 ± 5.000 [-9.000–+5.000] |
+| ERFAD↔ERp90 interface: ERFAD residues ≤4.5 Å | 83.40 ± 3.91 [77.00–87.00] | 81.40 ± 4.72 [77.00–87.00] | -0.200 ± 3.768 [-6.000–+4.000] |
+| Complex ipTM | 0.77 ± 0.01 [0.76–0.78] | 0.78 ± 0.01 [0.77–0.78] | +0.008 ± 0.013 [-0.010–+0.020] |
+| ERFAD–ERp90 ipTM | 0.79 ± 0.00 [0.78–0.79] | 0.79 ± 0.00 [0.79–0.80] | +0.006 ± 0.009 [+0.000–+0.020] |
+| Gate Ile79–Phe398 (Å) | 4.28 ± 0.17 [4.06–4.50] | 4.29 ± 0.16 [4.14–4.50] | -0.080 ± 0.158 [-0.350–+0.030] |
+| FAD(N5)–NADPH(C4N) (Å) | 4.75 ± 0.10 [4.67–4.91] | 4.74 ± 0.07 [4.66–4.82] | +0.034 ± 0.112 [-0.130–+0.140] |
+| turn 155–163 CA RMSD, Trx2 frame (Å) [matched] | 0.186 ± 0.035 [0.145–0.227] |  |  |
+| turn 155–163 CA RMSD, self-fit (Å) [matched] | 0.157 ± 0.018 [0.138–0.173] |  |  |
+| Trx2 (104–223) local CA RMSD (Å) [matched] | 0.148 ± 0.063 [0.070–0.213] |  |  |
+| Residue 159 CA displacement, Trx2 frame (Å) [matched] | 0.403 ± 0.054 [0.336–0.479] |  |  |
+| Residue 159 backbone RMSD, Trx2 frame (Å) [matched] | 0.331 ± 0.056 [0.270–0.410] |  |  |
+| Max turn 155–163 CA displacement (Å) [matched] | 0.403 ± 0.054 [0.336–0.479] |  |  |
+| Δφ159 (°) [matched] | 19.020 ± 4.405 [13.800–23.400] |  |  |
+| Δψ159 (°) [matched] | 13.760 ± 0.654 [12.900–14.500] |  |  |
+| Δψ158 (°) [matched] | -28.220 ± 2.222 [-31.300–-25.600] |  |  |
+| Δω159 (circular, °) [matched] | -5.040 ± 1.137 [-6.200–-3.500] |  |  |
+
+→ The proline substitution shifts φ159 by +19.0 ± 4.4° (−99.1 → −78.3°) and ψ159 by +13.8 ± 0.7° (−37.1 → −23.4°), and moves the *preceding* residue's ψ158 by −28.2 ± 2.2° (−21.7 → −51.4°). Residue 159 CA moves 0.403 ± 0.054 Å in the Trx2 frame (backbone RMSD 0.331 ± 0.056 Å; WT within-run null 0.089 ± 0.031 Å, max 0.13 → ~4.5× the null), turn 155–163 CA RMSD 0.186 ± 0.035 Å (WT null 0.107 ± 0.035; Trx2 0.148 ± 0.063; WT Trx2 null 0.213 ± 0.054). pLDDT is unchanged (159 CA 86.02 → 85.82, Δ −0.24 ± 0.58; turn mean 87.70 → 87.39). So T186P leaves a crisp, reproducible local φ/ψ + backbone fingerprint while keeping global fold, interface, gate, FAD–NADPH geometry and confidence. Global ERp90/ERFAD RMSD spread is ensemble heterogeneity (T186P best-match global ERp90 9.68 ± 6.21 Å). AF3 reports no ΔΔG.
+
+
+## Table 14. Trio local fingerprints (5 paired models) vs WT within-run null (10 pairs) [자체분석]
+
+| variant | domain local CA RMSD (Å) | WT within-run | turn CA RMSD (domain frame, Å) | WT within-run | variant residue CA disp (Å) | WT within-run | ΔpLDDT (paired) |
+|---|---|---|---|---|---|---|---|
+| A180G | 0.125 ± 0.068 [0.051–0.215] | 0.213 ± 0.054 [0.152–0.301] | 0.087 ± 0.049 [0.058–0.175] | 0.093 ± 0.016 [0.067–0.122] | 0.141 ± 0.037 [0.106–0.204] | 0.060 ± 0.021 [0.029–0.092] | -0.624 ± 0.798 [-1.170–0.660] |
+| D564G | 0.175 ± 0.021 [0.149–0.207] | 0.416 ± 0.174 [0.148–0.708] | 0.554 ± 0.024 [0.524–0.583] | 0.436 ± 0.165 [0.157–0.769] | 1.391 ± 0.068 [1.286–1.473] | 0.435 ± 0.172 [0.179–0.736] | -3.920 ± 0.195 [-4.160–-3.650] |
+| T186P | 0.148 ± 0.063 [0.070–0.213] | 0.213 ± 0.054 [0.152–0.301] | 0.186 ± 0.035 [0.145–0.227] | 0.107 ± 0.035 [0.062–0.173] | 0.403 ± 0.054 [0.336–0.479] | 0.089 ± 0.031 [0.031–0.132] | -0.240 ± 0.582 [-0.810–0.410] |
+
+→ Null distributions (WT within-run, 10 pairs): Trx2 local 0.213 ± 0.054; Trx5 local 0.416 ± 0.174; H144–156/Trx2 0.093 ± 0.016; turn155–163/Trx2 0.107 ± 0.035; turn534–544/Trx5 0.436 ± 0.165; res153 CA 0.060 ± 0.021; res159 CA 0.089 ± 0.031; res537 CA 0.435 ± 0.172 Å. The between-run ensemble is tighter than the WT within-run spread in every domain, so a matched-pair comparison must always be read against this null: D564G and T186P move their local backbone clearly beyond it (3.2× and 4.5× at the variant residue), A180G does not (0.14 Å, 2.3×).
+
+
+## Table 15. The 20 AF3 models (same seed 1356536054): headline geometry and confidence [자체분석]
+
+| variant | model | ipTM | ERFAD–ERp90 ipTM | PAE_min (Å) | ERFAD–FAD ipTM | ERFAD–NADPH ipTM | Gate (Å) | FAD(N5)–NADPH(C4N) (Å) | has_clash | iface ERp90/ERFAD | pLDDT 153/159/537 CA |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| WT | 0 | 0.78 | 0.79 | 2.04 | 0.91 | 0.88 | 4.06 | 4.91 | 0.0 | 95/86 | 88.51/86.30/85.99 |
+| WT | 1 | 0.78 | 0.79 | 2.10 | 0.91 | 0.88 | 4.21 | 4.79 | 0.0 | 92/83 | 88.51/85.90/86.29 |
+| WT | 2 | 0.77 | 0.79 | 2.21 | 0.91 | 0.88 | 4.41 | 4.72 | 0.0 | 97/87 | 88.01/85.10/85.88 |
+| WT | 3 | 0.77 | 0.79 | 2.22 | 0.91 | 0.88 | 4.23 | 4.68 | 0.0 | 93/84 | 88.84/86.31/85.85 |
+| WT | 4 | 0.76 | 0.78 | 2.53 | 0.90 | 0.87 | 4.50 | 4.67 | 0.0 | 86/77 | 89.43/86.50/86.19 |
+| A180G | 0 | 0.78 | 0.79 | 2.05 | 0.91 | 0.88 | 4.03 | 4.95 | 0.0 | 97/85 | 87.38/86.43/86.15 |
+| A180G | 1 | 0.78 | 0.79 | 2.14 | 0.91 | 0.88 | 4.43 | 4.73 | 0.0 | 96/87 | 86.87/85.11/85.78 |
+| A180G | 2 | 0.77 | 0.79 | 2.15 | 0.91 | 0.87 | 4.28 | 4.69 | 0.0 | 98/86 | 88.67/86.93/85.38 |
+| A180G | 3 | 0.78 | 0.79 | 2.02 | 0.91 | 0.88 | 4.27 | 4.81 | 0.0 | 95/84 | 87.67/86.33/85.95 |
+| A180G | 4 | 0.76 | 0.78 | 2.49 | 0.90 | 0.87 | 4.51 | 4.66 | 0.0 | 92/82 | 88.26/86.52/86.26 |
+| D564G | 0 | 0.78 | 0.80 | 1.96 | 0.91 | 0.88 | 4.10 | 4.90 | 0.0 | 97/85 | 88.21/86.00/82.12 |
+| D564G | 1 | 0.78 | 0.79 | 2.12 | 0.91 | 0.87 | 4.43 | 4.73 | 0.0 | 97/88 | 87.51/84.74/82.23 |
+| D564G | 2 | 0.78 | 0.79 | 2.05 | 0.91 | 0.88 | 4.23 | 4.80 | 0.0 | 92/83 | 88.21/85.64/82.13 |
+| D564G | 3 | 0.77 | 0.79 | 2.34 | 0.91 | 0.87 | 4.52 | 4.66 | 0.0 | 91/80 | 89.11/86.40/82.32 |
+| D564G | 4 | 0.76 | 0.78 | 2.38 | 0.90 | 0.87 | 4.25 | 4.66 | 0.0 | 112/100 | 89.01/86.23/81.80 |
+| T186P | 0 | 0.78 | 0.79 | 2.16 | 0.91 | 0.88 | 4.42 | 4.73 | 0.0 | 95/86 | 88.31/85.40/86.09 |
+| T186P | 1 | 0.78 | 0.80 | 2.19 | 0.92 | 0.88 | 4.50 | 4.68 | 0.0 | 85/79 | 89.11/86.20/86.39 |
+| T186P | 2 | 0.78 | 0.79 | 2.25 | 0.92 | 0.88 | 4.15 | 4.81 | 0.0 | 83/77 | 88.71/85.70/86.38 |
+| T186P | 3 | 0.77 | 0.79 | 2.21 | 0.91 | 0.88 | 4.24 | 4.66 | 0.0 | 97/87 | 89.14/86.31/85.87 |
+| T186P | 4 | 0.77 | 0.79 | 2.21 | 0.91 | 0.88 | 4.14 | 4.82 | 0.0 | 84/78 | 88.71/85.50/85.99 |
+
+→ All 20 models (WT 5 + A180G 5 + D564G 5 + T186P 5) have has_clash = 0.0, complex ipTM 0.76–0.78, ERFAD–ERp90 ipTM 0.78–0.80 and FAD(N5)–NADPH(C4N) 4.66–4.95 Å: the holo complex fold and catalytic geometry are unchanged by all three substitutions. Honest limitation (repeated): AF3 gives static geometry and confidence only — ΔΔG, stability and ERAD (M1) are not measured.
+
+
+*업데이트: 2026-12-26 17:30 KST*

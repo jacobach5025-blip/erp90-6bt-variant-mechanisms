@@ -389,9 +389,166 @@ def figure3():
     plt.close(fig)
 
 
+# ====================================================================== Figure 4
+def figure4():
+    """AF3 trio fingerprints (same seed 1356536054, 20 models): ΔpLDDT, local turn RMSD, geometry."""
+    tri_path = RES / "af3_trio_comparison.json"
+    if not tri_path.exists():
+        print("fig4 skipped:", tri_path, "not found")
+        return
+    TRIO = json.loads(tri_path.read_text())
+    VC = TRIO["variant_comparison"]
+    PM = TRIO["per_model"]
+    WR = TRIO["within_run_rmsd"]
+    VCOL = {"A180G": NAVY, "D564G": TERRA, "T186P": GOLD}
+    JIT = np.array([-0.12, -0.06, 0.0, 0.06, 0.12])
+
+    def strip(ax, x, vals, col, ms=24, face=None, edge=None):
+        ax.scatter(x + JIT[:len(vals)], vals, s=ms, color=face if face is not None else col,
+                   edgecolor=edge if edge is not None else col, lw=0.8, zorder=4, alpha=0.95)
+        m = float(np.mean(vals))
+        sd = float(np.std(vals, ddof=1))
+        ax.errorbar([x], [m], yerr=[sd], fmt="none", ecolor=col, elinewidth=1.6, capsize=3.2,
+                    capthick=1.4, zorder=5)
+        ax.plot([x - 0.21, x + 0.21], [m, m], color=col, lw=2.0, zorder=5)
+        return m, sd
+
+    fig = plt.figure(figsize=(10.6, 8.0))
+    outer = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.06], hspace=0.46)
+    top = outer[0].subgridspec(1, 2, wspace=0.26)
+    bot = outer[1].subgridspec(1, 3, wspace=0.40)
+
+    # ------------------------------------------------------------------ Panel A: ΔpLDDT (variant residue CA)
+    ax = fig.add_subplot(top[0])
+    cats = [("A180G", "A180G\nB:153 Ala180", "delta_plddt_153_CA"),
+            ("D564G", "D564G\nB:537 Asp564", "delta_plddt_537_CA"),
+            ("T186P", "T186P\nB:159 Thr186", "delta_plddt_159_CA")]
+    ax.axhline(0, color=SLATE, lw=0.8, ls=(0, (4, 3)), zorder=1)
+    ax.axhspan(-1, 1, color="#EEF2F6", zorder=0)
+    for i, (vk, lab, key) in enumerate(cats):
+        vals = VC[vk]["summary"]["matched__" + key]["values"]
+        m, sd = strip(ax, i, vals, VCOL[vk])
+        ax.text(i, m - sd - 0.28, f"{m:+.2f} ± {sd:.2f}", ha="center", va="top",
+                fontsize=7.2, fontweight="bold", color=VCOL[vk])
+    ax.set_xticks(range(len(cats)))
+    ax.set_xticklabels([c[1] for c in cats], fontsize=7.2)
+    ax.set_xlim(-0.55, 2.55)
+    ax.set_ylim(-5.6, 2.15)
+    ax.set_ylabel("ΔpLDDT at variant residue Cα  (variant − matched WT)", fontsize=7.2)
+    ax.set_title("A  pLDDT at the substitution site: only D564G drops (Δ −3.92)", loc="left", fontsize=8.2)
+    ax.text(-0.48, 2.06, "dots = 5 models (paired with best-match WT) · bar = mean ± SD · grey band = ±1 pLDDT",
+            fontsize=6.2, color=SLATE, va="top")
+    ax.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+
+    # ------------------------------------------------------------------ Panel B: local turn RMSD
+    axb = fig.add_subplot(top[1])
+    bcats = [("A180G", "A180G\nH144–156 (Trx2)", "turn_CA_rmsd_domainframe", "H144_156_CA_Trx2frame"),
+             ("D564G", "D564G\nturn 534–544 (Trx5)", "turn_CA_rmsd_domainframe", "turn534_544_CA_Trx5frame"),
+             ("T186P", "T186P\nturn 155–163 (Trx2)", "turn_CA_rmsd_domainframe", "turn155_163_CA_Trx2frame")]
+    for i, (vk, lab, key, wkey) in enumerate(bcats):
+        vals = VC[vk]["summary"]["matched__" + key]["values"]
+        m, sd = strip(axb, i, vals, VCOL[vk])
+        wv = WR["WT"][wkey]
+        axb.add_patch(Rectangle((i - 0.28, wv["mean"] - wv["sd"]), 0.56, 2 * wv["sd"],
+                                facecolor="#B7C2CE", edgecolor="none", alpha=0.45, zorder=1))
+        axb.plot([i - 0.22, i + 0.22], [wv["mean"], wv["mean"]], color="#5C6B7A", lw=1.1,
+                 ls=(0, (3, 2)), zorder=2)
+        axb.text(i, max(vals) + 0.032, f"{m:.3f} ± {sd:.3f}", ha="center", va="bottom", fontsize=7.2,
+                 fontweight="bold", color=VCOL[vk])
+    axb.plot([], [], color="#5C6B7A", ls=(0, (3, 2)), lw=1.1, label="WT within-run null (10 pairs, mean ± SD)")
+    axb.scatter([], [], s=24, color=NAVY, label="variant vs matched WT (5 models)")
+    axb.legend(loc="upper left", fontsize=6.0, frameon=False, handlelength=1.4, borderaxespad=0.3)
+    axb.set_xticks(range(len(bcats)))
+    axb.set_xticklabels([c[1] for c in bcats], fontsize=7.2)
+    axb.set_xlim(-0.55, 2.55)
+    axb.set_ylim(0, 0.80)
+    axb.set_ylabel("local turn Cα RMSD, Å  (domain frame)", fontsize=7.2)
+    axb.set_title("B  Turn Cα RMSD: D564G 0.55 ≫ T186P 0.19 ≈ A180G 0.09 Å", loc="left", fontsize=7.9)
+    axb.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+
+    # ------------------------------------------------------------------ Panel C1: A180G distances
+    axc = fig.add_subplot(bot[0])
+    w153 = [m["val111_min_dist"] for m in PM["WT"]]
+    ctrl = [m["val111_min_dist_153backbone_to_val111"] for m in PM["WT"]]
+    mut = [m["val111_min_dist"] for m in PM["A180G"]]
+    for i, (vals, col, face) in enumerate([(w153, SLATE, None), (ctrl, "#7F8C9A", "#C7D0DA"), (mut, NAVY, None)]):
+        m, sd = strip(axc, i, vals, col, face=face)
+        axc.text(i, m + sd + 0.10, f"{m:.2f}", ha="center", va="bottom", fontsize=6.8,
+                 fontweight="bold", color=NAVY if i == 2 else SLATE)
+    axc.annotate("", xy=(1.80, np.mean(mut) - 0.02), xytext=(0.30, np.mean(w153) + 0.02),
+                 arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.0))
+    axc.text(0.95, 3.62, "Δ +1.12 Å\n= Cβ loss", ha="center", va="center", fontsize=6.5,
+             color=NAVY, fontweight="bold", linespacing=1.15)
+    axc.set_xticks([0, 1, 2])
+    axc.set_xticklabels(["WT\n(Ala153)", "WT Cβ-deleted\ncontrol", "A180G\n(Gly153)"], fontsize=6.6)
+    axc.set_xlim(-0.55, 2.55)
+    axc.set_ylim(3.0, 5.45)
+    axc.set_ylabel("min heavy-atom distance, Å", fontsize=7.2)
+    axc.set_title("C1  A180G: B:153–Val111 distance", loc="left", fontsize=8.0)
+    axc.text(-0.48, 5.40, "A180G 0.24 Å closer than the Cβ-deleted control", fontsize=5.9, color=SLATE, va="top")
+    axc.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+
+    # ------------------------------------------------------------------ Panel C2: D564G distances
+    axd = fig.add_subplot(bot[1])
+    wt_d = [m["d537_to_tyr533_oh_min"] for m in PM["WT"]]
+    ctl_od = [m["d537_od_removed_ctrl_to_tyr533_oh"] for m in PM["WT"]]
+    ctl_bb = [m["d537_backbone_ctrl_to_tyr533_oh"] for m in PM["WT"]]
+    dmut = [m["d537_to_tyr533_oh_min"] for m in PM["D564G"]]
+    series = [(wt_d, SLATE, None, "WT\nOD1–OH"),
+              (ctl_od, "#7F8C9A", "#C7D0DA", "WT OD1/OD2-\nremoved ctrl"),
+              (dmut, TERRA, None, "D564G\nGly537 CA–OH"),
+              (ctl_bb, "#7F8C9A", "#E2E2E2", "WT backbone-\nonly ctrl")]
+    for i, (vals, col, face, lab) in enumerate(series):
+        m, sd = strip(axd, i, vals, col, face=face)
+        axd.text(i, m + sd + 0.10, f"{m:.2f}", ha="center", va="bottom", fontsize=6.8,
+                 fontweight="bold", color=TERRA if i == 2 else SLATE)
+    axd.set_xticks(range(4))
+    axd.set_xticklabels(["WT\nOD1–OH", "OD1/OD2\nremoved", "D564G\nGly537–OH", "backbone\nonly ctrl"], fontsize=6.4)
+    axd.set_xlim(-0.55, 3.55)
+    axd.set_ylim(1.9, 6.0)
+    axd.set_ylabel("min heavy-atom distance, Å", fontsize=7.2)
+    axd.set_title("C2  D564G: Tyr533 OH–B:537 distance", loc="left", fontsize=8.0)
+    axd.text(-0.48, 5.95, "Δ vs WT +0.87 Å · vs OD-removed ctrl +0.14 Å\nvs backbone-only ctrl −1.37 Å (backbone moved in)",
+             fontsize=5.8, color=NAVY, va="top", linespacing=1.25)
+    axd.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+
+    # ------------------------------------------------------------------ Panel C3: T186P phi/psi
+    axe = fig.add_subplot(bot[2])
+    axe.axvspan(-85, -45, color="#F6EEDC", zorder=0)
+    axe.text(-65, -12.2, "Pro-preferred φ (−85…−45°)", ha="center", fontsize=6.0, color="#8A6A2C")
+    wt_phi = [m["phi_159"] for m in PM["WT"]]
+    wt_psi = [m["psi_159"] for m in PM["WT"]]
+    t_phi = [m["phi_159"] for m in PM["T186P"]]
+    t_psi = [m["psi_159"] for m in PM["T186P"]]
+    best = VC["T186P"]["best_match_wt_by_ERp90_global"]
+    for j in range(5):
+        i = best[j]
+        axe.annotate("", xy=(t_phi[j], t_psi[j]), xytext=(wt_phi[i], wt_psi[i]),
+                     arrowprops=dict(arrowstyle="->", color="#9AA7B5", lw=0.9, shrinkA=2, shrinkB=2), zorder=2)
+    axe.scatter(wt_phi, wt_psi, s=28, facecolor="white", edgecolor=SLATE, lw=1.0, zorder=4,
+                label="WT Thr159 (5 models)")
+    axe.scatter(t_phi, t_psi, s=28, color=GOLD, edgecolor=GOLD, lw=0.8, zorder=5,
+                label="T186P Pro159 (5 models)")
+    axe.set_xlim(-108, -68)
+    axe.set_ylim(-60, -8)
+    axe.set_xlabel("φ159 (IUPAC, °)", fontsize=7.2)
+    axe.set_ylabel("ψ159 (IUPAC, °)", fontsize=7.2)
+    axe.set_title("C3  T186P: φ/ψ of residue 159 (5 models)", loc="left", fontsize=8.0)
+    axe.text(-107.3, -58.5,
+             "φ159  −99.1 → −78.3°  (Δ +19.0°)\nψ159  −37.1 → −23.4°  (Δ +13.8°)\nψ158  −21.7 → −51.4°  (Δ −28.2°)\n"
+             "ω159 still trans (Δ −5.0°); Pro ring N–CD 1.45 Å",
+             fontsize=5.9, color=NAVY, va="bottom", ha="left", linespacing=1.3)
+    axe.legend(loc="upper left", fontsize=5.9, frameon=False, handletextpad=0.3, borderaxespad=0.2)
+    axe.grid(color=GRID, lw=0.5, zorder=0)
+
+    fig.savefig(FIG / "fig4_af3_trio_fingerprints.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     figure1()
     figure2()
     figure3()
+    figure4()
     for p in sorted(FIG.glob("*.png")):
         print("wrote", p.name, p.stat().st_size)

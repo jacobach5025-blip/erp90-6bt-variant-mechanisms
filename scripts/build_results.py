@@ -20,13 +20,15 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DB = RES / "db"
 
-UPDATE_TS = "2026-12-26 15:30 KST"
+UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-26 17:30 KST"
+VERSION = "1.2.0"
 
 # ------------------------------------------------------------------ load
 SA = json.loads((RES / "structure_analysis.json").read_text())
@@ -36,6 +38,10 @@ PATH = json.loads((RES / "path_analysis.json").read_text())
 EXT = json.loads((RES / "extras.json").read_text())
 ATN = json.loads((RES / "atom_neighbor_counts.json").read_text())
 CAV = json.loads((RES / "cavity_proxy.json").read_text())
+AF3_A180G_PATH = RES / "af3_a180g_comparison.json"
+AF3_A180G = json.loads(AF3_A180G_PATH.read_text()) if AF3_A180G_PATH.exists() else None
+AF3_TRIO_PATH = RES / "af3_trio_comparison.json"
+AF3_TRIO = json.loads(AF3_TRIO_PATH.read_text()) if AF3_TRIO_PATH.exists() else None
 
 VEP = json.loads((DB / "vep_predictors_key_variants.json").read_text())
 GNO = json.loads((DB / "gnomad_key_variants.json").read_text())
@@ -212,7 +218,7 @@ VN = {
     "_meta": {
         "title": "ERp90 (TXNDC16) 6-BT GWAS variant mechanisms - machine-readable key values",
         "author": "Gilboda (@gilboda1), Ph.D.",
-        "version": "1.0.0",
+        "version": VERSION,
         "updated": UPDATE_TS, "업데이트": UPDATE_TS,
         "data_date": "2026-12-26 (KST)",
         "series": {
@@ -220,7 +226,10 @@ VN = {
             "paper1_version": "v1.3.0",
             "paper2_doi": "10.5281/zenodo.25647942", "paper2_concept_doi": "10.5281/zenodo.25647941",
             "paper2_version": "v1.0.0",
-            "paper3_doi_placeholder": "10.5281/zenodo.XXXXXXXXX",
+            "paper3_concept_doi": "10.5281/zenodo.25649770",
+            "paper3_version_doi_v1_0_0": "10.5281/zenodo.25649771",
+            "paper3_doi": "10.5281/zenodo.25649770",
+            "paper3_version_doi_v1_2_0": "to be issued at Release v1.2.0 (not yet published at 2026-12-26)",
         },
         "grade_legend": {"DB확인": "public DB/API raw response", "자체분석": "direct calculation on coordinates/MSA",
                          "문헌확인": "paper/abstract", "추론": "interpretation", "미확인": "not verified"},
@@ -323,6 +332,64 @@ for key in ("A180G", "T186S", "D564G"):
     }
 
 with open(RES / "verified_numbers.json", "w") as fh:
+    if AF3_A180G is not None:
+        VN["af3_a180g"] = {
+            "meta": AF3_A180G["meta"],
+            "summary": AF3_A180G["summary"],
+            "matched_pairs": AF3_A180G["matched_pairs"],
+            "pairwise_rmsd": AF3_A180G["pairwise_rmsd"],
+            "within_run_rmsd": AF3_A180G.get("within_run_rmsd"),
+            "per_model_key": {
+                tag: [{k: m.get(k) for k in (
+                    "model", "res153_comp", "iptm", "iptm_ERFAD_ERp90", "pae_min_ERFAD_ERp90",
+                    "plddt_res153_CA", "contacts_le5_n_residues", "contacts_le5_n_atoms",
+                    "val111_min_dist", "val111_min_pair", "val111_min_dist_153backbone_to_val111",
+                    "CA_distance_153_111", "val111_chi1_deg",
+                    "interface_ERp90_residues_4.5A", "interface_ERFAD_residues_4.5A",
+                    "interface_Trx2_residues_4.5A", "gate_Ile79_Phe398_min_dist",
+                    "FAD_N5_NADPH_C4N_dist", "FAD_C4A_NADPH_C4N_dist",
+                    "res153_min_dist_to_FAD_C4A", "res153_min_dist_to_ERFAD",
+                    "ERp90_closest_dist_to_FAD_C4A", "helix_144_156_hbond_proxy")}
+                    for m in AF3_A180G["per_model"][tag]]
+                for tag in ("WT", "A180G")
+            },
+        }
+    if AF3_TRIO is not None:
+        T = AF3_TRIO
+        VN["af3_trio"] = {
+            "meta": {k: v for k, v in T["meta"].items() if k != "definitions"},
+            "definitions": T["meta"]["definitions"],
+            "dihedral_convention_check": T["meta"]["dihedral_convention_check"],
+            "t186p_proline_geometry_check": T["meta"]["t186p_proline_geometry_check"],
+            "residue_identity_checks": T["meta"]["residue_identity_checks"],
+            "v1_1_0_consistency_check": T["meta"]["v1_1_0_consistency_check"],
+            "honest_limitations": T["meta"]["honest_limitations"],
+            "twenty_model_table": T["twenty_model_table"],
+            "within_run_rmsd": T["within_run_rmsd"],
+            "variant_comparison": {
+                vk: {
+                    "spec": T["variant_comparison"][vk]["spec"],
+                    "best_match_wt_by_ERp90_global": T["variant_comparison"][vk]["best_match_wt_by_ERp90_global"],
+                    "best_match_wt_by_domain_local": T["variant_comparison"][vk]["best_match_wt_by_domain_local"],
+                    "matched_pairs": T["variant_comparison"][vk]["matched_pairs"],
+                    "summary": T["variant_comparison"][vk]["summary"],
+                    "same_index_rmsd": T["variant_comparison"][vk]["pairwise_rmsd"]["same_index"],
+                    "all_25_pairs_stats": T["variant_comparison"][vk]["pairwise_rmsd"]["all_25_pairs_stats"],
+                } for vk in ("A180G", "D564G", "T186P")
+            },
+            "per_model_key": {
+                tag: [{k: m.get(k) for k in (
+                    "model", "iptm", "iptm_ERFAD_ERp90", "pae_min_ERFAD_ERp90", "iptm_ERFAD_FAD",
+                    "iptm_ERFAD_NADPH", "has_clash", "plddt_153_CA", "plddt_159_CA", "plddt_537_CA",
+                    "interface_ERp90_residues_4.5A", "interface_ERFAD_residues_4.5A",
+                    "gate_Ile79_Phe398_min_dist", "FAD_N5_NADPH_C4N_dist",
+                    "val111_min_dist", "val111_min_dist_153backbone_to_val111",
+                    "d537_to_tyr533_oh_min", "d537_od_removed_ctrl_to_tyr533_oh",
+                    "d537_backbone_ctrl_to_tyr533_oh", "phi_159", "psi_159", "psi_158", "omega_159")}
+                    for m in T["per_model"][tag]]
+                for tag in ("WT", "A180G", "D564G", "T186P")
+            },
+        }
     json.dump(VN, fh, ensure_ascii=False, indent=1)
 
 # ------------------------------------------------------------------ 9. summary_tables.md
@@ -335,7 +402,7 @@ def md_table(header, rows):
 
 lines = []
 lines.append("# Curated result tables — ERp90 (TXNDC16) 6-BT variant mechanisms (Paper 3)\n")
-lines.append(f"Gilboda (@gilboda1), Ph.D. · v1.0.0 · 업데이트: {UPDATE_TS}\n")
+lines.append(f"Gilboda (@gilboda1), Ph.D. · v{VERSION} · 업데이트: {UPDATE_TS}\n")
 lines.append("All values are rebuilt from the shipped JSON files by `scripts/build_results.py`. "
              "Grades: [DB확인] public DB/API · [자체분석] direct calculation · [추론] interpretation · [미확인] not verified.\n")
 
@@ -404,6 +471,318 @@ lines.append(md_table(
      ["rs7155490 common allele T", "p.Glu486*", "p.Glu486Lys (Gaa→Aaa); Glu486Ter is the ultra-rare A allele", "VEP, gnomAD, CDS codon"],
      ["variant → FAD-C4a distance", "19–49 Å", "52.3 / 60.5 / 78.9 Å", "model_0 heavy-atom min distance"],
      ["ERp90 closest atom → FAD-C4a", "25.38 Å (Asp454 OD2)", "27.63 Å (Lys97 NZ, model_0); 24.8–29.7 Å (10 models); Asp454 OD2 31.8 Å", "model_0, models 0–4 + run2"]]))
+
+if AF3_A180G is not None:
+    S = AF3_A180G["summary"]
+
+    def _ms(ent):
+        if not ent:
+            return "—"
+        return f"{ent['mean']:.2f} ± {ent['sd']:.2f} [{ent['min']:.2f}–{ent['max']:.2f}]"
+
+    def _ms3(ent):
+        if not ent:
+            return "—"
+        return f"{ent['mean']:.3f} ± {ent['sd']:.3f} [{ent['min']:.3f}–{ent['max']:.3f}]"
+
+    lines.append("\n## Table 10. AF3 same-seed (1356536054) WT vs ERp90 p.Ala180Gly (mature Ala153Gly): 5-model mean ± SD [range] [자체분석]\n")
+    lines.append("Per-model and paired values: `af3_a180g_comparison.json` / `.csv`; matched pairs: `af3_a180g_matched_pairs.csv`. "
+                 "Delta column = paired (each A180G model minus its best-matching WT model by global ERp90 Cα RMSD: WT indices 0,2,2,2,4 for A180G 0–4).\n")
+    _rows10 = []
+    for k, lab in [
+        ("val111_min_dist", "Val111(min) — B:153 min heavy-atom distance"),
+        ("val111_min_dist_153backbone_to_val111", "153 backbone (N/CA/C/O) → Val111 min (= WT Cβ-deleted static control)"),
+        ("CG2val111_CA153_distance", "Val111 CG2 — 153 CA"),
+        ("CA_distance_153_111", "153 CA — Val111 CA"),
+        ("val111_chi1_deg", "Val111 χ1 (N-CA-CB-CG1, deg)"),
+        ("plddt_res153_CA", "pLDDT 153 CA"),
+        ("plddt_ERp90_CA_mean", "pLDDT ERp90 CA mean"),
+        ("plddt_Trx2_CA_mean", "pLDDT Trx2 (104–223) CA mean"),
+        ("contacts_le5_n_residues", "Contacts ≤5.0 Å: partner residues"),
+        ("contacts_le5_n_atoms", "Contacts ≤5.0 Å: partner heavy atoms"),
+        ("interface_ERp90_residues_4.5A", "Interface ERp90 residues ≤4.5 Å"),
+        ("interface_ERFAD_residues_4.5A", "Interface ERFAD residues ≤4.5 Å"),
+        ("interface_Trx2_residues_4.5A", "Interface Trx2 (104–223) residues ≤4.5 Å"),
+        ("gate_Ile79_Phe398_min_dist", "Gate Ile79–Phe398 (ERFAD A:53–A:372) min (Å)"),
+        ("FAD_N5_NADPH_C4N_dist", "FAD(N5)–NADPH(C4N) (Å)"),
+        ("FAD_C4A_NADPH_C4N_dist", "FAD(C4A)–NADPH(C4N) (Å)"),
+        ("res153_min_dist_to_FAD_C4A", "Residue 153 → FAD-C4a (Å)"),
+        ("res153_min_dist_to_ERFAD", "Residue 153 → ERFAD (Å)"),
+        ("iptm", "Complex ipTM"),
+        ("iptm_ERFAD_ERp90", "ERFAD–ERp90 ipTM"),
+        ("pae_min_ERFAD_ERp90", "ERFAD–ERp90 PAE_min (Å)"),
+        ("helix_144_156_hbond_proxy", "Helix H144–156 O(i)···N(i+4) ≤3.5 Å count"),
+    ]:
+        ent = S.get(k)
+        if not ent:
+            continue
+        delta = ent.get("paired_delta_bestmatch")
+        _rows10.append([lab, _ms(ent["WT"]), _ms(ent["A180G"]),
+                        _ms(delta) if delta else "—",
+                        ("%+.2f" % ent["unpaired_delta_mean"]) if ent.get("unpaired_delta_mean") is not None else "—"])
+    lines.append(md_table(["metric (5 models)", "WT", "A180G", "Δ paired (A180G − matched WT)", "Δ unpaired mean"], _rows10))
+    lines.append("\n**Cα RMSD (A180G vs best-match WT by global ERp90 Cα RMSD)**\n")
+    _rows10b = []
+    for k, lab in [("ERp90_CA_global_rmsd", "ERp90 global CA RMSD (best match)"),
+                   ("ERFAD_CA_global_rmsd", "ERFAD global CA RMSD (same pair)"),
+                   ("Trx2_CA_local_rmsd", "Trx2 (104–223) local CA RMSD"),
+                   ("H144_156_CA_Trx2frame_rmsd", "H144–156 CA RMSD (Trx2 frame)"),
+                   ("H144_156_CA_self_rmsd", "H144–156 CA RMSD (self-fit)")]:
+        ent = S.get("matched__" + k)
+        if ent:
+            _rows10b.append([lab, _ms(ent)])
+    _rows10b.append(["ERFAD CA RMSD at own best-matching WT model", _ms(S.get("ERFAD_bestmatch_by_ERFAD_CA_rmsd"))])
+    _rows10b.append(["All 25 WT×A180G pairs: ERp90 global CA RMSD", _ms(AF3_A180G["pairwise_rmsd"]["all_25_pairs_stats"]["ERp90_CA_global"])])
+    _rows10b.append(["All 25 WT×A180G pairs: ERFAD global CA RMSD", _ms(AF3_A180G["pairwise_rmsd"]["all_25_pairs_stats"]["ERFAD_CA_global"])])
+    lines.append(md_table(["RMSD metric", "A180G vs WT"], _rows10b))
+    lines.append("\n**Val111 motion after Trx2-domain (104–223) CA superposition (matched pairs)**\n")
+    _rows10c = []
+    for k, lab in [("val111_CA_disp_Trx2", "Val111 CA displacement"),
+                   ("val111_backbone_rmsd_Trx2", "Val111 backbone (N/CA/C/O) RMSD"),
+                   ("val111_sidechain_rmsd_Trx2", "Val111 sidechain (CB/CG1/CG2) RMSD"),
+                   ("val111_sidechain_centroid_disp_Trx2", "Val111 sidechain centroid displacement"),
+                   ("res153_backbone_rmsd_Trx2", "Residue 153 backbone RMSD"),
+                   ("relaxation_delta_vs_CB_deleted_WT", "A180G val111_min_dist − WT Cβ-deleted control")]:
+        ent = S.get("matched__" + k)
+        if ent:
+            _rows10c.append([lab, _ms3(ent)])
+    lines.append(md_table(["metric (Å)", "mean ± SD [range]"], _rows10c))
+    lines.append("\n→ The +1.12 Å Val111 min-distance increase is the loss of the Ala153 Cβ (WT Cβ-deleted control 4.96 Å); "
+                 "the A180G model is 0.24 Å *closer* than that control (Val111 CG2–153 CA 4.71 vs 4.96 Å) with Val111 χ1 unchanged "
+                 "(−178.2° vs −178.1°), Val111 CA displacement 0.14 Å and sidechain RMSD 0.16 Å in the Trx2 frame — i.e. no meaningful "
+                 "backbone or side-chain rearrangement; local fold (Trx2 CA RMSD 0.13 Å, H144–156 0.09 Å), interface, gate and FAD–NADPH geometry are unchanged. "
+                 "Global ERp90/ERFAD RMSD spread (0.6–16.0 / 0.3–13.6 Å) is ensemble conformational heterogeneity that is already present within each run "
+                 "(WT within-run ERp90 2.6–23.1 Å, ERFAD 2.0–13.0 Å). AF3 does not report ΔΔG and this static comparison does not test thermodynamic stability.\n")
+
+
+if AF3_TRIO is not None:
+    T = AF3_TRIO
+    VC = T["variant_comparison"]
+    VORD = ["A180G", "D564G", "T186P"]
+
+    def _tms(ent):
+        if not ent:
+            return "—"
+        return f"{ent['mean']:.2f} ± {ent['sd']:.2f} [{ent['min']:.2f}–{ent['max']:.2f}]"
+
+    def _tms3(ent):
+        if not ent:
+            return "—"
+        return f"{ent['mean']:.3f} ± {ent['sd']:.3f} [{ent['min']:.3f}–{ent['max']:.3f}]"
+
+    # ---- Table 11: trio overview (4 runs x 5 models)
+    lines.append("\n## Table 11. AF3 same-seed (1356536054) trio overview — 20 models (WT 5 + A180G 5 + D564G 5 + T186P 5): group mean ± SD [range] [자체분석]\n")
+    lines.append("Per-model values and paired deltas: `af3_trio_comparison.json` / `.csv`, `af3_trio_summary.csv`, "
+                 "`af3_trio_twenty_models.csv`; produced by `scripts/analyze_af3_trio.py`. "
+                 "Best-match WT partner for each variant model (by global ERp90 Cα RMSD): "
+                 f"A180G {VC['A180G']['best_match_wt_by_ERp90_global']}, "
+                 f"D564G {VC['D564G']['best_match_wt_by_ERp90_global']}, "
+                 f"T186P {VC['T186P']['best_match_wt_by_ERp90_global']}.\n")
+    _rows11 = []
+    for k, lab in [
+        ("iptm", "Complex ipTM"),
+        ("iptm_ERFAD_ERp90", "ERFAD–ERp90 ipTM"),
+        ("pae_min_ERFAD_ERp90", "ERFAD–ERp90 PAE_min (Å)"),
+        ("iptm_ERFAD_FAD", "ERFAD–FAD ipTM"),
+        ("iptm_ERFAD_NADPH", "ERFAD–NADPH ipTM"),
+        ("gate_Ile79_Phe398_min_dist", "Gate Ile79–Phe398 (ERFAD A:53–A:372, Å)"),
+        ("FAD_N5_NADPH_C4N_dist", "FAD(N5)–NADPH(C4N) (Å)"),
+        ("has_clash", "has_clash (AF3 flag)"),
+        ("interface_ERp90_residues_4.5A", "ERFAD↔ERp90 interface: ERp90 residues ≤4.5 Å"),
+        ("interface_ERFAD_residues_4.5A", "ERFAD↔ERp90 interface: ERFAD residues ≤4.5 Å"),
+    ]:
+        wr = VC["A180G"]["summary"][k]["WT"]
+        cells = [lab, _tms(wr)] + [_tms(VC[v]["summary"][k][v]) for v in VORD]
+        _rows11.append(cells)
+    for res, vk in (("153", "A180G"), ("537", "D564G"), ("159", "T186P")):
+        kp = f"plddt_{res}_CA"
+        kd = f"matched__delta_plddt_{res}_CA"
+        wr = VC[vk]["summary"][kp]["WT"]; mu = VC[vk]["summary"][kp][vk]; pd_ = VC[vk]["summary"][kd]
+        cells = [f"pLDDT {res} CA (variant site; WT row shared)", _tms(wr)]
+        for v in VORD:
+            if v == vk:
+                cells.append(f"{_tms(mu)}  ·  Δ paired {_tms3(pd_)}")
+            else:
+                cells.append("—")
+        _rows11.append(cells)
+    lines.append(md_table(["metric (per run n = 5)", "WT", "A180G (B:153)", "D564G (B:537)", "T186P (B:159)"], _rows11))
+    lines.append("\n→ In all 20 models the complex ipTM (0.76–0.78), ERFAD–ERp90 ipTM (0.78–0.80), ERFAD–FAD/NADPH ipTM "
+                 "(0.90–0.92 / 0.87–0.88), gate Ile79–Phe398 (4.03–4.52 Å), FAD(N5)–NADPH(C4N) (4.66–4.95 Å) and "
+                 "the ERFAD–ERp90 interface (86–112 / 77–100 residues) are unchanged, and has_clash = 0.0 in every model. "
+                 "The only pLDDT shift beyond noise is D564G at B:537 CA (Δ −3.92 ± 0.20).\n")
+
+    # ---- Table 12: D564G
+    S = VC["D564G"]["summary"]
+    lines.append("\n## Table 12. AF3 same-seed WT vs ERp90 p.Asp564Gly (mature Asp537Gly): 5-model mean ± SD [range], paired Δ [자체분석]\n")
+    lines.append("Residue identity was verified from the mmCIF `label_comp_id` in all 20 models: **B:533 is TYR (= UniProt Tyr560)** "
+                 "and **B:506 is PHE (= UniProt Phe533, first residue of Trx5)** — B:506 is not Tyr533. "
+                 "Static controls are computed on the matched WT coordinates: (i) OD1/OD2 deleted only (CB/CG kept); "
+                 "(ii) exact Gly substitution without relaxation (backbone N/CA/C/O only).\n")
+    _rows12 = []
+    for k, lab in [
+        ("d537_to_tyr533_oh_min", "Tyr533 OH – residue 537 min heavy-atom distance (Å)"),
+        ("d537_od_removed_ctrl_to_tyr533_oh", "WT control: OD1/OD2 deleted only (CG kept) → Tyr533 OH (Å)"),
+        ("d537_backbone_ctrl_to_tyr533_oh", "WT control: backbone N/CA/C/O only (pure Gly substitution) → Tyr533 OH (Å)"),
+        ("d537_CA_to_tyr533_oh", "Residue 537 CA → Tyr533 OH (Å)"),
+        ("d537_OD1_to_tyr533_OH", "WT Asp537 OD1 → Tyr533 OH (Å)"),
+        ("d537_OD2_to_tyr533_OH", "WT Asp537 OD2 → Tyr533 OH (Å)"),
+        ("plddt_537_CA", "pLDDT 537 CA"),
+        ("plddt_Trx5_CA_mean", "pLDDT Trx5 (506–695) CA mean"),
+        ("plddt_turn534_544_CA_mean", "pLDDT turn 534–544 CA mean"),
+        ("interface_ERp90_residues_4.5A", "ERFAD↔ERp90 interface: ERp90 residues ≤4.5 Å"),
+        ("interface_ERFAD_residues_4.5A", "ERFAD↔ERp90 interface: ERFAD residues ≤4.5 Å"),
+        ("iptm", "Complex ipTM"),
+        ("iptm_ERFAD_ERp90", "ERFAD–ERp90 ipTM"),
+        ("gate_Ile79_Phe398_min_dist", "Gate Ile79–Phe398 (Å)"),
+        ("FAD_N5_NADPH_C4N_dist", "FAD(N5)–NADPH(C4N) (Å)"),
+    ]:
+        e = S[k]
+        wv = e["WT"]; mv = e.get("D564G")
+        if e.get("paired_delta_bestmatch"):
+            d = e["paired_delta_bestmatch"]
+            dl = f"{d['mean']:+.3f} ± {d['sd']:.3f} [{d['min']:+.3f}–{d['max']:+.3f}]"
+        else:
+            dl = "—"
+        _rows12.append([lab, _tms(wv), _tms(mv) if mv else "—", dl])
+    for k, lab in [
+        ("turn_CA_rmsd_domainframe", "turn 534–544 CA RMSD, Trx5 frame (Å)"),
+        ("turn_CA_rmsd_self", "turn 534–544 CA RMSD, self-fit (Å)"),
+        ("domain_local_CA_rmsd", "Trx5 (506–695) local CA RMSD (Å)"),
+        ("res_CA_disp_domainframe", "Residue 537 CA displacement, Trx5 frame (Å)"),
+        ("res_backbone_rmsd_domainframe", "Residue 537 backbone RMSD, Trx5 frame (Å)"),
+        ("turn_max_CA_disp", "Max turn 534–544 CA displacement (Å)"),
+        ("tyr533_OH_disp_domainframe", "Tyr533 OH displacement, Trx5 frame (Å)"),
+        ("delta_d537_min_vs_WT", "Δ min distance vs WT (Å)"),
+        ("delta_d537_min_vs_OD_removed_ctrl", "Δ min distance vs WT OD1/OD2-removed control (Å)"),
+        ("delta_d537_min_vs_backbone_ctrl", "Δ min distance vs WT backbone-only control (Å)"),
+        ("delta_d537_CA_to_tyr533_oh_vs_WT", "Δ (537 CA → Tyr533 OH) vs WT (Å)"),
+    ]:
+        e = S["matched__" + k]
+        _rows12.append([lab + " [matched]", f"{e['mean']:.3f} ± {e['sd']:.3f} [{e['min']:.3f}–{e['max']:.3f}]", "", ""])
+    lines.append(md_table(["metric (5 models)", "WT", "D564G", "Δ paired (D564G − matched WT)"], _rows12))
+    lines.append("\n→ WT Asp537 OD1 hydrogen-bonds Tyr533 OH (2.54 ± 0.06 Å). In D564G the nearest atom to Tyr533 OH is Gly537 CA "
+                 "at 3.41 ± 0.062 Å (paired Δ +0.872 ± 0.046 Å). That is 0.144 ± 0.034 Å farther than the WT OD1/OD2-removed "
+                 "static control (3.27 ± 0.05 Å, CG remaining) but 1.370 ± 0.038 Å closer than the pure backbone-only control "
+                 "(4.78 ± 0.03 Å): the AF3 Gly model does not merely delete the side chain — the turn 534–544 relaxes inward "
+                 "(536 CA ≈ 1.0 Å, 537 CA 1.391 ± 0.068 Å, 538 CA ≈ 0.4 Å; Tyr533 OH moves 0.578 ± 0.008 Å). "
+                 "This is a real local backbone/turn fingerprint (turn CA RMSD 0.554 ± 0.024 Å in the Trx5 frame; "
+                 "Trx5 local CA RMSD 0.175 ± 0.021 Å), unlike A180G. pLDDT at B:537 CA drops 86.04 → 82.12 "
+                 "(Δ −3.92 ± 0.20; turn 534–544 mean 86.55 → 84.43) — the only large pLDDT change among the three variants. "
+                 "Caveat: the WT Trx5 ensemble is itself flexible (within-run turn 534–544 RMSD 0.436 ± 0.165 Å, "
+                 "residue 537 CA 0.435 ± 0.172 Å, range 0.18–0.74), so the 1.39 Å displacement is ~3.2× but not infinitely "
+                 "larger than the within-run null. Global ERp90/ERFAD RMSD spread is ensemble heterogeneity as in A180G "
+                 f"(D564G best-match global ERp90 {S['matched__ERp90_CA_global_rmsd']['mean']:.2f} ± {S['matched__ERp90_CA_global_rmsd']['sd']:.2f} Å). "
+                 "AF3 reports no ΔΔG: the loss of the buried Asp564 carboxylate H-bond is a static physical fingerprint, "
+                 "not a stability measurement.\n")
+
+    # ---- Table 13: T186P
+    S = VC["T186P"]["summary"]
+    lines.append("\n## Table 13. AF3 same-seed WT vs ERp90 p.Thr186Pro (mature Thr159Pro): 5-model mean ± SD [range], paired Δ [자체분석]\n")
+    dih = T["meta"]["dihedral_convention_check"]
+    pro = T["meta"]["t186p_proline_geometry_check"]
+    lines.append("Backbone torsions are standard IUPAC signed dihedrals: φ = C(i−1)–N(i)–CA(i)–C(i), ψ = N(i)–CA(i)–C(i)–N(i+1), "
+                 "ω = CA(i−1)–C(i−1)–N(i)–CA(i). Sign convention validated against an independent plane-normal (Blondel & Karplus) "
+                 f"implementation (200 random triplets, max |Δ| = {dih['max_abs_deviation_deg']}°) and against the textbook "
+                 f"α-helix sign (WT H144–156 φ mean {dih['helix_H144_156_WT_model0_phi_mean_deg']}°, ψ mean "
+                 f"{dih['helix_H144_156_WT_model0_psi_mean_deg']}°). Proline φ159 = {pro['phi_159_T186P_mean_deg']}° "
+                 f"[{pro['phi_159_T186P_range_deg'][0]} to {pro['phi_159_T186P_range_deg'][1]}] lies inside the expected Pro region "
+                 f"({pro['expected_proline_phi_region_deg'][0]}° to {pro['expected_proline_phi_region_deg'][1]}°); "
+                 f"ω159 stays trans ({pro['omega_159_T186P_mean_deg']}°, Δ {S['matched__delta_omega_159']['mean']:+.2f}° circular); "
+                 f"the Pro ring is closed (N–CD {pro['pro159_N_CD_dist_mean_A']} Å, ideal 1.47 Å).\n")
+    _rows13 = []
+    for k, lab in [
+        ("phi_159", "φ159 (IUPAC, °)"),
+        ("psi_159", "ψ159 (IUPAC, °)"),
+        ("phi_158", "φ158 (°)"),
+        ("psi_158", "ψ158 (°)"),
+        ("omega_159", "ω159 (°; WT −176.3 → T186P +178.8, circular Δ −5.04 ± 1.14°)"),
+        ("pro159_N_CD_dist", "Pro159 N–CD ring-closure distance (Å)"),
+        ("plddt_159_CA", "pLDDT 159 CA"),
+        ("plddt_Trx2_CA_mean", "pLDDT Trx2 (104–223) CA mean"),
+        ("plddt_turn155_163_CA_mean", "pLDDT turn 155–163 CA mean"),
+        ("interface_ERp90_residues_4.5A", "ERFAD↔ERp90 interface: ERp90 residues ≤4.5 Å"),
+        ("interface_ERFAD_residues_4.5A", "ERFAD↔ERp90 interface: ERFAD residues ≤4.5 Å"),
+        ("iptm", "Complex ipTM"),
+        ("iptm_ERFAD_ERp90", "ERFAD–ERp90 ipTM"),
+        ("gate_Ile79_Phe398_min_dist", "Gate Ile79–Phe398 (Å)"),
+        ("FAD_N5_NADPH_C4N_dist", "FAD(N5)–NADPH(C4N) (Å)"),
+    ]:
+        e = S[k]
+        wv = e["WT"]; mv = e.get("T186P")
+        if e.get("paired_delta_bestmatch"):
+            d = e["paired_delta_bestmatch"]
+            dl = f"{d['mean']:+.3f} ± {d['sd']:.3f} [{d['min']:+.3f}–{d['max']:+.3f}]"
+        else:
+            dl = "—"
+        _rows13.append([lab, _tms(wv), _tms(mv) if mv else "—", dl])
+    for k, lab in [
+        ("turn_CA_rmsd_domainframe", "turn 155–163 CA RMSD, Trx2 frame (Å)"),
+        ("turn_CA_rmsd_self", "turn 155–163 CA RMSD, self-fit (Å)"),
+        ("domain_local_CA_rmsd", "Trx2 (104–223) local CA RMSD (Å)"),
+        ("res_CA_disp_domainframe", "Residue 159 CA displacement, Trx2 frame (Å)"),
+        ("res_backbone_rmsd_domainframe", "Residue 159 backbone RMSD, Trx2 frame (Å)"),
+        ("turn_max_CA_disp", "Max turn 155–163 CA displacement (Å)"),
+        ("delta_phi_159", "Δφ159 (°)"),
+        ("delta_psi_159", "Δψ159 (°)"),
+        ("delta_psi_158", "Δψ158 (°)"),
+        ("delta_omega_159", "Δω159 (circular, °)"),
+    ]:
+        e = S["matched__" + k]
+        _rows13.append([lab + " [matched]", f"{e['mean']:.3f} ± {e['sd']:.3f} [{e['min']:.3f}–{e['max']:.3f}]", "", ""])
+    lines.append(md_table(["metric (5 models)", "WT", "T186P", "Δ paired (T186P − matched WT)"], _rows13))
+    lines.append("\n→ The proline substitution shifts φ159 by +19.0 ± 4.4° (−99.1 → −78.3°) and ψ159 by +13.8 ± 0.7° "
+                 "(−37.1 → −23.4°), and moves the *preceding* residue's ψ158 by −28.2 ± 2.2° (−21.7 → −51.4°). "
+                 "Residue 159 CA moves 0.403 ± 0.054 Å in the Trx2 frame (backbone RMSD 0.331 ± 0.056 Å; WT within-run null "
+                 "0.089 ± 0.031 Å, max 0.13 → ~4.5× the null), turn 155–163 CA RMSD 0.186 ± 0.035 Å (WT null 0.107 ± 0.035; "
+                 "Trx2 0.148 ± 0.063; WT Trx2 null 0.213 ± 0.054). pLDDT is unchanged (159 CA 86.02 → 85.82, Δ −0.24 ± 0.58; "
+                 "turn mean 87.70 → 87.39). So T186P leaves a crisp, reproducible local φ/ψ + backbone fingerprint while "
+                 "keeping global fold, interface, gate, FAD–NADPH geometry and confidence. Global ERp90/ERFAD RMSD spread "
+                 f"is ensemble heterogeneity (T186P best-match global ERp90 {S['matched__ERp90_CA_global_rmsd']['mean']:.2f} ± {S['matched__ERp90_CA_global_rmsd']['sd']:.2f} Å). "
+                 "AF3 reports no ΔΔG.\n")
+
+    # ---- Table 14: trio local fingerprints vs WT within-run null
+    lines.append("\n## Table 14. Trio local fingerprints (5 paired models) vs WT within-run null (10 pairs) [자체분석]\n")
+    _rows14 = []
+    for vk, tkey, nkey, rkey in (("A180G", "turn_CA_rmsd_domainframe", "H144_156_CA_Trx2frame", "res153_CA_disp_Trx2"),
+                                 ("D564G", "turn_CA_rmsd_domainframe", "turn534_544_CA_Trx5frame", "res537_CA_disp_Trx5"),
+                                 ("T186P", "turn_CA_rmsd_domainframe", "turn155_163_CA_Trx2frame", "res159_CA_disp_Trx2")):
+        sv = VC[vk]["summary"]
+        wr = T["within_run_rmsd"]
+        _rows14.append([
+            vk,
+            _tms3(sv["matched__domain_local_CA_rmsd"]),
+            _tms3(wr["WT"][{"A180G": "Trx2_local_CA", "D564G": "Trx5_local_CA", "T186P": "Trx2_local_CA"}[vk]]),
+            _tms3(sv["matched__turn_CA_rmsd_domainframe"]),
+            _tms3(wr["WT"][nkey]),
+            _tms3(sv["matched__res_CA_disp_domainframe"]),
+            _tms3(wr["WT"][rkey]),
+            _tms3(sv["matched__delta_plddt_153_CA"]) if vk == "A180G" else (
+                _tms3(sv["matched__delta_plddt_537_CA"]) if vk == "D564G" else _tms3(sv["matched__delta_plddt_159_CA"])),
+        ])
+    lines.append(md_table(["variant", "domain local CA RMSD (Å)", "WT within-run", "turn CA RMSD (domain frame, Å)",
+                           "WT within-run", "variant residue CA disp (Å)", "WT within-run", "ΔpLDDT (paired)"], _rows14))
+    lines.append("\n→ Null distributions (WT within-run, 10 pairs): Trx2 local 0.213 ± 0.054; Trx5 local 0.416 ± 0.174; "
+                 "H144–156/Trx2 0.093 ± 0.016; turn155–163/Trx2 0.107 ± 0.035; turn534–544/Trx5 0.436 ± 0.165; "
+                 "res153 CA 0.060 ± 0.021; res159 CA 0.089 ± 0.031; res537 CA 0.435 ± 0.172 Å. "
+                 "The between-run ensemble is tighter than the WT within-run spread in every domain, so a matched-pair "
+                 "comparison must always be read against this null: D564G and T186P move their local backbone clearly "
+                 "beyond it (3.2× and 4.5× at the variant residue), A180G does not (0.14 Å, 2.3×).\n")
+
+    # ---- Table 15: 20-model roster
+    lines.append("\n## Table 15. The 20 AF3 models (same seed 1356536054): headline geometry and confidence [자체분석]\n")
+    lines.append(md_table(
+        ["variant", "model", "ipTM", "ERFAD–ERp90 ipTM", "PAE_min (Å)", "ERFAD–FAD ipTM", "ERFAD–NADPH ipTM",
+         "Gate (Å)", "FAD(N5)–NADPH(C4N) (Å)", "has_clash", "iface ERp90/ERFAD", "pLDDT 153/159/537 CA"],
+        [[r["variant"], r["model"], f"{r['iptm']:.2f}", f"{r['iptm_ERFAD_ERp90']:.2f}", f"{r['pae_min_ERFAD_ERp90']:.2f}",
+          f"{r['iptm_ERFAD_FAD']:.2f}", f"{r['iptm_ERFAD_NADPH']:.2f}", f"{r['gate_Ile79_Phe398_min_dist']:.2f}",
+          f"{r['FAD_N5_NADPH_C4N_dist']:.2f}", f"{r['has_clash']:.1f}",
+          f"{r['interface_ERp90_residues_4.5A']}/{r['interface_ERFAD_residues_4.5A']}",
+          f"{r['plddt_153_CA']:.2f}/{r['plddt_159_CA']:.2f}/{r['plddt_537_CA']:.2f}"]
+         for r in T["twenty_model_table"]]))
+    lines.append("\n→ All 20 models (WT 5 + A180G 5 + D564G 5 + T186P 5) have has_clash = 0.0, complex ipTM 0.76–0.78, "
+                 "ERFAD–ERp90 ipTM 0.78–0.80 and FAD(N5)–NADPH(C4N) 4.66–4.95 Å: the holo complex fold and catalytic "
+                 "geometry are unchanged by all three substitutions. Honest limitation (repeated): AF3 gives static geometry "
+                 "and confidence only — ΔΔG, stability and ERAD (M1) are not measured.\n")
 
 (RES / "summary_tables.md").write_text("\n".join(lines) + f"\n\n*업데이트: {UPDATE_TS}*\n")
 print("wrote", [p.name for p in sorted(RES.glob('*')) if p.is_file()])

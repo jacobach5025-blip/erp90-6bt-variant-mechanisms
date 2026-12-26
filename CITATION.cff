@@ -1,6 +1,6 @@
-# 업데이트: 2026-12-26 15:30 KST
+# 업데이트: 2026-12-26 17:30 KST
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (DOI placeholder 10.5281/zenodo.XXXXXXXXX; replace after the Zenodo deposit) and the two prior papers it builds on."
+message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.0.0 Version DOI 10.5281/zenodo.25649771; the v1.2.0 Version DOI will be assigned at Release v1.2.0) and the two prior papers it builds on."
 type: software
 title: "Structural and Evolutionary Dissection of the ERp90 (TXNDC16) 6-Bromotryptophan GWAS Variants: Folding/Stability Loss Converges on a Dosage Axis"
 abstract: >-
@@ -18,12 +18,25 @@ abstract: >-
   6-BT beta -0.243 SD; slope 0.38), but Ala180Gly (-0.902) and Thr186Pro (-0.907) are ~3.7x the predicted effect -
   a dominant-negative/co-ERAD effect-size paradox that remains unverified. Nomenclature corrections: rs141268117-G =
   p.Thr186Pro, rs7155490-T = p.Glu486Lys; distance corrections: 52.3/60.5/78.9 A to FAD-C4a, ERp90 closest atom 27.63 A
-  (Lys97 NZ). AlphaMissense/REVEL low scores reflect a disease-pathogenicity axis, not a quantitative-trait loss-of-function
-  axis. Prepared AF3 variant inputs 05-09 (seed 1356536054) included but not submitted.
+  (Lys97 NZ). Same-seed (1356536054) AF3 validation of p.Ala180Gly (5 models vs 5 WT models): B:111 Val minimum distance
+  3.59 +/- 0.03 -> 4.71 +/- 0.06 A (paired delta +1.12 +/- 0.03 A; model_0 3.54 -> 4.62 A), but the WT Cbeta-deleted control is
+  4.96 +/- 0.03 A, the A180G model is 0.24 A closer than that control, Val111 chi1 is unchanged and Val111 moves <=0.16 A in the
+  Trx2 frame (Trx2 local CA RMSD 0.125 A); interface, gate Ile79-Phe398 (4.28 -> 4.30 A), FAD(N5)-NADPH(C4N) (4.75 -> 4.77 A)
+  and ipTM (0.77) unchanged; global ERp90/ERFAD RMSD spread is ensemble heterogeneity. AF3 reports no ddG and this static
+  comparison neither confirms nor refutes M1. Same-seed (1356536054) 20-model AF3 trio (WT 5 + A180Gly 5 + Asp564Gly 5 + Thr186Pro 5):
+  all 20 models keep the global fold, ERFAD-ERp90 interface, gate (4.03-4.52 A), FAD(N5)-NADPH(C4N) (4.66-4.95 A), ipTM (0.76-0.78;
+  ERFAD-ERp90 0.78-0.80) and has_clash = 0. Distinct local fingerprints: D564G pLDDT at B:537 CA -3.92 +/- 0.20 (86.04 -> 82.12),
+  Tyr533 OH-B:537 2.54 -> 3.41 A (WT OD1/OD2-removed control 3.27 A; backbone-only control 4.78 A; turn 534-544 relaxes inward,
+  537 CA 1.39 +/- 0.07 A, turn CA RMSD 0.554 +/- 0.024 A; WT within-run null 0.436 +/- 0.165 A), T186P standard IUPAC phi159
+  -99.1 -> -78.3 deg (Pro region), psi159 -37.1 -> -23.4 deg, psi158 -21.7 -> -51.4 deg, omega159 trans, residue 159 CA
+  0.40 +/- 0.05 A (turn 155-163 RMSD 0.186 +/- 0.035 A; WT null 0.107 +/- 0.035 A), pLDDT unchanged (-0.24 +/- 0.58), A180G no motion
+  beyond noise (153 CA 0.14 A). These are static local fingerprints, not a ddG or stability measurement.
+  AlphaMissense/REVEL low scores reflect a disease-pathogenicity axis, not a quantitative-trait loss-of-function
+  axis. AF3 variant inputs 05-09 (seed 1356536054): 05 (A180Gly), 06 (D564Gly) and 07 (Thr186Pro) completed and analysed; 08, 09 not submitted.
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
-version: "1.0.0"
+version: "1.2.0"
 date-released: 2026-12-26
 license: CC-BY-4.0
 keywords:
@@ -43,7 +56,14 @@ keywords:
   - effect-size paradox
   - Claude Conjecture 292
   - 14q22.1
-doi: "10.5281/zenodo.XXXXXXXXX"   # placeholder (Paper 3) - replace immediately after the Zenodo deposit
+doi: "10.5281/zenodo.25649770"   # Concept DOI (Paper 3, always-latest). v1.0.0 Version DOI: 10.5281/zenodo.25649771; v1.2.0 Version DOI to be assigned at Release v1.2.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25649770"
+    description: "Concept DOI (Paper 3 series, always latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25649771"
+    description: "Version DOI of v1.0.0 (first edition)"
 url: "https://github.com/jacobach5025-blip/erp90-6bt-variant-mechanisms"
 references:
   - type: generic

@@ -1,0 +1,3633 @@
+{
+  "meta": {
+    "title": "ERp90 p.Ala180Gly (mature Ala153Gly) AF3 same-seed (1356536054) WT vs A180G 5-model comparison",
+    "script": "scripts/analyze_af3_a180g.py",
+    "seed": 1356536054,
+    "update": "2026-12-26 16:10 KST",
+    "wt_dir": "/workspace/research/erfad-6bt/af3",
+    "mut_dir": "/workspace/research/erfad-6bt/af3_a180g",
+    "wt_prefix": "fold_erfad_erp90_fad_ndp_npb29",
+    "mut_prefix": "fold_erfad_erp90_a180g_fad_ndp_npb29",
+    "n_models": 5,
+    "numbering": "mature AF3 numbering; ERp90 UniProt = mature + 27 (Ala180 = B:153); ERFAD UniProt = mature + 26 (gate Ile79/Phe398 = A:53/A:372)",
+    "definitions": {
+      "val111_min_dist": "minimum heavy-atom distance between residue B:153 and B:111 (Val)",
+      "val111_min_dist_153backbone_to_val111": "minimum heavy-atom distance between B:153 backbone N/CA/C/O and B:111 all heavy atoms (= exact static 'Cbeta-deleted' control for WT Ala153)",
+      "relaxation_delta_vs_CB_deleted_WT": "A180G val111_min_dist minus WT backbone-only control: negative = Val111 moved slightly closer than pure CB removal would give",
+      "interface": "ERp90/ERFAD residues with any heavy atom <= 4.5 A of the other chain",
+      "gate": "ERFAD mature Ile53 (UniProt Ile79) - Phe372 (UniProt Phe398)",
+      "Trx2": "ERp90 mature 104-223 (PF24509)",
+      "H144-156": "helix containing Ala153 (mature 144-156)",
+      "matched_pair": "for each A180G model j, the WT model i (0-4) with the smallest global ERp90 CA RMSD"
+    }
+  },
+  "per_model": {
+    "WT": [
+      {
+        "variant": "WT",
+        "model": 0,
+        "file": "fold_erfad_erp90_fad_ndp_npb29_model_0.cif",
+        "n_heavy_atoms": 12024,
+        "iptm": 0.78,
+        "ptm": 0.69,
+        "ranking_score": 0.82,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.04,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.69,
+        "pae_min_FAD_NADPH": 2.07,
+        "res153_comp": "ALA",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O",
+          "CB"
+        ],
+        "plddt_res153_CA": 88.51,
+        "plddt_res153_mean": 87.9,
+        "plddt_res153_min": 85.3,
+        "plddt_Trx2_CA_mean": 84.96,
+        "plddt_H144_156_CA_mean": 88.29,
+        "plddt_ERp90_CA_mean": 80.8,
+        "plddt_complex_mean": 79.39,
+        "contacts_le5_n_residues": 13,
+        "contacts_le5_n_atoms": 45,
+        "contacts_le5_n_residues_le4": 11,
+        "contacts_le5_n_residues_le4_5": 12,
+        "contacts_le5_partners": "B:154PHE 1.33; B:152ALA 1.33; B:157GLY 2.76; B:149VAL 2.85; B:150MET 3.28; B:155VAL 3.29; B:151GLU 3.35; B:111VAL 3.54; B:162PHE 3.60; B:156TYR 3.63; B:107LEU 3.91; B:110GLU 4.49; B:158THR 4.89",
+        "val111_min_dist": 3.54,
+        "val111_min_pair": "CB-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.91,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 3.54,
+        "val111_min_dist_153backbone_to_111sidechain": 4.91,
+        "CA_distance_153_111": 7.09,
+        "CG2val111_CA153_distance": 4.91,
+        "CB153_CG2val111_distance": 3.54,
+        "val111_chi1_deg": -178.3,
+        "interface_ERp90_residues_4.5A": 95,
+        "interface_ERFAD_residues_4.5A": 86,
+        "interface_residue_pairs_4.5A": 236,
+        "interface_ERp90_residues_5.0A": 101,
+        "interface_Trx2_residues_4.5A": 10,
+        "gate_Ile79_Phe398_min_dist": 4.06,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.06,
+        "FAD_N5_NADPH_C4N_dist": 4.91,
+        "FAD_C4A_NADPH_C4N_dist": 20.45,
+        "res153_min_dist_to_FAD_C4A": 52.3,
+        "res153_min_dist_to_ERFAD": 18.75,
+        "ERp90_closest_atom_to_FAD_C4A": "LYS70 NZ",
+        "ERp90_closest_dist_to_FAD_C4A": 27.63,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "WT",
+        "model": 1,
+        "file": "fold_erfad_erp90_fad_ndp_npb29_model_1.cif",
+        "n_heavy_atoms": 12024,
+        "iptm": 0.78,
+        "ptm": 0.7,
+        "ranking_score": 0.82,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.1,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.69,
+        "pae_min_FAD_NADPH": 2.07,
+        "res153_comp": "ALA",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O",
+          "CB"
+        ],
+        "plddt_res153_CA": 88.51,
+        "plddt_res153_mean": 87.94,
+        "plddt_res153_min": 85.28,
+        "plddt_Trx2_CA_mean": 85.36,
+        "plddt_H144_156_CA_mean": 88.46,
+        "plddt_ERp90_CA_mean": 81.09,
+        "plddt_complex_mean": 79.7,
+        "contacts_le5_n_residues": 14,
+        "contacts_le5_n_atoms": 45,
+        "contacts_le5_n_residues_le4": 11,
+        "contacts_le5_n_residues_le4_5": 13,
+        "contacts_le5_partners": "B:152ALA 1.33; B:154PHE 1.33; B:157GLY 2.76; B:149VAL 2.86; B:150MET 3.28; B:155VAL 3.28; B:151GLU 3.35; B:162PHE 3.60; B:156TYR 3.60; B:111VAL 3.62; B:107LEU 3.89; B:110GLU 4.28; B:775ARG 4.30; B:158THR 4.90",
+        "val111_min_dist": 3.62,
+        "val111_min_pair": "CB-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.98,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 3.62,
+        "val111_min_dist_153backbone_to_111sidechain": 4.98,
+        "CA_distance_153_111": 7.16,
+        "CG2val111_CA153_distance": 4.98,
+        "CB153_CG2val111_distance": 3.62,
+        "val111_chi1_deg": -177.9,
+        "interface_ERp90_residues_4.5A": 92,
+        "interface_ERFAD_residues_4.5A": 83,
+        "interface_residue_pairs_4.5A": 232,
+        "interface_ERp90_residues_5.0A": 101,
+        "interface_Trx2_residues_4.5A": 7,
+        "gate_Ile79_Phe398_min_dist": 4.21,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.21,
+        "FAD_N5_NADPH_C4N_dist": 4.79,
+        "FAD_C4A_NADPH_C4N_dist": 20.55,
+        "res153_min_dist_to_FAD_C4A": 52.47,
+        "res153_min_dist_to_ERFAD": 18.85,
+        "ERp90_closest_atom_to_FAD_C4A": "LYS70 NZ",
+        "ERp90_closest_dist_to_FAD_C4A": 28.27,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "WT",
+        "model": 2,
+        "file": "fold_erfad_erp90_fad_ndp_npb29_model_2.cif",
+        "n_heavy_atoms": 12024,
+        "iptm": 0.77,
+        "ptm": 0.69,
+        "ranking_score": 0.82,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.21,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.69,
+        "pae_min_FAD_NADPH": 2.09,
+        "res153_comp": "ALA",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O",
+          "CB"
+        ],
+        "plddt_res153_CA": 88.01,
+        "plddt_res153_mean": 87.39,
+        "plddt_res153_min": 84.72,
+        "plddt_Trx2_CA_mean": 84.79,
+        "plddt_H144_156_CA_mean": 87.87,
+        "plddt_ERp90_CA_mean": 80.81,
+        "plddt_complex_mean": 79.43,
+        "contacts_le5_n_residues": 14,
+        "contacts_le5_n_atoms": 47,
+        "contacts_le5_n_residues_le4": 11,
+        "contacts_le5_n_residues_le4_5": 13,
+        "contacts_le5_partners": "B:154PHE 1.32; B:152ALA 1.33; B:157GLY 2.80; B:149VAL 2.84; B:150MET 3.29; B:155VAL 3.31; B:151GLU 3.35; B:162PHE 3.58; B:111VAL 3.61; B:156TYR 3.70; B:107LEU 3.80; B:771LYS 4.19; B:110GLU 4.33; B:158THR 4.89",
+        "val111_min_dist": 3.61,
+        "val111_min_pair": "CB-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.97,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 3.61,
+        "val111_min_dist_153backbone_to_111sidechain": 4.97,
+        "CA_distance_153_111": 7.16,
+        "CG2val111_CA153_distance": 4.97,
+        "CB153_CG2val111_distance": 3.61,
+        "val111_chi1_deg": -178.4,
+        "interface_ERp90_residues_4.5A": 97,
+        "interface_ERFAD_residues_4.5A": 87,
+        "interface_residue_pairs_4.5A": 236,
+        "interface_ERp90_residues_5.0A": 102,
+        "interface_Trx2_residues_4.5A": 5,
+        "gate_Ile79_Phe398_min_dist": 4.41,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.41,
+        "FAD_N5_NADPH_C4N_dist": 4.72,
+        "FAD_C4A_NADPH_C4N_dist": 20.36,
+        "res153_min_dist_to_FAD_C4A": 51.66,
+        "res153_min_dist_to_ERFAD": 17.96,
+        "ERp90_closest_atom_to_FAD_C4A": "LYS70 NZ",
+        "ERp90_closest_dist_to_FAD_C4A": 27.77,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "WT",
+        "model": 3,
+        "file": "fold_erfad_erp90_fad_ndp_npb29_model_3.cif",
+        "n_heavy_atoms": 12024,
+        "iptm": 0.77,
+        "ptm": 0.68,
+        "ranking_score": 0.81,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.11,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.22,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.68,
+        "pae_min_FAD_NADPH": 2.12,
+        "res153_comp": "ALA",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O",
+          "CB"
+        ],
+        "plddt_res153_CA": 88.84,
+        "plddt_res153_mean": 88.19,
+        "plddt_res153_min": 85.55,
+        "plddt_Trx2_CA_mean": 85.6,
+        "plddt_H144_156_CA_mean": 88.75,
+        "plddt_ERp90_CA_mean": 81.05,
+        "plddt_complex_mean": 79.4,
+        "contacts_le5_n_residues": 13,
+        "contacts_le5_n_atoms": 45,
+        "contacts_le5_n_residues_le4": 11,
+        "contacts_le5_n_residues_le4_5": 12,
+        "contacts_le5_partners": "B:152ALA 1.33; B:154PHE 1.33; B:157GLY 2.76; B:149VAL 2.88; B:150MET 3.29; B:155VAL 3.30; B:151GLU 3.34; B:162PHE 3.58; B:111VAL 3.62; B:156TYR 3.64; B:107LEU 3.84; B:110GLU 4.39; B:158THR 4.87",
+        "val111_min_dist": 3.62,
+        "val111_min_pair": "CB-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.97,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 3.62,
+        "val111_min_dist_153backbone_to_111sidechain": 4.97,
+        "CA_distance_153_111": 7.17,
+        "CG2val111_CA153_distance": 4.97,
+        "CB153_CG2val111_distance": 3.62,
+        "val111_chi1_deg": -178.0,
+        "interface_ERp90_residues_4.5A": 93,
+        "interface_ERFAD_residues_4.5A": 84,
+        "interface_residue_pairs_4.5A": 229,
+        "interface_ERp90_residues_5.0A": 97,
+        "interface_Trx2_residues_4.5A": 0,
+        "gate_Ile79_Phe398_min_dist": 4.23,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.23,
+        "FAD_N5_NADPH_C4N_dist": 4.68,
+        "FAD_C4A_NADPH_C4N_dist": 20.32,
+        "res153_min_dist_to_FAD_C4A": 70.84,
+        "res153_min_dist_to_ERFAD": 29.57,
+        "ERp90_closest_atom_to_FAD_C4A": "GLU743 OE1",
+        "ERp90_closest_dist_to_FAD_C4A": 25.81,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "WT",
+        "model": 4,
+        "file": "fold_erfad_erp90_fad_ndp_npb29_model_4.cif",
+        "n_heavy_atoms": 12024,
+        "iptm": 0.76,
+        "ptm": 0.68,
+        "ranking_score": 0.81,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.78,
+        "pae_min_ERFAD_ERp90": 2.53,
+        "iptm_ERFAD_FAD": 0.9,
+        "iptm_ERFAD_NADPH": 0.87,
+        "iptm_FAD_NADPH": 0.67,
+        "pae_min_FAD_NADPH": 2.28,
+        "res153_comp": "ALA",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O",
+          "CB"
+        ],
+        "plddt_res153_CA": 89.43,
+        "plddt_res153_mean": 88.88,
+        "plddt_res153_min": 86.39,
+        "plddt_Trx2_CA_mean": 85.73,
+        "plddt_H144_156_CA_mean": 89.3,
+        "plddt_ERp90_CA_mean": 80.98,
+        "plddt_complex_mean": 79.14,
+        "contacts_le5_n_residues": 14,
+        "contacts_le5_n_atoms": 48,
+        "contacts_le5_n_residues_le4": 11,
+        "contacts_le5_n_residues_le4_5": 12,
+        "contacts_le5_partners": "B:152ALA 1.33; B:154PHE 1.33; B:157GLY 2.79; B:149VAL 2.86; B:155VAL 3.29; B:150MET 3.30; B:151GLU 3.37; B:111VAL 3.58; B:162PHE 3.61; B:156TYR 3.64; B:107LEU 3.86; B:110GLU 4.20; C:25ARG 4.63; B:158THR 4.99",
+        "val111_min_dist": 3.58,
+        "val111_min_pair": "CB-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.95,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 3.58,
+        "val111_min_dist_153backbone_to_111sidechain": 4.95,
+        "CA_distance_153_111": 7.11,
+        "CG2val111_CA153_distance": 4.95,
+        "CB153_CG2val111_distance": 3.58,
+        "val111_chi1_deg": -177.9,
+        "interface_ERp90_residues_4.5A": 86,
+        "interface_ERFAD_residues_4.5A": 77,
+        "interface_residue_pairs_4.5A": 215,
+        "interface_ERp90_residues_5.0A": 88,
+        "interface_Trx2_residues_4.5A": 1,
+        "gate_Ile79_Phe398_min_dist": 4.5,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.5,
+        "FAD_N5_NADPH_C4N_dist": 4.67,
+        "FAD_C4A_NADPH_C4N_dist": 20.38,
+        "res153_min_dist_to_FAD_C4A": 75.51,
+        "res153_min_dist_to_ERFAD": 29.31,
+        "ERp90_closest_atom_to_FAD_C4A": "GLU743 OE1",
+        "ERp90_closest_dist_to_FAD_C4A": 29.53,
+        "helix_144_156_hbond_proxy": 9
+      }
+    ],
+    "A180G": [
+      {
+        "variant": "A180G",
+        "model": 0,
+        "file": "fold_erfad_erp90_a180g_fad_ndp_npb29_model_0.cif",
+        "n_heavy_atoms": 12023,
+        "iptm": 0.78,
+        "ptm": 0.7,
+        "ranking_score": 0.82,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.05,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.68,
+        "pae_min_FAD_NADPH": 2.08,
+        "res153_comp": "GLY",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "plddt_res153_CA": 87.38,
+        "plddt_res153_mean": 86.85,
+        "plddt_res153_min": 84.46,
+        "plddt_Trx2_CA_mean": 85.03,
+        "plddt_H144_156_CA_mean": 88.29,
+        "plddt_ERp90_CA_mean": 80.83,
+        "plddt_complex_mean": 79.41,
+        "contacts_le5_n_residues": 14,
+        "contacts_le5_n_atoms": 45,
+        "contacts_le5_n_residues_le4": 10,
+        "contacts_le5_n_residues_le4_5": 11,
+        "contacts_le5_partners": "B:154PHE 1.32; B:152ALA 1.33; B:157GLY 2.78; B:149VAL 2.83; B:150MET 3.25; B:151GLU 3.33; B:155VAL 3.33; B:162PHE 3.57; B:156TYR 3.68; B:107LEU 3.84; B:110GLU 4.35; B:111VAL 4.62; B:158THR 4.92; B:148ALA 4.97",
+        "val111_min_dist": 4.62,
+        "val111_min_pair": "CA-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.62,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 4.62,
+        "val111_min_dist_153backbone_to_111sidechain": 4.62,
+        "CA_distance_153_111": 6.85,
+        "CG2val111_CA153_distance": 4.62,
+        "CB153_CG2val111_distance": null,
+        "val111_chi1_deg": -178.3,
+        "interface_ERp90_residues_4.5A": 97,
+        "interface_ERFAD_residues_4.5A": 85,
+        "interface_residue_pairs_4.5A": 236,
+        "interface_ERp90_residues_5.0A": 103,
+        "interface_Trx2_residues_4.5A": 11,
+        "gate_Ile79_Phe398_min_dist": 4.03,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.03,
+        "FAD_N5_NADPH_C4N_dist": 4.95,
+        "FAD_C4A_NADPH_C4N_dist": 20.47,
+        "res153_min_dist_to_FAD_C4A": 53.25,
+        "res153_min_dist_to_ERFAD": 19.21,
+        "ERp90_closest_atom_to_FAD_C4A": "LYS70 NZ",
+        "ERp90_closest_dist_to_FAD_C4A": 28.02,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "A180G",
+        "model": 1,
+        "file": "fold_erfad_erp90_a180g_fad_ndp_npb29_model_1.cif",
+        "n_heavy_atoms": 12023,
+        "iptm": 0.78,
+        "ptm": 0.7,
+        "ranking_score": 0.82,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.14,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.69,
+        "pae_min_FAD_NADPH": 2.07,
+        "res153_comp": "GLY",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "plddt_res153_CA": 86.87,
+        "plddt_res153_mean": 86.34,
+        "plddt_res153_min": 83.88,
+        "plddt_Trx2_CA_mean": 84.69,
+        "plddt_H144_156_CA_mean": 87.69,
+        "plddt_ERp90_CA_mean": 80.77,
+        "plddt_complex_mean": 79.45,
+        "contacts_le5_n_residues": 15,
+        "contacts_le5_n_atoms": 46,
+        "contacts_le5_n_residues_le4": 10,
+        "contacts_le5_n_residues_le4_5": 12,
+        "contacts_le5_partners": "B:154PHE 1.32; B:152ALA 1.33; B:149VAL 2.82; B:157GLY 2.82; B:150MET 3.25; B:151GLU 3.32; B:155VAL 3.34; B:162PHE 3.57; B:107LEU 3.74; B:156TYR 3.75; B:771LYS 4.09; B:110GLU 4.32; B:111VAL 4.74; B:158THR 4.90; B:148ALA 4.95",
+        "val111_min_dist": 4.74,
+        "val111_min_pair": "CA-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.74,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 4.74,
+        "val111_min_dist_153backbone_to_111sidechain": 4.74,
+        "CA_distance_153_111": 6.98,
+        "CG2val111_CA153_distance": 4.74,
+        "CB153_CG2val111_distance": null,
+        "val111_chi1_deg": -178.4,
+        "interface_ERp90_residues_4.5A": 96,
+        "interface_ERFAD_residues_4.5A": 87,
+        "interface_residue_pairs_4.5A": 235,
+        "interface_ERp90_residues_5.0A": 104,
+        "interface_Trx2_residues_4.5A": 5,
+        "gate_Ile79_Phe398_min_dist": 4.43,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.43,
+        "FAD_N5_NADPH_C4N_dist": 4.73,
+        "FAD_C4A_NADPH_C4N_dist": 20.38,
+        "res153_min_dist_to_FAD_C4A": 53.14,
+        "res153_min_dist_to_ERFAD": 17.31,
+        "ERp90_closest_atom_to_FAD_C4A": "LYS70 NZ",
+        "ERp90_closest_dist_to_FAD_C4A": 27.83,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "A180G",
+        "model": 2,
+        "file": "fold_erfad_erp90_a180g_fad_ndp_npb29_model_2.cif",
+        "n_heavy_atoms": 12023,
+        "iptm": 0.77,
+        "ptm": 0.69,
+        "ranking_score": 0.82,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.13,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.15,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.87,
+        "iptm_FAD_NADPH": 0.67,
+        "pae_min_FAD_NADPH": 2.18,
+        "res153_comp": "GLY",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "plddt_res153_CA": 88.67,
+        "plddt_res153_mean": 88.2,
+        "plddt_res153_min": 86.02,
+        "plddt_Trx2_CA_mean": 85.83,
+        "plddt_H144_156_CA_mean": 89.35,
+        "plddt_ERp90_CA_mean": 80.9,
+        "plddt_complex_mean": 79.1,
+        "contacts_le5_n_residues": 15,
+        "contacts_le5_n_atoms": 48,
+        "contacts_le5_n_residues_le4": 10,
+        "contacts_le5_n_residues_le4_5": 12,
+        "contacts_le5_partners": "B:152ALA 1.33; B:154PHE 1.33; B:157GLY 2.80; B:149VAL 2.83; B:150MET 3.25; B:155VAL 3.32; B:151GLU 3.35; B:162PHE 3.57; B:156TYR 3.72; B:107LEU 3.82; C:25ARG 4.11; B:110GLU 4.20; B:111VAL 4.76; B:158THR 4.90; B:148ALA 4.98",
+        "val111_min_dist": 4.76,
+        "val111_min_pair": "CA-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.76,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 4.76,
+        "val111_min_dist_153backbone_to_111sidechain": 4.76,
+        "CA_distance_153_111": 6.99,
+        "CG2val111_CA153_distance": 4.76,
+        "CB153_CG2val111_distance": null,
+        "val111_chi1_deg": -178.3,
+        "interface_ERp90_residues_4.5A": 98,
+        "interface_ERFAD_residues_4.5A": 86,
+        "interface_residue_pairs_4.5A": 237,
+        "interface_ERp90_residues_5.0A": 105,
+        "interface_Trx2_residues_4.5A": 8,
+        "gate_Ile79_Phe398_min_dist": 4.28,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.28,
+        "FAD_N5_NADPH_C4N_dist": 4.69,
+        "FAD_C4A_NADPH_C4N_dist": 20.35,
+        "res153_min_dist_to_FAD_C4A": 55.25,
+        "res153_min_dist_to_ERFAD": 17.09,
+        "ERp90_closest_atom_to_FAD_C4A": "LYS70 NZ",
+        "ERp90_closest_dist_to_FAD_C4A": 26.69,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "A180G",
+        "model": 3,
+        "file": "fold_erfad_erp90_a180g_fad_ndp_npb29_model_3.cif",
+        "n_heavy_atoms": 12023,
+        "iptm": 0.78,
+        "ptm": 0.7,
+        "ranking_score": 0.81,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.1,
+        "iptm_ERFAD_ERp90": 0.79,
+        "pae_min_ERFAD_ERp90": 2.02,
+        "iptm_ERFAD_FAD": 0.91,
+        "iptm_ERFAD_NADPH": 0.88,
+        "iptm_FAD_NADPH": 0.69,
+        "pae_min_FAD_NADPH": 2.07,
+        "res153_comp": "GLY",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "plddt_res153_CA": 87.67,
+        "plddt_res153_mean": 87.11,
+        "plddt_res153_min": 84.7,
+        "plddt_Trx2_CA_mean": 85.47,
+        "plddt_H144_156_CA_mean": 88.43,
+        "plddt_ERp90_CA_mean": 80.94,
+        "plddt_complex_mean": 79.67,
+        "contacts_le5_n_residues": 15,
+        "contacts_le5_n_atoms": 49,
+        "contacts_le5_n_residues_le4": 10,
+        "contacts_le5_n_residues_le4_5": 11,
+        "contacts_le5_partners": "B:152ALA 1.33; B:154PHE 1.33; B:149VAL 2.83; B:157GLY 2.86; B:155VAL 3.24; B:150MET 3.28; B:151GLU 3.36; B:162PHE 3.58; B:156TYR 3.75; B:107LEU 3.79; B:775ARG 4.02; B:110GLU 4.52; B:111VAL 4.70; B:158THR 4.95; B:148ALA 4.98",
+        "val111_min_dist": 4.7,
+        "val111_min_pair": "CA-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.7,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 4.7,
+        "val111_min_dist_153backbone_to_111sidechain": 4.7,
+        "CA_distance_153_111": 6.92,
+        "CG2val111_CA153_distance": 4.7,
+        "CB153_CG2val111_distance": null,
+        "val111_chi1_deg": -178.3,
+        "interface_ERp90_residues_4.5A": 95,
+        "interface_ERFAD_residues_4.5A": 84,
+        "interface_residue_pairs_4.5A": 235,
+        "interface_ERp90_residues_5.0A": 105,
+        "interface_Trx2_residues_4.5A": 9,
+        "gate_Ile79_Phe398_min_dist": 4.27,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.27,
+        "FAD_N5_NADPH_C4N_dist": 4.81,
+        "FAD_C4A_NADPH_C4N_dist": 20.55,
+        "res153_min_dist_to_FAD_C4A": 53.37,
+        "res153_min_dist_to_ERFAD": 19.4,
+        "ERp90_closest_atom_to_FAD_C4A": "GLU69 OE1",
+        "ERp90_closest_dist_to_FAD_C4A": 28.29,
+        "helix_144_156_hbond_proxy": 9
+      },
+      {
+        "variant": "A180G",
+        "model": 4,
+        "file": "fold_erfad_erp90_a180g_fad_ndp_npb29_model_4.cif",
+        "n_heavy_atoms": 12023,
+        "iptm": 0.76,
+        "ptm": 0.68,
+        "ranking_score": 0.8,
+        "has_clash": 0.0,
+        "fraction_disordered": 0.11,
+        "iptm_ERFAD_ERp90": 0.78,
+        "pae_min_ERFAD_ERp90": 2.49,
+        "iptm_ERFAD_FAD": 0.9,
+        "iptm_ERFAD_NADPH": 0.87,
+        "iptm_FAD_NADPH": 0.66,
+        "pae_min_FAD_NADPH": 2.3,
+        "res153_comp": "GLY",
+        "res153_atoms": [
+          "N",
+          "CA",
+          "C",
+          "O"
+        ],
+        "plddt_res153_CA": 88.26,
+        "plddt_res153_mean": 87.78,
+        "plddt_res153_min": 85.57,
+        "plddt_Trx2_CA_mean": 85.53,
+        "plddt_H144_156_CA_mean": 89.05,
+        "plddt_ERp90_CA_mean": 80.88,
+        "plddt_complex_mean": 79.08,
+        "contacts_le5_n_residues": 13,
+        "contacts_le5_n_atoms": 44,
+        "contacts_le5_n_residues_le4": 10,
+        "contacts_le5_n_residues_le4_5": 11,
+        "contacts_le5_partners": "B:152ALA 1.32; B:154PHE 1.33; B:157GLY 2.80; B:149VAL 2.83; B:150MET 3.24; B:155VAL 3.30; B:151GLU 3.36; B:162PHE 3.62; B:156TYR 3.64; B:107LEU 3.84; B:110GLU 4.24; B:111VAL 4.73; B:158THR 4.93",
+        "val111_min_dist": 4.73,
+        "val111_min_pair": "CA-CG2",
+        "val111_min_dist_153backbone_to_val111": 4.73,
+        "val111_min_pair_153backbone": "CA-CG2",
+        "val111_min_dist_to_111sidechain": 4.73,
+        "val111_min_dist_153backbone_to_111sidechain": 4.73,
+        "CA_distance_153_111": 6.94,
+        "CG2val111_CA153_distance": 4.73,
+        "CB153_CG2val111_distance": null,
+        "val111_chi1_deg": -177.7,
+        "interface_ERp90_residues_4.5A": 92,
+        "interface_ERFAD_residues_4.5A": 82,
+        "interface_residue_pairs_4.5A": 227,
+        "interface_ERp90_residues_5.0A": 98,
+        "interface_Trx2_residues_4.5A": 0,
+        "gate_Ile79_Phe398_min_dist": 4.51,
+        "gate_min_pair": "CD1-CE1",
+        "gate_CD1_CE1_dist": 4.51,
+        "FAD_N5_NADPH_C4N_dist": 4.66,
+        "FAD_C4A_NADPH_C4N_dist": 20.38,
+        "res153_min_dist_to_FAD_C4A": 84.13,
+        "res153_min_dist_to_ERFAD": 32.65,
+        "ERp90_closest_atom_to_FAD_C4A": "GLU748 OE1",
+        "ERp90_closest_dist_to_FAD_C4A": 27.84,
+        "helix_144_156_hbond_proxy": 9
+      }
+    ]
+  },
+  "pairwise_rmsd": {
+    "rows": "A180G model 0-4",
+    "cols": "WT model 0-4",
+    "ERp90_CA_global": [
+      [
+        1.26,
+        2.121,
+        4.25,
+        16.466,
+        21.962
+      ],
+      [
+        4.747,
+        4.239,
+        0.604,
+        15.539,
+        23.115
+      ],
+      [
+        16.159,
+        16.085,
+        16.023,
+        18.251,
+        21.984
+      ],
+      [
+        13.411,
+        12.757,
+        12.243,
+        14.444,
+        24.475
+      ],
+      [
+        26.569,
+        25.615,
+        26.894,
+        26.364,
+        12.023
+      ]
+    ],
+    "ERFAD_CA_global": [
+      [
+        0.413,
+        2.088,
+        11.442,
+        5.559,
+        4.361
+      ],
+      [
+        12.46,
+        12.076,
+        3.731,
+        13.237,
+        13.988
+      ],
+      [
+        6.582,
+        6.211,
+        13.601,
+        1.909,
+        3.835
+      ],
+      [
+        1.899,
+        0.308,
+        11.373,
+        4.914,
+        4.478
+      ],
+      [
+        4.175,
+        4.368,
+        13.018,
+        3.582,
+        0.64
+      ]
+    ],
+    "Trx2_CA_local": [
+      [
+        0.107,
+        0.212,
+        0.301,
+        0.333,
+        0.338
+      ],
+      [
+        0.253,
+        0.171,
+        0.051,
+        0.162,
+        0.185
+      ],
+      [
+        0.313,
+        0.197,
+        0.176,
+        0.108,
+        0.163
+      ],
+      [
+        0.2,
+        0.084,
+        0.215,
+        0.219,
+        0.224
+      ],
+      [
+        0.309,
+        0.206,
+        0.189,
+        0.148,
+        0.078
+      ]
+    ],
+    "H144_156_CA_Trx2frame": [
+      [
+        0.07,
+        0.096,
+        0.155,
+        0.155,
+        0.123
+      ],
+      [
+        0.123,
+        0.112,
+        0.058,
+        0.127,
+        0.109
+      ],
+      [
+        0.113,
+        0.084,
+        0.073,
+        0.088,
+        0.096
+      ],
+      [
+        0.118,
+        0.125,
+        0.175,
+        0.18,
+        0.126
+      ],
+      [
+        0.107,
+        0.077,
+        0.105,
+        0.105,
+        0.061
+      ]
+    ],
+    "H144_156_CA_self": [
+      [
+        0.03,
+        0.041,
+        0.042,
+        0.075,
+        0.065
+      ],
+      [
+        0.051,
+        0.058,
+        0.038,
+        0.09,
+        0.08
+      ],
+      [
+        0.052,
+        0.042,
+        0.055,
+        0.069,
+        0.069
+      ],
+      [
+        0.054,
+        0.063,
+        0.05,
+        0.076,
+        0.055
+      ],
+      [
+        0.04,
+        0.033,
+        0.049,
+        0.051,
+        0.044
+      ]
+    ],
+    "best_match_wt_for_A180G_by_ERp90_global": [
+      0,
+      2,
+      2,
+      2,
+      4
+    ],
+    "best_match_wt_for_A180G_by_ERFAD_global": [
+      0,
+      2,
+      3,
+      1,
+      4
+    ],
+    "all_25_pairs_stats": {
+      "ERp90_CA_global": {
+        "n": 25,
+        "mean": 15.104,
+        "sd": 8.439,
+        "min": 0.604,
+        "max": 26.894,
+        "values": [
+          1.26,
+          2.121,
+          4.25,
+          16.466,
+          21.962,
+          4.747,
+          4.239,
+          0.604,
+          15.539,
+          23.115,
+          16.159,
+          16.085,
+          16.023,
+          18.251,
+          21.984,
+          13.411,
+          12.757,
+          12.243,
+          14.444,
+          24.475,
+          26.569,
+          25.615,
+          26.894,
+          26.364,
+          12.023
+        ]
+      },
+      "ERFAD_CA_global": {
+        "n": 25,
+        "mean": 6.41,
+        "sd": 4.681,
+        "min": 0.308,
+        "max": 13.988,
+        "values": [
+          0.413,
+          2.088,
+          11.442,
+          5.559,
+          4.361,
+          12.46,
+          12.076,
+          3.731,
+          13.237,
+          13.988,
+          6.582,
+          6.211,
+          13.601,
+          1.909,
+          3.835,
+          1.899,
+          0.308,
+          11.373,
+          4.914,
+          4.478,
+          4.175,
+          4.368,
+          13.018,
+          3.582,
+          0.64
+        ]
+      },
+      "Trx2_CA_local": {
+        "n": 25,
+        "mean": 0.198,
+        "sd": 0.079,
+        "min": 0.051,
+        "max": 0.338,
+        "values": [
+          0.107,
+          0.212,
+          0.301,
+          0.333,
+          0.338,
+          0.253,
+          0.171,
+          0.051,
+          0.162,
+          0.185,
+          0.313,
+          0.197,
+          0.176,
+          0.108,
+          0.163,
+          0.2,
+          0.084,
+          0.215,
+          0.219,
+          0.224,
+          0.309,
+          0.206,
+          0.189,
+          0.148,
+          0.078
+        ]
+      },
+      "H144_156_CA_Trx2frame": {
+        "n": 25,
+        "mean": 0.11,
+        "sd": 0.032,
+        "min": 0.058,
+        "max": 0.18,
+        "values": [
+          0.07,
+          0.096,
+          0.155,
+          0.155,
+          0.123,
+          0.123,
+          0.112,
+          0.058,
+          0.127,
+          0.109,
+          0.113,
+          0.084,
+          0.073,
+          0.088,
+          0.096,
+          0.118,
+          0.125,
+          0.175,
+          0.18,
+          0.126,
+          0.107,
+          0.077,
+          0.105,
+          0.105,
+          0.061
+        ]
+      },
+      "H144_156_CA_self": {
+        "n": 25,
+        "mean": 0.055,
+        "sd": 0.015,
+        "min": 0.03,
+        "max": 0.09,
+        "values": [
+          0.03,
+          0.041,
+          0.042,
+          0.075,
+          0.065,
+          0.051,
+          0.058,
+          0.038,
+          0.09,
+          0.08,
+          0.052,
+          0.042,
+          0.055,
+          0.069,
+          0.069,
+          0.054,
+          0.063,
+          0.05,
+          0.076,
+          0.055,
+          0.04,
+          0.033,
+          0.049,
+          0.051,
+          0.044
+        ]
+      }
+    }
+  },
+  "within_run_rmsd": {
+    "WT": {
+      "ERp90_CA_global": {
+        "n": 10,
+        "mean": 14.818,
+        "sd": 8.233,
+        "min": 2.611,
+        "max": 23.125,
+        "values": [
+          2.611,
+          4.475,
+          16.247,
+          22.346,
+          4.023,
+          15.484,
+          21.14,
+          15.62,
+          23.125,
+          23.108
+        ]
+      },
+      "ERFAD_CA_global": {
+        "n": 10,
+        "mean": 7.238,
+        "sd": 4.289,
+        "min": 1.97,
+        "max": 12.959,
+        "values": [
+          1.97,
+          11.347,
+          5.402,
+          4.294,
+          11.224,
+          4.792,
+          4.442,
+          12.737,
+          12.959,
+          3.214
+        ]
+      },
+      "Trx2_CA_local": {
+        "n": 10,
+        "mean": 0.213,
+        "sd": 0.054,
+        "min": 0.152,
+        "max": 0.301,
+        "values": [
+          0.198,
+          0.265,
+          0.301,
+          0.296,
+          0.178,
+          0.188,
+          0.209,
+          0.152,
+          0.179,
+          0.164
+        ]
+      }
+    },
+    "A180G": {
+      "ERp90_CA_global": {
+        "n": 10,
+        "mean": 18.879,
+        "sd": 7.676,
+        "min": 4.553,
+        "max": 26.873,
+        "values": [
+          4.553,
+          16.324,
+          13.192,
+          26.229,
+          16.059,
+          12.281,
+          26.873,
+          20.391,
+          26.346,
+          26.546
+        ]
+      },
+      "ERFAD_CA_global": {
+        "n": 10,
+        "mean": 8.056,
+        "sd": 4.657,
+        "min": 1.992,
+        "max": 14.055,
+        "values": [
+          12.602,
+          6.671,
+          1.992,
+          4.195,
+          13.971,
+          12.272,
+          14.055,
+          6.32,
+          4.089,
+          4.388
+        ]
+      },
+      "Trx2_CA_local": {
+        "n": 10,
+        "mean": 0.231,
+        "sd": 0.072,
+        "min": 0.138,
+        "max": 0.349,
+        "values": [
+          0.283,
+          0.349,
+          0.205,
+          0.346,
+          0.168,
+          0.196,
+          0.19,
+          0.214,
+          0.138,
+          0.217
+        ]
+      }
+    }
+  },
+  "matched_pairs": [
+    {
+      "A180G_model": 0,
+      "WT_bestmatch_model": 0,
+      "ERp90_CA_global_rmsd": 1.26,
+      "ERFAD_CA_global_rmsd": 0.413,
+      "Trx2_CA_local_rmsd": 0.107,
+      "H144_156_CA_Trx2frame_rmsd": 0.07,
+      "H144_156_CA_self_rmsd": 0.03,
+      "WT_val111_min_dist": 3.54,
+      "A180G_val111_min_dist": 4.62,
+      "delta_val111_min_dist": 1.08,
+      "WT_val111_min_dist_153backbone_to_val111": 4.91,
+      "relaxation_delta_vs_CB_deleted_WT": -0.29,
+      "delta_plddt_res153_CA": -1.13,
+      "delta_iface_ERp90": 2,
+      "delta_iface_ERFAD": -1,
+      "delta_gate": -0.03,
+      "delta_FAD_N5_NADPH_C4N": 0.04,
+      "delta_res153_FAD_C4A": 0.95,
+      "Trx2_fit_rmsd": 0.107,
+      "val111_CA_disp_Trx2": 0.143,
+      "val111_backbone_rmsd_Trx2": 0.156,
+      "val111_sidechain_rmsd_Trx2": 0.174,
+      "val111_sidechain_centroid_disp_Trx2": 0.173,
+      "res153_backbone_rmsd_Trx2": 0.112,
+      "res153_CA_disp_Trx2": 0.132,
+      "ERFAD_CA_rmsd_in_Trx2_frame": 2.246,
+      "ERp90_fit_rmsd": 1.26,
+      "val111_CA_disp_ERp90": 0.376,
+      "val111_backbone_rmsd_ERp90": 0.446,
+      "val111_sidechain_rmsd_ERp90": 0.279,
+      "val111_sidechain_centroid_disp_ERp90": 0.275,
+      "res153_backbone_rmsd_ERp90": 0.291,
+      "res153_CA_disp_ERp90": 0.314,
+      "ERFAD_CA_rmsd_in_ERp90_frame": 0.984
+    },
+    {
+      "A180G_model": 1,
+      "WT_bestmatch_model": 2,
+      "ERp90_CA_global_rmsd": 0.604,
+      "ERFAD_CA_global_rmsd": 3.731,
+      "Trx2_CA_local_rmsd": 0.051,
+      "H144_156_CA_Trx2frame_rmsd": 0.058,
+      "H144_156_CA_self_rmsd": 0.038,
+      "WT_val111_min_dist": 3.61,
+      "A180G_val111_min_dist": 4.74,
+      "delta_val111_min_dist": 1.13,
+      "WT_val111_min_dist_153backbone_to_val111": 4.97,
+      "relaxation_delta_vs_CB_deleted_WT": -0.23,
+      "delta_plddt_res153_CA": -1.14,
+      "delta_iface_ERp90": -1,
+      "delta_iface_ERFAD": 0,
+      "delta_gate": 0.02,
+      "delta_FAD_N5_NADPH_C4N": 0.01,
+      "delta_res153_FAD_C4A": 1.48,
+      "Trx2_fit_rmsd": 0.051,
+      "val111_CA_disp_Trx2": 0.126,
+      "val111_backbone_rmsd_Trx2": 0.137,
+      "val111_sidechain_rmsd_Trx2": 0.145,
+      "val111_sidechain_centroid_disp_Trx2": 0.144,
+      "res153_backbone_rmsd_Trx2": 0.11,
+      "res153_CA_disp_Trx2": 0.128,
+      "ERFAD_CA_rmsd_in_Trx2_frame": 4.338,
+      "ERp90_fit_rmsd": 0.604,
+      "val111_CA_disp_ERp90": 0.473,
+      "val111_backbone_rmsd_ERp90": 0.487,
+      "val111_sidechain_rmsd_ERp90": 0.44,
+      "val111_sidechain_centroid_disp_ERp90": 0.437,
+      "res153_backbone_rmsd_ERp90": 0.405,
+      "res153_CA_disp_ERp90": 0.384,
+      "ERFAD_CA_rmsd_in_ERp90_frame": 3.829
+    },
+    {
+      "A180G_model": 2,
+      "WT_bestmatch_model": 2,
+      "ERp90_CA_global_rmsd": 16.023,
+      "ERFAD_CA_global_rmsd": 13.601,
+      "Trx2_CA_local_rmsd": 0.176,
+      "H144_156_CA_Trx2frame_rmsd": 0.073,
+      "H144_156_CA_self_rmsd": 0.055,
+      "WT_val111_min_dist": 3.61,
+      "A180G_val111_min_dist": 4.76,
+      "delta_val111_min_dist": 1.15,
+      "WT_val111_min_dist_153backbone_to_val111": 4.97,
+      "relaxation_delta_vs_CB_deleted_WT": -0.21,
+      "delta_plddt_res153_CA": 0.66,
+      "delta_iface_ERp90": 1,
+      "delta_iface_ERFAD": -1,
+      "delta_gate": -0.13,
+      "delta_FAD_N5_NADPH_C4N": -0.03,
+      "delta_res153_FAD_C4A": 3.59,
+      "Trx2_fit_rmsd": 0.176,
+      "val111_CA_disp_Trx2": 0.167,
+      "val111_backbone_rmsd_Trx2": 0.178,
+      "val111_sidechain_rmsd_Trx2": 0.168,
+      "val111_sidechain_centroid_disp_Trx2": 0.165,
+      "res153_backbone_rmsd_Trx2": 0.07,
+      "res153_CA_disp_Trx2": 0.106,
+      "ERFAD_CA_rmsd_in_Trx2_frame": 16.32,
+      "ERp90_fit_rmsd": 16.023,
+      "val111_CA_disp_ERp90": 6.54,
+      "val111_backbone_rmsd_ERp90": 6.503,
+      "val111_sidechain_rmsd_ERp90": 6.465,
+      "val111_sidechain_centroid_disp_ERp90": 6.464,
+      "res153_backbone_rmsd_ERp90": 6.871,
+      "res153_CA_disp_ERp90": 6.851,
+      "ERFAD_CA_rmsd_in_ERp90_frame": 15.923
+    },
+    {
+      "A180G_model": 3,
+      "WT_bestmatch_model": 2,
+      "ERp90_CA_global_rmsd": 12.243,
+      "ERFAD_CA_global_rmsd": 11.373,
+      "Trx2_CA_local_rmsd": 0.215,
+      "H144_156_CA_Trx2frame_rmsd": 0.175,
+      "H144_156_CA_self_rmsd": 0.05,
+      "WT_val111_min_dist": 3.61,
+      "A180G_val111_min_dist": 4.7,
+      "delta_val111_min_dist": 1.09,
+      "WT_val111_min_dist_153backbone_to_val111": 4.97,
+      "relaxation_delta_vs_CB_deleted_WT": -0.27,
+      "delta_plddt_res153_CA": -0.34,
+      "delta_iface_ERp90": -2,
+      "delta_iface_ERFAD": -3,
+      "delta_gate": -0.14,
+      "delta_FAD_N5_NADPH_C4N": 0.09,
+      "delta_res153_FAD_C4A": 1.71,
+      "Trx2_fit_rmsd": 0.215,
+      "val111_CA_disp_Trx2": 0.148,
+      "val111_backbone_rmsd_Trx2": 0.172,
+      "val111_sidechain_rmsd_Trx2": 0.154,
+      "val111_sidechain_centroid_disp_Trx2": 0.153,
+      "res153_backbone_rmsd_Trx2": 0.195,
+      "res153_CA_disp_Trx2": 0.204,
+      "ERFAD_CA_rmsd_in_Trx2_frame": 16.964,
+      "ERp90_fit_rmsd": 12.243,
+      "val111_CA_disp_ERp90": 2.848,
+      "val111_backbone_rmsd_ERp90": 2.837,
+      "val111_sidechain_rmsd_ERp90": 2.529,
+      "val111_sidechain_centroid_disp_ERp90": 2.513,
+      "res153_backbone_rmsd_ERp90": 3.767,
+      "res153_CA_disp_ERp90": 3.56,
+      "ERFAD_CA_rmsd_in_ERp90_frame": 12.366
+    },
+    {
+      "A180G_model": 4,
+      "WT_bestmatch_model": 4,
+      "ERp90_CA_global_rmsd": 12.023,
+      "ERFAD_CA_global_rmsd": 0.64,
+      "Trx2_CA_local_rmsd": 0.078,
+      "H144_156_CA_Trx2frame_rmsd": 0.061,
+      "H144_156_CA_self_rmsd": 0.044,
+      "WT_val111_min_dist": 3.58,
+      "A180G_val111_min_dist": 4.73,
+      "delta_val111_min_dist": 1.15,
+      "WT_val111_min_dist_153backbone_to_val111": 4.95,
+      "relaxation_delta_vs_CB_deleted_WT": -0.22,
+      "delta_plddt_res153_CA": -1.17,
+      "delta_iface_ERp90": 6,
+      "delta_iface_ERFAD": 5,
+      "delta_gate": 0.01,
+      "delta_FAD_N5_NADPH_C4N": -0.01,
+      "delta_res153_FAD_C4A": 8.62,
+      "Trx2_fit_rmsd": 0.078,
+      "val111_CA_disp_Trx2": 0.134,
+      "val111_backbone_rmsd_Trx2": 0.155,
+      "val111_sidechain_rmsd_Trx2": 0.147,
+      "val111_sidechain_centroid_disp_Trx2": 0.146,
+      "res153_backbone_rmsd_Trx2": 0.088,
+      "res153_CA_disp_Trx2": 0.133,
+      "ERFAD_CA_rmsd_in_Trx2_frame": 27.476,
+      "ERp90_fit_rmsd": 12.023,
+      "val111_CA_disp_ERp90": 6.706,
+      "val111_backbone_rmsd_ERp90": 6.997,
+      "val111_sidechain_rmsd_ERp90": 6.116,
+      "val111_sidechain_centroid_disp_ERp90": 6.107,
+      "res153_backbone_rmsd_ERp90": 4.294,
+      "res153_CA_disp_ERp90": 4.47,
+      "ERFAD_CA_rmsd_in_ERp90_frame": 14.714
+    }
+  ],
+  "summary": {
+    "iptm": {
+      "WT": {
+        "n": 5,
+        "mean": 0.772,
+        "sd": 0.008,
+        "min": 0.76,
+        "max": 0.78,
+        "values": [
+          0.78,
+          0.78,
+          0.77,
+          0.77,
+          0.76
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.774,
+        "sd": 0.009,
+        "min": 0.76,
+        "max": 0.78,
+        "values": [
+          0.78,
+          0.78,
+          0.77,
+          0.78,
+          0.76
+        ]
+      },
+      "unpaired_delta_mean": 0.002,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.004,
+        "sd": 0.005,
+        "min": 0.0,
+        "max": 0.01,
+        "values": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.0
+        ]
+      }
+    },
+    "ptm": {
+      "WT": {
+        "n": 5,
+        "mean": 0.688,
+        "sd": 0.008,
+        "min": 0.68,
+        "max": 0.7,
+        "values": [
+          0.69,
+          0.7,
+          0.69,
+          0.68,
+          0.68
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.694,
+        "sd": 0.009,
+        "min": 0.68,
+        "max": 0.7,
+        "values": [
+          0.7,
+          0.7,
+          0.69,
+          0.7,
+          0.68
+        ]
+      },
+      "unpaired_delta_mean": 0.006,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.006,
+        "sd": 0.005,
+        "min": 0.0,
+        "max": 0.01,
+        "values": [
+          0.01,
+          0.01,
+          0.0,
+          0.01,
+          0.0
+        ]
+      }
+    },
+    "ranking_score": {
+      "WT": {
+        "n": 5,
+        "mean": 0.816,
+        "sd": 0.005,
+        "min": 0.81,
+        "max": 0.82,
+        "values": [
+          0.82,
+          0.82,
+          0.82,
+          0.81,
+          0.81
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.814,
+        "sd": 0.009,
+        "min": 0.8,
+        "max": 0.82,
+        "values": [
+          0.82,
+          0.82,
+          0.82,
+          0.81,
+          0.8
+        ]
+      },
+      "unpaired_delta_mean": -0.002,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.004,
+        "sd": 0.005,
+        "min": -0.01,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          -0.01,
+          -0.01
+        ]
+      }
+    },
+    "iptm_ERFAD_ERp90": {
+      "WT": {
+        "n": 5,
+        "mean": 0.788,
+        "sd": 0.004,
+        "min": 0.78,
+        "max": 0.79,
+        "values": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.78
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.788,
+        "sd": 0.004,
+        "min": 0.78,
+        "max": 0.79,
+        "values": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.78
+        ]
+      },
+      "unpaired_delta_mean": 0.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pae_min_ERFAD_ERp90": {
+      "WT": {
+        "n": 5,
+        "mean": 2.22,
+        "sd": 0.189,
+        "min": 2.04,
+        "max": 2.53,
+        "values": [
+          2.04,
+          2.1,
+          2.21,
+          2.22,
+          2.53
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 2.17,
+        "sd": 0.187,
+        "min": 2.02,
+        "max": 2.49,
+        "values": [
+          2.05,
+          2.14,
+          2.15,
+          2.02,
+          2.49
+        ]
+      },
+      "unpaired_delta_mean": -0.05,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.07,
+        "sd": 0.074,
+        "min": -0.19,
+        "max": 0.01,
+        "values": [
+          0.01,
+          -0.07,
+          -0.06,
+          -0.19,
+          -0.04
+        ]
+      }
+    },
+    "iptm_ERFAD_FAD": {
+      "WT": {
+        "n": 5,
+        "mean": 0.908,
+        "sd": 0.004,
+        "min": 0.9,
+        "max": 0.91,
+        "values": [
+          0.91,
+          0.91,
+          0.91,
+          0.91,
+          0.9
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.908,
+        "sd": 0.004,
+        "min": 0.9,
+        "max": 0.91,
+        "values": [
+          0.91,
+          0.91,
+          0.91,
+          0.91,
+          0.9
+        ]
+      },
+      "unpaired_delta_mean": 0.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "iptm_ERFAD_NADPH": {
+      "WT": {
+        "n": 5,
+        "mean": 0.878,
+        "sd": 0.004,
+        "min": 0.87,
+        "max": 0.88,
+        "values": [
+          0.88,
+          0.88,
+          0.88,
+          0.88,
+          0.87
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.876,
+        "sd": 0.005,
+        "min": 0.87,
+        "max": 0.88,
+        "values": [
+          0.88,
+          0.88,
+          0.87,
+          0.88,
+          0.87
+        ]
+      },
+      "unpaired_delta_mean": -0.002,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.002,
+        "sd": 0.004,
+        "min": -0.01,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          -0.01,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "iptm_FAD_NADPH": {
+      "WT": {
+        "n": 5,
+        "mean": 0.684,
+        "sd": 0.009,
+        "min": 0.67,
+        "max": 0.69,
+        "values": [
+          0.69,
+          0.69,
+          0.69,
+          0.68,
+          0.67
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 0.678,
+        "sd": 0.013,
+        "min": 0.66,
+        "max": 0.69,
+        "values": [
+          0.68,
+          0.69,
+          0.67,
+          0.69,
+          0.66
+        ]
+      },
+      "unpaired_delta_mean": -0.006,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.008,
+        "sd": 0.008,
+        "min": -0.02,
+        "max": 0.0,
+        "values": [
+          -0.01,
+          0.0,
+          -0.02,
+          0.0,
+          -0.01
+        ]
+      }
+    },
+    "pae_min_FAD_NADPH": {
+      "WT": {
+        "n": 5,
+        "mean": 2.126,
+        "sd": 0.088,
+        "min": 2.07,
+        "max": 2.28,
+        "values": [
+          2.07,
+          2.07,
+          2.09,
+          2.12,
+          2.28
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 2.14,
+        "sd": 0.101,
+        "min": 2.07,
+        "max": 2.3,
+        "values": [
+          2.08,
+          2.07,
+          2.18,
+          2.07,
+          2.3
+        ]
+      },
+      "unpaired_delta_mean": 0.014,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.016,
+        "sd": 0.045,
+        "min": -0.02,
+        "max": 0.09,
+        "values": [
+          0.01,
+          -0.02,
+          0.09,
+          -0.02,
+          0.02
+        ]
+      }
+    },
+    "plddt_res153_CA": {
+      "WT": {
+        "n": 5,
+        "mean": 88.66,
+        "sd": 0.523,
+        "min": 88.01,
+        "max": 89.43,
+        "values": [
+          88.51,
+          88.51,
+          88.01,
+          88.84,
+          89.43
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 87.77,
+        "sd": 0.711,
+        "min": 86.87,
+        "max": 88.67,
+        "values": [
+          87.38,
+          86.87,
+          88.67,
+          87.67,
+          88.26
+        ]
+      },
+      "unpaired_delta_mean": -0.89,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.624,
+        "sd": 0.798,
+        "min": -1.17,
+        "max": 0.66,
+        "values": [
+          -1.13,
+          -1.14,
+          0.66,
+          -0.34,
+          -1.17
+        ]
+      }
+    },
+    "plddt_res153_mean": {
+      "WT": {
+        "n": 5,
+        "mean": 88.06,
+        "sd": 0.543,
+        "min": 87.39,
+        "max": 88.88,
+        "values": [
+          87.9,
+          87.94,
+          87.39,
+          88.19,
+          88.88
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 87.256,
+        "sd": 0.74,
+        "min": 86.34,
+        "max": 88.2,
+        "values": [
+          86.85,
+          86.34,
+          88.2,
+          87.11,
+          87.78
+        ]
+      },
+      "unpaired_delta_mean": -0.804,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.534,
+        "sd": 0.825,
+        "min": -1.1,
+        "max": 0.81,
+        "values": [
+          -1.05,
+          -1.05,
+          0.81,
+          -0.28,
+          -1.1
+        ]
+      }
+    },
+    "plddt_res153_min": {
+      "WT": {
+        "n": 5,
+        "mean": 85.448,
+        "sd": 0.608,
+        "min": 84.72,
+        "max": 86.39,
+        "values": [
+          85.3,
+          85.28,
+          84.72,
+          85.55,
+          86.39
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 84.926,
+        "sd": 0.862,
+        "min": 83.88,
+        "max": 86.02,
+        "values": [
+          84.46,
+          83.88,
+          86.02,
+          84.7,
+          85.57
+        ]
+      },
+      "unpaired_delta_mean": -0.522,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.244,
+        "sd": 0.932,
+        "min": -0.84,
+        "max": 1.3,
+        "values": [
+          -0.84,
+          -0.84,
+          1.3,
+          -0.02,
+          -0.82
+        ]
+      }
+    },
+    "plddt_Trx2_CA_mean": {
+      "WT": {
+        "n": 5,
+        "mean": 85.288,
+        "sd": 0.404,
+        "min": 84.79,
+        "max": 85.73,
+        "values": [
+          84.96,
+          85.36,
+          84.79,
+          85.6,
+          85.73
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 85.31,
+        "sd": 0.449,
+        "min": 84.69,
+        "max": 85.83,
+        "values": [
+          85.03,
+          84.69,
+          85.83,
+          85.47,
+          85.53
+        ]
+      },
+      "unpaired_delta_mean": 0.022,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.298,
+        "sd": 0.537,
+        "min": -0.2,
+        "max": 1.04,
+        "values": [
+          0.07,
+          -0.1,
+          1.04,
+          0.68,
+          -0.2
+        ]
+      }
+    },
+    "plddt_H144_156_CA_mean": {
+      "WT": {
+        "n": 5,
+        "mean": 88.534,
+        "sd": 0.534,
+        "min": 87.87,
+        "max": 89.3,
+        "values": [
+          88.29,
+          88.46,
+          87.87,
+          88.75,
+          89.3
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 88.562,
+        "sd": 0.654,
+        "min": 87.69,
+        "max": 89.35,
+        "values": [
+          88.29,
+          87.69,
+          89.35,
+          88.43,
+          89.05
+        ]
+      },
+      "unpaired_delta_mean": 0.028,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.322,
+        "sd": 0.721,
+        "min": -0.25,
+        "max": 1.48,
+        "values": [
+          0.0,
+          -0.18,
+          1.48,
+          0.56,
+          -0.25
+        ]
+      }
+    },
+    "plddt_ERp90_CA_mean": {
+      "WT": {
+        "n": 5,
+        "mean": 80.946,
+        "sd": 0.135,
+        "min": 80.8,
+        "max": 81.09,
+        "values": [
+          80.8,
+          81.09,
+          80.81,
+          81.05,
+          80.98
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 80.864,
+        "sd": 0.066,
+        "min": 80.77,
+        "max": 80.94,
+        "values": [
+          80.83,
+          80.77,
+          80.9,
+          80.94,
+          80.88
+        ]
+      },
+      "unpaired_delta_mean": -0.082,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.022,
+        "sd": 0.094,
+        "min": -0.1,
+        "max": 0.13,
+        "values": [
+          0.03,
+          -0.04,
+          0.09,
+          0.13,
+          -0.1
+        ]
+      }
+    },
+    "plddt_complex_mean": {
+      "WT": {
+        "n": 5,
+        "mean": 79.412,
+        "sd": 0.199,
+        "min": 79.14,
+        "max": 79.7,
+        "values": [
+          79.39,
+          79.7,
+          79.43,
+          79.4,
+          79.14
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 79.342,
+        "sd": 0.251,
+        "min": 79.08,
+        "max": 79.67,
+        "values": [
+          79.41,
+          79.45,
+          79.1,
+          79.67,
+          79.08
+        ]
+      },
+      "unpaired_delta_mean": -0.07,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.022,
+        "sd": 0.205,
+        "min": -0.33,
+        "max": 0.24,
+        "values": [
+          0.02,
+          0.02,
+          -0.33,
+          0.24,
+          -0.06
+        ]
+      }
+    },
+    "contacts_le5_n_residues": {
+      "WT": {
+        "n": 5,
+        "mean": 13.6,
+        "sd": 0.548,
+        "min": 13.0,
+        "max": 14.0,
+        "values": [
+          13.0,
+          14.0,
+          14.0,
+          13.0,
+          14.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 14.4,
+        "sd": 0.894,
+        "min": 13.0,
+        "max": 15.0,
+        "values": [
+          14.0,
+          15.0,
+          15.0,
+          15.0,
+          13.0
+        ]
+      },
+      "unpaired_delta_mean": 0.8,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.894,
+        "min": -1.0,
+        "max": 1.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          -1.0
+        ]
+      }
+    },
+    "contacts_le5_n_atoms": {
+      "WT": {
+        "n": 5,
+        "mean": 46.0,
+        "sd": 1.414,
+        "min": 45.0,
+        "max": 48.0,
+        "values": [
+          45.0,
+          45.0,
+          47.0,
+          45.0,
+          48.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 46.4,
+        "sd": 2.074,
+        "min": 44.0,
+        "max": 49.0,
+        "values": [
+          45.0,
+          46.0,
+          48.0,
+          49.0,
+          44.0
+        ]
+      },
+      "unpaired_delta_mean": 0.4,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.4,
+        "sd": 2.302,
+        "min": -4.0,
+        "max": 2.0,
+        "values": [
+          0.0,
+          -1.0,
+          1.0,
+          2.0,
+          -4.0
+        ]
+      }
+    },
+    "contacts_le5_n_residues_le4": {
+      "WT": {
+        "n": 5,
+        "mean": 11.0,
+        "sd": 0.0,
+        "min": 11.0,
+        "max": 11.0,
+        "values": [
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 10.0,
+        "sd": 0.0,
+        "min": 10.0,
+        "max": 10.0,
+        "values": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      },
+      "unpaired_delta_mean": -1.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -1.0,
+        "sd": 0.0,
+        "min": -1.0,
+        "max": -1.0,
+        "values": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    },
+    "contacts_le5_n_residues_le4_5": {
+      "WT": {
+        "n": 5,
+        "mean": 12.4,
+        "sd": 0.548,
+        "min": 12.0,
+        "max": 13.0,
+        "values": [
+          12.0,
+          13.0,
+          13.0,
+          12.0,
+          12.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 11.4,
+        "sd": 0.548,
+        "min": 11.0,
+        "max": 12.0,
+        "values": [
+          11.0,
+          12.0,
+          12.0,
+          11.0,
+          11.0
+        ]
+      },
+      "unpaired_delta_mean": -1.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -1.2,
+        "sd": 0.447,
+        "min": -2.0,
+        "max": -1.0,
+        "values": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -2.0,
+          -1.0
+        ]
+      }
+    },
+    "val111_min_dist": {
+      "WT": {
+        "n": 5,
+        "mean": 3.594,
+        "sd": 0.034,
+        "min": 3.54,
+        "max": 3.62,
+        "values": [
+          3.54,
+          3.62,
+          3.61,
+          3.62,
+          3.58
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.71,
+        "sd": 0.055,
+        "min": 4.62,
+        "max": 4.76,
+        "values": [
+          4.62,
+          4.74,
+          4.76,
+          4.7,
+          4.73
+        ]
+      },
+      "unpaired_delta_mean": 1.116,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 1.12,
+        "sd": 0.033,
+        "min": 1.08,
+        "max": 1.15,
+        "values": [
+          1.08,
+          1.13,
+          1.15,
+          1.09,
+          1.15
+        ]
+      }
+    },
+    "val111_min_dist_153backbone_to_val111": {
+      "WT": {
+        "n": 5,
+        "mean": 4.956,
+        "sd": 0.028,
+        "min": 4.91,
+        "max": 4.98,
+        "values": [
+          4.91,
+          4.98,
+          4.97,
+          4.97,
+          4.95
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.71,
+        "sd": 0.055,
+        "min": 4.62,
+        "max": 4.76,
+        "values": [
+          4.62,
+          4.74,
+          4.76,
+          4.7,
+          4.73
+        ]
+      },
+      "unpaired_delta_mean": -0.246,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.244,
+        "sd": 0.034,
+        "min": -0.29,
+        "max": -0.21,
+        "values": [
+          -0.29,
+          -0.23,
+          -0.21,
+          -0.27,
+          -0.22
+        ]
+      }
+    },
+    "val111_min_dist_to_111sidechain": {
+      "WT": {
+        "n": 5,
+        "mean": 3.594,
+        "sd": 0.034,
+        "min": 3.54,
+        "max": 3.62,
+        "values": [
+          3.54,
+          3.62,
+          3.61,
+          3.62,
+          3.58
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.71,
+        "sd": 0.055,
+        "min": 4.62,
+        "max": 4.76,
+        "values": [
+          4.62,
+          4.74,
+          4.76,
+          4.7,
+          4.73
+        ]
+      },
+      "unpaired_delta_mean": 1.116,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 1.12,
+        "sd": 0.033,
+        "min": 1.08,
+        "max": 1.15,
+        "values": [
+          1.08,
+          1.13,
+          1.15,
+          1.09,
+          1.15
+        ]
+      }
+    },
+    "val111_min_dist_153backbone_to_111sidechain": {
+      "WT": {
+        "n": 5,
+        "mean": 4.956,
+        "sd": 0.028,
+        "min": 4.91,
+        "max": 4.98,
+        "values": [
+          4.91,
+          4.98,
+          4.97,
+          4.97,
+          4.95
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.71,
+        "sd": 0.055,
+        "min": 4.62,
+        "max": 4.76,
+        "values": [
+          4.62,
+          4.74,
+          4.76,
+          4.7,
+          4.73
+        ]
+      },
+      "unpaired_delta_mean": -0.246,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.244,
+        "sd": 0.034,
+        "min": -0.29,
+        "max": -0.21,
+        "values": [
+          -0.29,
+          -0.23,
+          -0.21,
+          -0.27,
+          -0.22
+        ]
+      }
+    },
+    "CA_distance_153_111": {
+      "WT": {
+        "n": 5,
+        "mean": 7.138,
+        "sd": 0.036,
+        "min": 7.09,
+        "max": 7.17,
+        "values": [
+          7.09,
+          7.16,
+          7.16,
+          7.17,
+          7.11
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 6.936,
+        "sd": 0.056,
+        "min": 6.85,
+        "max": 6.99,
+        "values": [
+          6.85,
+          6.98,
+          6.99,
+          6.92,
+          6.94
+        ]
+      },
+      "unpaired_delta_mean": -0.202,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.2,
+        "sd": 0.037,
+        "min": -0.24,
+        "max": -0.17,
+        "values": [
+          -0.24,
+          -0.18,
+          -0.17,
+          -0.24,
+          -0.17
+        ]
+      }
+    },
+    "CG2val111_CA153_distance": {
+      "WT": {
+        "n": 5,
+        "mean": 4.956,
+        "sd": 0.028,
+        "min": 4.91,
+        "max": 4.98,
+        "values": [
+          4.91,
+          4.98,
+          4.97,
+          4.97,
+          4.95
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.71,
+        "sd": 0.055,
+        "min": 4.62,
+        "max": 4.76,
+        "values": [
+          4.62,
+          4.74,
+          4.76,
+          4.7,
+          4.73
+        ]
+      },
+      "unpaired_delta_mean": -0.246,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.244,
+        "sd": 0.034,
+        "min": -0.29,
+        "max": -0.21,
+        "values": [
+          -0.29,
+          -0.23,
+          -0.21,
+          -0.27,
+          -0.22
+        ]
+      }
+    },
+    "CB153_CG2val111_distance": {
+      "WT": {
+        "n": 5,
+        "mean": 3.594,
+        "sd": 0.034,
+        "min": 3.54,
+        "max": 3.62,
+        "values": [
+          3.54,
+          3.62,
+          3.61,
+          3.62,
+          3.58
+        ]
+      },
+      "A180G": null
+    },
+    "val111_chi1_deg": {
+      "WT": {
+        "n": 5,
+        "mean": -178.1,
+        "sd": 0.235,
+        "min": -178.4,
+        "max": -177.9,
+        "values": [
+          -178.3,
+          -177.9,
+          -178.4,
+          -178.0,
+          -177.9
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": -178.2,
+        "sd": 0.283,
+        "min": -178.4,
+        "max": -177.7,
+        "values": [
+          -178.3,
+          -178.4,
+          -178.3,
+          -178.3,
+          -177.7
+        ]
+      },
+      "unpaired_delta_mean": -0.1,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.08,
+        "sd": 0.084,
+        "min": 0.0,
+        "max": 0.2,
+        "values": [
+          0.0,
+          0.0,
+          0.1,
+          0.1,
+          0.2
+        ]
+      }
+    },
+    "interface_ERp90_residues_4.5A": {
+      "WT": {
+        "n": 5,
+        "mean": 92.6,
+        "sd": 4.159,
+        "min": 86.0,
+        "max": 97.0,
+        "values": [
+          95.0,
+          92.0,
+          97.0,
+          93.0,
+          86.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 95.6,
+        "sd": 2.302,
+        "min": 92.0,
+        "max": 98.0,
+        "values": [
+          97.0,
+          96.0,
+          98.0,
+          95.0,
+          92.0
+        ]
+      },
+      "unpaired_delta_mean": 3.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 1.2,
+        "sd": 3.114,
+        "min": -2.0,
+        "max": 6.0,
+        "values": [
+          2.0,
+          -1.0,
+          1.0,
+          -2.0,
+          6.0
+        ]
+      }
+    },
+    "interface_ERFAD_residues_4.5A": {
+      "WT": {
+        "n": 5,
+        "mean": 83.4,
+        "sd": 3.912,
+        "min": 77.0,
+        "max": 87.0,
+        "values": [
+          86.0,
+          83.0,
+          87.0,
+          84.0,
+          77.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 84.8,
+        "sd": 1.924,
+        "min": 82.0,
+        "max": 87.0,
+        "values": [
+          85.0,
+          87.0,
+          86.0,
+          84.0,
+          82.0
+        ]
+      },
+      "unpaired_delta_mean": 1.4,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 3.0,
+        "min": -3.0,
+        "max": 5.0,
+        "values": [
+          -1.0,
+          0.0,
+          -1.0,
+          -3.0,
+          5.0
+        ]
+      }
+    },
+    "interface_residue_pairs_4.5A": {
+      "WT": {
+        "n": 5,
+        "mean": 229.6,
+        "sd": 8.678,
+        "min": 215.0,
+        "max": 236.0,
+        "values": [
+          236.0,
+          232.0,
+          236.0,
+          229.0,
+          215.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 234.0,
+        "sd": 4.0,
+        "min": 227.0,
+        "max": 237.0,
+        "values": [
+          236.0,
+          235.0,
+          237.0,
+          235.0,
+          227.0
+        ]
+      },
+      "unpaired_delta_mean": 4.4,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 2.2,
+        "sd": 5.541,
+        "min": -1.0,
+        "max": 12.0,
+        "values": [
+          0.0,
+          -1.0,
+          1.0,
+          -1.0,
+          12.0
+        ]
+      }
+    },
+    "interface_ERp90_residues_5.0A": {
+      "WT": {
+        "n": 5,
+        "mean": 97.8,
+        "sd": 5.805,
+        "min": 88.0,
+        "max": 102.0,
+        "values": [
+          101.0,
+          101.0,
+          102.0,
+          97.0,
+          88.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 103.0,
+        "sd": 2.915,
+        "min": 98.0,
+        "max": 105.0,
+        "values": [
+          103.0,
+          104.0,
+          105.0,
+          105.0,
+          98.0
+        ]
+      },
+      "unpaired_delta_mean": 5.2,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 4.0,
+        "sd": 3.391,
+        "min": 2.0,
+        "max": 10.0,
+        "values": [
+          2.0,
+          2.0,
+          3.0,
+          3.0,
+          10.0
+        ]
+      }
+    },
+    "interface_Trx2_residues_4.5A": {
+      "WT": {
+        "n": 5,
+        "mean": 4.6,
+        "sd": 4.159,
+        "min": 0.0,
+        "max": 10.0,
+        "values": [
+          10.0,
+          7.0,
+          5.0,
+          0.0,
+          1.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 6.6,
+        "sd": 4.278,
+        "min": 0.0,
+        "max": 11.0,
+        "values": [
+          11.0,
+          5.0,
+          8.0,
+          9.0,
+          0.0
+        ]
+      },
+      "unpaired_delta_mean": 2.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 1.4,
+        "sd": 2.074,
+        "min": -1.0,
+        "max": 4.0,
+        "values": [
+          1.0,
+          0.0,
+          3.0,
+          4.0,
+          -1.0
+        ]
+      }
+    },
+    "gate_Ile79_Phe398_min_dist": {
+      "WT": {
+        "n": 5,
+        "mean": 4.282,
+        "sd": 0.174,
+        "min": 4.06,
+        "max": 4.5,
+        "values": [
+          4.06,
+          4.21,
+          4.41,
+          4.23,
+          4.5
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.304,
+        "sd": 0.184,
+        "min": 4.03,
+        "max": 4.51,
+        "values": [
+          4.03,
+          4.43,
+          4.28,
+          4.27,
+          4.51
+        ]
+      },
+      "unpaired_delta_mean": 0.022,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.054,
+        "sd": 0.076,
+        "min": -0.14,
+        "max": 0.02,
+        "values": [
+          -0.03,
+          0.02,
+          -0.13,
+          -0.14,
+          0.01
+        ]
+      }
+    },
+    "gate_CD1_CE1_dist": {
+      "WT": {
+        "n": 5,
+        "mean": 4.282,
+        "sd": 0.174,
+        "min": 4.06,
+        "max": 4.5,
+        "values": [
+          4.06,
+          4.21,
+          4.41,
+          4.23,
+          4.5
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.304,
+        "sd": 0.184,
+        "min": 4.03,
+        "max": 4.51,
+        "values": [
+          4.03,
+          4.43,
+          4.28,
+          4.27,
+          4.51
+        ]
+      },
+      "unpaired_delta_mean": 0.022,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.054,
+        "sd": 0.076,
+        "min": -0.14,
+        "max": 0.02,
+        "values": [
+          -0.03,
+          0.02,
+          -0.13,
+          -0.14,
+          0.01
+        ]
+      }
+    },
+    "FAD_N5_NADPH_C4N_dist": {
+      "WT": {
+        "n": 5,
+        "mean": 4.754,
+        "sd": 0.099,
+        "min": 4.67,
+        "max": 4.91,
+        "values": [
+          4.91,
+          4.79,
+          4.72,
+          4.68,
+          4.67
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 4.768,
+        "sd": 0.116,
+        "min": 4.66,
+        "max": 4.95,
+        "values": [
+          4.95,
+          4.73,
+          4.69,
+          4.81,
+          4.66
+        ]
+      },
+      "unpaired_delta_mean": 0.014,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.02,
+        "sd": 0.047,
+        "min": -0.03,
+        "max": 0.09,
+        "values": [
+          0.04,
+          0.01,
+          -0.03,
+          0.09,
+          -0.01
+        ]
+      }
+    },
+    "FAD_C4A_NADPH_C4N_dist": {
+      "WT": {
+        "n": 5,
+        "mean": 20.412,
+        "sd": 0.09,
+        "min": 20.32,
+        "max": 20.55,
+        "values": [
+          20.45,
+          20.55,
+          20.36,
+          20.32,
+          20.38
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 20.426,
+        "sd": 0.083,
+        "min": 20.35,
+        "max": 20.55,
+        "values": [
+          20.47,
+          20.38,
+          20.35,
+          20.55,
+          20.38
+        ]
+      },
+      "unpaired_delta_mean": 0.014,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.044,
+        "sd": 0.083,
+        "min": -0.01,
+        "max": 0.19,
+        "values": [
+          0.02,
+          0.02,
+          -0.01,
+          0.19,
+          0.0
+        ]
+      }
+    },
+    "res153_min_dist_to_FAD_C4A": {
+      "WT": {
+        "n": 5,
+        "mean": 60.556,
+        "sd": 11.641,
+        "min": 51.66,
+        "max": 75.51,
+        "values": [
+          52.3,
+          52.47,
+          51.66,
+          70.84,
+          75.51
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 59.828,
+        "sd": 13.613,
+        "min": 53.14,
+        "max": 84.13,
+        "values": [
+          53.25,
+          53.14,
+          55.25,
+          53.37,
+          84.13
+        ]
+      },
+      "unpaired_delta_mean": -0.728,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 3.27,
+        "sd": 3.152,
+        "min": 0.95,
+        "max": 8.62,
+        "values": [
+          0.95,
+          1.48,
+          3.59,
+          1.71,
+          8.62
+        ]
+      }
+    },
+    "res153_min_dist_to_ERFAD": {
+      "WT": {
+        "n": 5,
+        "mean": 22.888,
+        "sd": 5.992,
+        "min": 17.96,
+        "max": 29.57,
+        "values": [
+          18.75,
+          18.85,
+          17.96,
+          29.57,
+          29.31
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 21.132,
+        "sd": 6.525,
+        "min": 17.09,
+        "max": 32.65,
+        "values": [
+          19.21,
+          17.31,
+          17.09,
+          19.4,
+          32.65
+        ]
+      },
+      "unpaired_delta_mean": -1.756,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.744,
+        "sd": 1.721,
+        "min": -0.87,
+        "max": 3.34,
+        "values": [
+          0.46,
+          -0.65,
+          -0.87,
+          1.44,
+          3.34
+        ]
+      }
+    },
+    "ERp90_closest_dist_to_FAD_C4A": {
+      "WT": {
+        "n": 5,
+        "mean": 27.802,
+        "sd": 1.342,
+        "min": 25.81,
+        "max": 29.53,
+        "values": [
+          27.63,
+          28.27,
+          27.77,
+          25.81,
+          29.53
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 27.734,
+        "sd": 0.613,
+        "min": 26.69,
+        "max": 28.29,
+        "values": [
+          28.02,
+          27.83,
+          26.69,
+          28.29,
+          27.84
+        ]
+      },
+      "unpaired_delta_mean": -0.068,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": -0.36,
+        "sd": 0.975,
+        "min": -1.69,
+        "max": 0.52,
+        "values": [
+          0.39,
+          0.06,
+          -1.08,
+          0.52,
+          -1.69
+        ]
+      }
+    },
+    "helix_144_156_hbond_proxy": {
+      "WT": {
+        "n": 5,
+        "mean": 9.0,
+        "sd": 0.0,
+        "min": 9.0,
+        "max": 9.0,
+        "values": [
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ]
+      },
+      "A180G": {
+        "n": 5,
+        "mean": 9.0,
+        "sd": 0.0,
+        "min": 9.0,
+        "max": 9.0,
+        "values": [
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ]
+      },
+      "unpaired_delta_mean": 0.0,
+      "paired_delta_bestmatch": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "matched__Trx2_fit_rmsd": {
+      "n": 5,
+      "mean": 0.125,
+      "sd": 0.068,
+      "min": 0.051,
+      "max": 0.215,
+      "values": [
+        0.107,
+        0.051,
+        0.176,
+        0.215,
+        0.078
+      ]
+    },
+    "matched__val111_CA_disp_Trx2": {
+      "n": 5,
+      "mean": 0.144,
+      "sd": 0.016,
+      "min": 0.126,
+      "max": 0.167,
+      "values": [
+        0.143,
+        0.126,
+        0.167,
+        0.148,
+        0.134
+      ]
+    },
+    "matched__val111_backbone_rmsd_Trx2": {
+      "n": 5,
+      "mean": 0.16,
+      "sd": 0.016,
+      "min": 0.137,
+      "max": 0.178,
+      "values": [
+        0.156,
+        0.137,
+        0.178,
+        0.172,
+        0.155
+      ]
+    },
+    "matched__val111_sidechain_rmsd_Trx2": {
+      "n": 5,
+      "mean": 0.158,
+      "sd": 0.013,
+      "min": 0.145,
+      "max": 0.174,
+      "values": [
+        0.174,
+        0.145,
+        0.168,
+        0.154,
+        0.147
+      ]
+    },
+    "matched__val111_sidechain_centroid_disp_Trx2": {
+      "n": 5,
+      "mean": 0.156,
+      "sd": 0.012,
+      "min": 0.144,
+      "max": 0.173,
+      "values": [
+        0.173,
+        0.144,
+        0.165,
+        0.153,
+        0.146
+      ]
+    },
+    "matched__res153_backbone_rmsd_Trx2": {
+      "n": 5,
+      "mean": 0.115,
+      "sd": 0.048,
+      "min": 0.07,
+      "max": 0.195,
+      "values": [
+        0.112,
+        0.11,
+        0.07,
+        0.195,
+        0.088
+      ]
+    },
+    "matched__res153_CA_disp_Trx2": {
+      "n": 5,
+      "mean": 0.141,
+      "sd": 0.037,
+      "min": 0.106,
+      "max": 0.204,
+      "values": [
+        0.132,
+        0.128,
+        0.106,
+        0.204,
+        0.133
+      ]
+    },
+    "matched__ERFAD_CA_rmsd_in_Trx2_frame": {
+      "n": 5,
+      "mean": 13.469,
+      "sd": 10.318,
+      "min": 2.246,
+      "max": 27.476,
+      "values": [
+        2.246,
+        4.338,
+        16.32,
+        16.964,
+        27.476
+      ]
+    },
+    "matched__ERp90_fit_rmsd": {
+      "n": 5,
+      "mean": 8.431,
+      "sd": 7.031,
+      "min": 0.604,
+      "max": 16.023,
+      "values": [
+        1.26,
+        0.604,
+        16.023,
+        12.243,
+        12.023
+      ]
+    },
+    "matched__val111_CA_disp_ERp90": {
+      "n": 5,
+      "mean": 3.389,
+      "sd": 3.115,
+      "min": 0.376,
+      "max": 6.706,
+      "values": [
+        0.376,
+        0.473,
+        6.54,
+        2.848,
+        6.706
+      ]
+    },
+    "matched__val111_backbone_rmsd_ERp90": {
+      "n": 5,
+      "mean": 3.454,
+      "sd": 3.165,
+      "min": 0.446,
+      "max": 6.997,
+      "values": [
+        0.446,
+        0.487,
+        6.503,
+        2.837,
+        6.997
+      ]
+    },
+    "matched__val111_sidechain_rmsd_ERp90": {
+      "n": 5,
+      "mean": 3.166,
+      "sd": 2.99,
+      "min": 0.279,
+      "max": 6.465,
+      "values": [
+        0.279,
+        0.44,
+        6.465,
+        2.529,
+        6.116
+      ]
+    },
+    "matched__val111_sidechain_centroid_disp_ERp90": {
+      "n": 5,
+      "mean": 3.159,
+      "sd": 2.99,
+      "min": 0.275,
+      "max": 6.464,
+      "values": [
+        0.275,
+        0.437,
+        6.464,
+        2.513,
+        6.107
+      ]
+    },
+    "matched__res153_backbone_rmsd_ERp90": {
+      "n": 5,
+      "mean": 3.126,
+      "sd": 2.795,
+      "min": 0.291,
+      "max": 6.871,
+      "values": [
+        0.291,
+        0.405,
+        6.871,
+        3.767,
+        4.294
+      ]
+    },
+    "matched__res153_CA_disp_ERp90": {
+      "n": 5,
+      "mean": 3.116,
+      "sd": 2.797,
+      "min": 0.314,
+      "max": 6.851,
+      "values": [
+        0.314,
+        0.384,
+        6.851,
+        3.56,
+        4.47
+      ]
+    },
+    "matched__ERFAD_CA_rmsd_in_ERp90_frame": {
+      "n": 5,
+      "mean": 9.563,
+      "sd": 6.733,
+      "min": 0.984,
+      "max": 15.923,
+      "values": [
+        0.984,
+        3.829,
+        15.923,
+        12.366,
+        14.714
+      ]
+    },
+    "matched__ERp90_CA_global_rmsd": {
+      "n": 5,
+      "mean": 8.431,
+      "sd": 7.031,
+      "min": 0.604,
+      "max": 16.023,
+      "values": [
+        1.26,
+        0.604,
+        16.023,
+        12.243,
+        12.023
+      ]
+    },
+    "matched__ERFAD_CA_global_rmsd": {
+      "n": 5,
+      "mean": 5.952,
+      "sd": 6.159,
+      "min": 0.413,
+      "max": 13.601,
+      "values": [
+        0.413,
+        3.731,
+        13.601,
+        11.373,
+        0.64
+      ]
+    },
+    "matched__Trx2_CA_local_rmsd": {
+      "n": 5,
+      "mean": 0.125,
+      "sd": 0.068,
+      "min": 0.051,
+      "max": 0.215,
+      "values": [
+        0.107,
+        0.051,
+        0.176,
+        0.215,
+        0.078
+      ]
+    },
+    "matched__H144_156_CA_Trx2frame_rmsd": {
+      "n": 5,
+      "mean": 0.087,
+      "sd": 0.049,
+      "min": 0.058,
+      "max": 0.175,
+      "values": [
+        0.07,
+        0.058,
+        0.073,
+        0.175,
+        0.061
+      ]
+    },
+    "matched__H144_156_CA_self_rmsd": {
+      "n": 5,
+      "mean": 0.043,
+      "sd": 0.01,
+      "min": 0.03,
+      "max": 0.055,
+      "values": [
+        0.03,
+        0.038,
+        0.055,
+        0.05,
+        0.044
+      ]
+    },
+    "matched__delta_val111_min_dist": {
+      "n": 5,
+      "mean": 1.12,
+      "sd": 0.033,
+      "min": 1.08,
+      "max": 1.15,
+      "values": [
+        1.08,
+        1.13,
+        1.15,
+        1.09,
+        1.15
+      ]
+    },
+    "matched__relaxation_delta_vs_CB_deleted_WT": {
+      "n": 5,
+      "mean": -0.244,
+      "sd": 0.034,
+      "min": -0.29,
+      "max": -0.21,
+      "values": [
+        -0.29,
+        -0.23,
+        -0.21,
+        -0.27,
+        -0.22
+      ]
+    },
+    "matched__delta_plddt_res153_CA": {
+      "n": 5,
+      "mean": -0.624,
+      "sd": 0.798,
+      "min": -1.17,
+      "max": 0.66,
+      "values": [
+        -1.13,
+        -1.14,
+        0.66,
+        -0.34,
+        -1.17
+      ]
+    },
+    "matched__delta_iface_ERp90": {
+      "n": 5,
+      "mean": 1.2,
+      "sd": 3.114,
+      "min": -2.0,
+      "max": 6.0,
+      "values": [
+        2.0,
+        -1.0,
+        1.0,
+        -2.0,
+        6.0
+      ]
+    },
+    "matched__delta_iface_ERFAD": {
+      "n": 5,
+      "mean": 0.0,
+      "sd": 3.0,
+      "min": -3.0,
+      "max": 5.0,
+      "values": [
+        -1.0,
+        0.0,
+        -1.0,
+        -3.0,
+        5.0
+      ]
+    },
+    "matched__delta_gate": {
+      "n": 5,
+      "mean": -0.054,
+      "sd": 0.076,
+      "min": -0.14,
+      "max": 0.02,
+      "values": [
+        -0.03,
+        0.02,
+        -0.13,
+        -0.14,
+        0.01
+      ]
+    },
+    "matched__delta_FAD_N5_NADPH_C4N": {
+      "n": 5,
+      "mean": 0.02,
+      "sd": 0.047,
+      "min": -0.03,
+      "max": 0.09,
+      "values": [
+        0.04,
+        0.01,
+        -0.03,
+        0.09,
+        -0.01
+      ]
+    },
+    "matched__delta_res153_FAD_C4A": {
+      "n": 5,
+      "mean": 3.27,
+      "sd": 3.152,
+      "min": 0.95,
+      "max": 8.62,
+      "values": [
+        0.95,
+        1.48,
+        3.59,
+        1.71,
+        8.62
+      ]
+    },
+    "ERFAD_bestmatch_by_ERFAD_CA_rmsd": {
+      "n": 5,
+      "mean": 1.4,
+      "sd": 1.452,
+      "min": 0.308,
+      "max": 3.731,
+      "values": [
+        0.413,
+        3.731,
+        1.909,
+        0.308,
+        0.64
+      ]
+    },
+    "same_index_rmsd": {
+      "ERp90_CA_global": {
+        "n": 5,
+        "mean": 9.598,
+        "sd": 6.498,
+        "min": 1.26,
+        "max": 16.023,
+        "values": [
+          1.26,
+          4.239,
+          16.023,
+          14.444,
+          12.023
+        ]
+      },
+      "ERFAD_CA_global": {
+        "n": 5,
+        "mean": 6.329,
+        "sd": 6.23,
+        "min": 0.413,
+        "max": 13.601,
+        "values": [
+          0.413,
+          12.076,
+          13.601,
+          4.914,
+          0.64
+        ]
+      },
+      "Trx2_CA_local": {
+        "n": 5,
+        "mean": 0.15,
+        "sd": 0.057,
+        "min": 0.078,
+        "max": 0.219,
+        "values": [
+          0.107,
+          0.171,
+          0.176,
+          0.219,
+          0.078
+        ]
+      },
+      "H144_156_CA_Trx2frame": {
+        "n": 5,
+        "mean": 0.099,
+        "sd": 0.049,
+        "min": 0.061,
+        "max": 0.18,
+        "values": [
+          0.07,
+          0.112,
+          0.073,
+          0.18,
+          0.061
+        ]
+      },
+      "H144_156_CA_self": {
+        "n": 5,
+        "mean": 0.053,
+        "sd": 0.017,
+        "min": 0.03,
+        "max": 0.076,
+        "values": [
+          0.03,
+          0.058,
+          0.055,
+          0.076,
+          0.044
+        ]
+      }
+    }
+  }
+}

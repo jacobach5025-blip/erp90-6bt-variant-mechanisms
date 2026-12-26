@@ -1,14 +1,18 @@
 # NOTICE — attribution, source-data terms and licence scope
 
-**Version 1.0.0 · 업데이트: 2026-12-26 15:30 KST**
+**Version 1.2.0 · 업데이트: 2026-12-26 17:30 KST**
+
+> v1.2.0 (2026-12-26 17:30 KST) adds the complete same-seed (1356536054) AF3 trio — WT 5 + ERp90 p.Ala180Gly 5 + p.Asp564Gly 5 + p.Thr186Pro 5 (20 models) — `MANUSCRIPT.md` §3.12 (Tables 13–16, Figure 4), `scripts/analyze_af3_trio.py`, `results/af3_trio_*`, `figures/fig4_af3_trio_fingerprints.png`; official Paper 3 Concept DOI `10.5281/zenodo.25649770` (v1.0.0 Version DOI `10.5281/zenodo.25649771`) replaces the placeholder (AlphaFold Server output, same Terms of Use).
+>
+> v1.1.0 (2026-12-26 16:10 KST) added the same-seed (1356536054) AF3 ERp90 p.Ala180Gly run (models 0–4) compared with the WT models 0–4 — `MANUSCRIPT.md` §3.12, `scripts/analyze_af3_a180g.py`, `results/af3_a180g_*`.
 
 ## 1. Scope
 
 This repository contains a **local, computational preprint package** (Paper 3 in the ERFAD–ERp90 / 6-BT series)
 dissecting the mechanism of four `TXNDC16` (ERp90) 6-bromotryptophan GWAS signals. It was prepared on 2026-12-26 (KST)
 as a local git repository. It has **not** been pushed to GitHub, uploaded through a browser, or deposited to Zenodo at the
-time of writing. `CITATION.cff` contains a DOI placeholder (`10.5281/zenodo.XXXXXXXXX`); no new DOI has been issued for this
-package.
+time of writing. The Paper 3 record carries its official **Concept DOI `10.5281/zenodo.25649770`** (v1.0.0 Version DOI
+`10.5281/zenodo.25649771`) in `CITATION.cff`; no v1.2.0 Version DOI has been issued yet — it will be minted at Release v1.2.0.
 
 ## 2. Licences
 
@@ -57,7 +61,7 @@ This work builds on and extends:
 
 ## 5. Analytical caveats (summary)
 
-- Static AF3 model only: no ΔΔG, no half-life, no abundance; no hydrogens, so H-bonds are distance-based candidates.
+- Static AF3 model only: no ΔΔG, no half-life, no abundance; no hydrogens, so H-bonds are distance-based candidates. The 20-model same-seed trio (§3.12) gives local static fingerprints only (D564G: pLDDT −3.9 at B:537 Cα, turn 534–544 shift; T186P: φ/ψ shift, turn 155–163 shift; A180G: deleted Cβ only).
 - Trx2–ERFAD contact is present in only 4 of 10 models (PAE ~29); low confidence.
 - Conservation and substitution spectra come from the AF3 Deep MSA (9,560 unpaired; 18,277 paired sequences).
 - AlphaMissense/REVEL measure disease pathogenicity, not a quantitative-trait loss-of-function axis.
@@ -67,5 +71,5 @@ This work builds on and extends:
 
 ## 6. Contact / citation
 
-Use `CITATION.cff` and the BibTeX entry in `README.md`. Replace the DOI placeholder only after a Zenodo deposit has actually
-been issued.
+Use `CITATION.cff` and the BibTeX entry in `README.md`. Paper 3 Concept DOI: `10.5281/zenodo.25649770` (v1.0.0 Version DOI
+`10.5281/zenodo.25649771`); the v1.2.0 Version DOI is added only after Release v1.2.0 is actually published.
