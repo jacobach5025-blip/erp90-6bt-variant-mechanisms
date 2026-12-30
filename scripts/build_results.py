@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DB = RES / "db"
 
-UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-26 18:25 KST"
-VERSION = "1.3.0"
+UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-30 21:05 KST"
+VERSION = "1.4.0"
 
 # ------------------------------------------------------------------ load
 SA = json.loads((RES / "structure_analysis.json").read_text())
@@ -793,7 +793,7 @@ if AF3_TRIO is not None:
 if PARADOX is not None:
     PX = PARADOX
     sl = PX["slope"]
-    lines.append("\n## Table 16. v1.3.0 §3.13 paradox stress-test — slope(s), eQTL source, hypothesis tests [자체분석·DB확인]\n")
+    lines.append("\n## Table 16. §3.13 paradox stress-test — slope(s), eQTL source, hypothesis tests (v1.4.0 raw precision) [자체분석·DB확인]\n")
     a1 = sl["rs113569986_INTERVAL_whole_blood"]
     a2 = sl["rs7155490_E486K_INTERVAL_whole_blood"]
     g = sl["GTEx_v10_whole_blood_slope_rs113569986"]
@@ -846,8 +846,11 @@ if PARADOX is not None:
                                for c in ("CLSA", "GCKD_plasma", "GCKD_urine5BT", "Yang_EUR")]
                       + [f"{b['pooled_ratio']} ({b['ci95'][0]}–{b['ci95'][1]})", f"Q={b['Q']}, p={b['p_heterogeneity']}" if b['p_heterogeneity'] is not None else "—"])
     lines.append(md_table(["variant", "CLSA", "GCKD plasma", "GCKD urine 5-BT", "Yang EUR", "pooled (95% CI)", "heterogeneity"], rows18))
-    lines.append("\n→ A180G/rs113569986 = 3.71 (3.04–4.52), replicated (Q=1.4, df 2, p=0.50). Absolute β are 5–10× heterogeneous "
-                 "across cohorts (A180G Q=659, I²=99.4%; T186P Q=0.7, p=0.40).\n")
+    lines.append("\n→ A180G/rs113569986 = 3.72 (3.04–4.54), replicated across CLSA + GCKD plasma + Yang EUR (Q=1.25, df 2, p=0.534; raw precision); "
+                 "within-cohort SE omits the numerator–denominator covariance; T186P 3.74 (2.34–5.96) is CLSA-only — the full A180G·T186P·D564G ranking is not multi-cohort replicated; "
+                 "D564G 1.90 (1.49–2.42); E486K 1.29 (1.04–1.59). Absolute β are 5–10× heterogeneous "
+                 "across cohorts (A180G Q=659, I²=99.4%; T186P Q=0.7, p=0.40). v1.4.0 note: eQTL scale is unidentifiable from these data "
+                 "(INTERVAL −0.6446 vs GTEx v10 whole blood −0.1840, 3.5×, z=9.56 — unresolved data-quality question).\n")
 
     lines.append("\n## Table 19. 1000 Genomes phased LD and A180G–T186P independence [DB확인·자체분석]\n")
     rows19 = []
@@ -873,11 +876,13 @@ if PARADOX is not None:
                        e["charged_SASA_frac"], e["plddt_CA_mean_20models"]])
     lines.append(md_table(["domain", "MSA cons %", "ERFAD iface models /20", "iface res", "ERFAD BSA (Å²)", "WT RMSD (Å)", "SASA/res (Å²)", "hydrophobic frac", "charged frac", "pLDDT"], rows20))
     kb = PX["domain_asymmetry_Trx2_vs_Trx5"]["key_facts"]
-    lines.append("\n→ Trx1–Trx2 20/20 (1,334 ± 13 Å²); Trx2–Trx3 20/20 (1,053 ± 25 Å²); Trx1–Trx3 0/20 → Trx2 is the sole bridge of the Trx1–Trx3 core. "
+    lines.append("\n→ Trx1–Trx2 20/20 (1,334 ± 13 Å²); Trx2–Trx3 20/20 (1,053 ± 25 Å²); Trx1–Trx3 0/20 in these static, single-seed models → Trx2 contacts both Trx1 and Trx3. "
+                 "v1.4.0: ± = within-seed diffusion jitter (single seed 1356536054), not inter-seed SE; intra-block PAE Trx1→Trx3 15.2 / Trx3→Trx1 13.8 Å; "
+                 "PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 Å (low confidence) → the 0/20 absence is model placement uncertainty, not biological proof. "
                  "Trx5: linker2–Trx5 2,789 ± 28 Å², Trx4–Trx5 547 ± 9, Cterm–Trx5 1,239 ± 13, no core contact. "
                  f"Conservation 52.5% vs 35.7%; disulfide C189–C199 vs none; WT RMSD 0.213 vs 0.416 Å; {kb['N_glycosylation']}.\n")
 
-    lines.append("\n## Table 21. v1.3.0 hypothesis re-adjudication H1–H4 [판정·추론]\n")
+    lines.append("\n## Table 21. Hypothesis re-adjudication H1–H4 (v1.4.0) [판정·추론]\n")
     hv = PX["hypothesis_verdicts"]
     lines.append(md_table(["id", "claim", "verdict", "support", "against"],
                           [[k, hv[k]["claim"], hv[k]["verdict"], hv[k]["support"], hv[k]["against"]] for k in ("H1", "H2", "H3", "H4")]))

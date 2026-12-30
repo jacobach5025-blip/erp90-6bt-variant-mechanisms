@@ -32,8 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 
-UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-26 18:25 KST"
-VERSION = "1.3.0"
+UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-30 21:05 KST"
+VERSION = "1.4.0"
 
 DEFAULT_DATA_DIRS = [
     ROOT.parent.parent / "research" / "erfad-6bt" / "paradox-trx2-vs-trx5" / "data",
@@ -259,7 +259,8 @@ domain_asymmetry = {
         "Trx1_Trx2_contact": "20/20 models, 1,334 ± 13 Å²",
         "Trx2_Trx3_contact": "20/20 models, 1,053 ± 25 Å²",
         "Trx1_Trx3_direct_contact": "0/20 models",
-        "Trx2_is_sole_Trx1_Trx3_bridge": True,
+        "Trx2_is_sole_Trx1_Trx3_bridge_in_static_models": True,
+        "seed_note": "20 AF3 models = 4 conditions x 5 diffusion samples of one seed (1356536054); ± = within-seed diffusion jitter, not inter-seed SE",
         "Trx5_terminal": "linker2–Trx5 2,789 ± 28 Å² (largest pair), Trx4–Trx5 547 ± 9, Cterm–Trx5 1,239 ± 13, no contact with Trx1–3 core",
         "Trx2_ERFAD_interface": "15/20 models, 4.85 ± 3.87 residues, ERp90-side BSA 183 ± 165 Å² (WT 5: one 0, one 16.7)",
         "Trx5_ERFAD_interface": "20/20 models, 23.1 ± 0.85 residues, ERp90-side BSA 799 ± 15 Å²",
@@ -275,25 +276,25 @@ domain_asymmetry = {
 hypothesis_verdicts = {
     "H1": {"claim": "Trx2 dominant-negative / co-ERAD degradation of ERFAD",
            "verdict": "possible but no longer necessary — evidence most weakened",
-           "support": "only under the INTERVAL whole-blood scale (A180G 2.4–2.5×, z=-7.8/-2.8); Trx2 is the Trx1–Trx3 core bridge; ERFAD face (Trx4/Trx5/Cterm) intact; LoF-tolerant gene",
+           "support": "only under the INTERVAL whole-blood scale (A180G 2.4–2.5×, z=-7.8/-2.8); static-model Trx2 domain asymmetry (Trx1–Trx3 0/20; single seed, within-seed jitter); ERFAD face (Trx4/Trx5/Cterm) intact; LoF-tolerant gene",
            "against": "excess disappears under GTEx whole blood (z=+1.25), tissue d50 (all |z|≤1.21) and random-effects slope (z=-0.96, p=0.34); A180G no AF3 motion; Trx2–ERFAD contact weak (BSA 183 Å²); no direct co-IP/ERAD evidence"},
     "H2": {"claim": "tissue/eQTL scale illusion — whole-blood INTERVAL anchor overstates expression loss",
-           "verdict": "leading explanation — the 'paradox' is a choice of scale",
+           "verdict": "NOT established — the eQTL scale is unidentifiable from these data (INTERVAL vs GTEx v10 whole blood 3.5-fold, unresolved data-quality question)",
            "support": "GTEx v10 whole-blood eQTL 3.5× smaller (z=9.56) → slope 1.32 → prediction −1.32 > observed; d50 1.2–2.8 SD in solid tissues; obs/pred 0.56–1.26, all non-significant; slope heterogeneity I²=97%; absolute β heterogeneous across cohorts (I² 99%)",
-           "against": "which tissue makes 6-BT unknown; liver/kidney eQTLs nominal only; cause of INTERVAL vs GTEx 3.5× discrepancy unexplained; d50 is an empirical-TPM approximation"},
+           "against": "INTERVAL (−0.6446 ± 0.0269) vs GTEx v10 whole blood (−0.1840 ± 0.0400) differ 3.5-fold (z=9.56) — unresolved data-quality question; whichever scale is wrong decides the paradox; which tissue makes 6-BT unknown; liver/kidney eQTLs nominal only; d50 is an empirical-TPM approximation"},
     "H3": {"claim": "D564G partial loss of function (hypomorph)",
            "verdict": "partially supported (consistent with data) — direct activity needed",
-           "support": "D564G β = 46% of A180G; ratio 1.90 vs 3.71 across cohorts; only large local AF3 structural fingerprint (pLDDT −3.92, 1.39 Å)",
+           "support": "D564G β = 46% of A180G; ratio 1.90 vs 3.72 across cohorts; only large local AF3 structural fingerprint (pLDDT −3.92, 1.39 Å)",
            "against": "no residual-activity measurement; A180G/T186P θ/d50 0.56–1.27 indistinguishable from complete loss"},
     "H4": {"claim": "Trx2-specific chaperone/substrate binding or ER-escape defect (T186P surface + A180G buried)",
            "verdict": "unsupported (untestable)",
-           "support": "T186 is a partly exposed turn, A180 buried; Trx2 hydrophobic surface patch (0.335); T186P φ/ψ fingerprint; Trx2 is the core bridge",
+           "support": "T186 is a partly exposed turn, A180 buried; Trx2 hydrophobic surface patch (0.335); T186P φ/ψ fingerprint; Trx2 domain asymmetry (static model)",
            "against": "no known pocket/substrate/chaperone (NPB-29 docking failed ipTM 0.16); T186P conservation 17.4%, AlphaMissense 0.118; no N-glycosylation sequon; DKEL-independent"},
 }
 
 summary = {
     "_meta": {
-        "title": "Paper 3 v1.3.0 §3.13 — '3.7× paradox' stress-test and Trx2 bridge: machine-readable key values",
+        "title": "Paper 3 v1.4.0 §3.13 — '3.7× paradox' stress-test and Trx2 bridge: machine-readable key values",
         "author": "Gilboda (@gilboda1), Ph.D.",
         "version": VERSION,
         "updated": UPDATE_TS,
@@ -308,7 +309,7 @@ summary = {
                  "20 same-seed (1356536054) AF3 models; WT 5-model SASA BSA; Deep MSA n=9,560"],
         "grades": {"DB확인": "public DB/API raw response", "자체분석": "direct calculation",
                    "추론": "interpretation", "미확인": "not verified"},
-        "one_line_conclusion": "The 3.7× excess exists only under the INTERVAL whole-blood eQTL anchor and the whole-blood SD unit; what survives is the replicated within-cohort relative ratio (3.71, 95% CI 3.04–4.52), the complete A180G–T186P independence (r²=0.00010; 0/5,180 co-occurring haplotypes; conditional z=−5.12), and Trx2 as the sole Trx1–Trx3 core bridge.",
+        "one_line_conclusion": "The 3.7× excess exists only under the INTERVAL whole-blood eQTL anchor and the whole-blood SD unit, and the eQTL scale itself is unidentifiable from these data (INTERVAL −0.6446 vs GTEx v10 whole blood −0.1840, 3.5×, z=9.56); what survives is scale-invariant — the within-cohort relative ratio (3.72, 95% CI 3.04–4.54; Q=1.25, df 2, p=0.534; raw precision; T186P 3.74 is CLSA-only), the complete A180G–T186P independence (r²=0.00010; 0/5,180 co-occurring haplotypes; conditional z=−5.12), and a static-model domain asymmetry (Trx1–Trx3 0/20 models; Trx2 contacts both; single seed 1356536054, ± = within-seed diffusion jitter).",
     },
     "slope": slope_block,
     "prediction_tests": implications,
@@ -321,19 +322,19 @@ summary = {
     "domain_asymmetry_Trx2_vs_Trx5": domain_asymmetry,
     "hypothesis_verdicts": hypothesis_verdicts,
     "what_survives": [
-        "within-cohort relative ratio A180G/rs113569986 = 3.71 (95% CI 3.04–4.52; Q=1.4, df 2, p=0.50) replicated in CLSA, GCKD plasma and Yang EUR (GCKD urine 5.05 ± 3.96)",
+        "within-cohort relative ratio A180G/rs113569986 = 3.72 (95% CI 3.04–4.54; Q=1.25, df 2, p=0.534) replicated in CLSA, GCKD plasma and Yang EUR (raw precision; GCKD urine 5.01 ± 3.94, not pooled); T186P 3.74 is CLSA-only — full ranking not multi-cohort replicated; within-cohort SE omits the numerator–denominator covariance",
         "A180G vs T186P fully independent: EUR r²=0.00010; 0 co-occurring haplotypes of 5,180; conditional z=−5.12 (p≈3×10⁻⁷), conditional β unchanged −0.907",
-        "Trx2 is the only bridge of the Trx1–Trx3 core (Trx1–Trx2 1,334 ± 13 Å², Trx2–Trx3 1,053 ± 25 Å², Trx1–Trx3 0/20 models); conservation 52.5% vs Trx5 35.7%; WT within-run RMSD 0.213 vs 0.416 Å; disulfide C189–C199 (vs none in Trx5)",
+        "Static-model domain asymmetry: Trx2 contacts Trx1 and Trx3 (Trx1–Trx2 1,334 ± 13 Å², Trx2–Trx3 1,053 ± 25 Å², Trx1–Trx3 0/20 models; single seed 1356536054, ± = within-seed diffusion jitter); intra-block PAE Trx1→Trx3 15.2 / Trx3→Trx1 13.8 Å; PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 Å (low confidence) → model placement uncertainty, not biological proof; conservation 52.5% vs Trx5 35.7%; WT within-run RMSD 0.213 vs 0.416 Å; disulfide C189–C199 (vs none in Trx5)",
         "rs113569986 is negative in all 45 GTEx v10 significant tissues (no sign flip); E486K is the GTEx whole-blood eQTL haplotype (rs117748435, D′=1)",
     ],
     "limitations": [
-        "INTERVAL whole-blood eQTL (−0.645) vs GTEx v10 whole blood (−0.184), same variant and pipeline, differ z=9.6 — cause not identified [미확인]",
+        "eQTL scale is unidentifiable from these data: INTERVAL whole-blood eQTL (−0.6446) vs GTEx v10 whole blood (−0.1840), same variant, differ 3.5-fold, z=9.56 — cause not identified [미확인]; no absolute-scale prediction test can adjudicate H1 vs H2",
         "which tissue makes 6-BT is not established",
         "d50 is an empirical inverse-normal approximation on GTEx v10 TPM (not identical to covariate-adjusted eQTL residual SD); covariate adjustment would make d50 larger, so the null conclusion is conservative [추론]",
         "FOXRED2 (ERFAD) expression data returned 0 rows from the GTEx v10 API → co-expression not analysed [미확인]",
         "ultra-rare T186P LD power limited (5 haplotypes in 1000G; binomial 95% upper bound ≈52%) — independence rests on conditional GWAS (z=−5.12)",
-        "E486K is a coding variant, so its slope (0.959) is not a pure eQTL slope; absolute β values are 5–10× heterogeneous across cohorts (trait scaling)",
-        "AF3 models are static (no ΔΔG); 20 models keep global fold, interface, gate, FAD–NADPH geometry; local fingerprints only",
+        "E486K is a coding variant, so its slope (0.9599 ± 0.0907) is not a pure eQTL slope; absolute β values are 5–10× heterogeneous across cohorts (trait scaling)",
+        "AF3 models are static (no ΔΔG); 20 models = 4 conditions × 5 diffusion samples of a single seed (1356536054) — every ± is within-seed diffusion jitter, not an inter-seed SE; global fold, interface, gate, FAD–NADPH geometry unchanged; local fingerprints only",
         "EAS validation impossible (D564G/T186P ~0% in gnomAD EAS)",
     ],
 }

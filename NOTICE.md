@@ -1,6 +1,8 @@
 # NOTICE — attribution, source-data terms and licence scope
 
-**Version 1.3.0 · 업데이트: 2026-12-26 19:10 KST**
+**Version 1.4.0 · 업데이트: 2026-12-30 21:05 KST**
+
+> **v1.4.0 (업데이트: 2026-12-30 21:05 KST) — errata / reframing (light).** eQTL scale unidentifiable (H2 not established); scale-invariant within-cohort ratio 3.72 (95 % CI 3.04–4.54; Q = 1.25, p = 0.534; raw precision; T186P 3.74 CLSA-only); single seed 1356536054 (± = within-seed diffusion jitter, not inter-seed SE); Trx1–Trx3 0/20 softened (PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 Å, low confidence); §3.13 regenerated from raw-precision inputs. No change to DOIs (v1.3.0 Version DOI 10.5281/zenodo.25652888; Concept DOI 10.5281/zenodo.25649770).
 
 > **Metadata update (2026-12-26 19:10 KST):** the assigned **v1.3.0 Version DOI is `10.5281/zenodo.25652888`** (Concept DOI `10.5281/zenodo.25649770`); author ORCID `0009-0007-7658-6561` added to `CITATION.cff`/`README.md`/`MANUSCRIPT.md`. No scientific content changed.
 

@@ -30,6 +30,58 @@ YANG = {
 METSIM = {
  'A180G': (-1.0, 0.049), 'D564G': (-0.48, 0.043), 'T186P': (-1.1, 0.14), 'E486K': (-0.23, 0.023), 'eQTL': None,
 }
+# ---------------- v1.4 (2026-12-30): raw-precision override from Paper 2's regional GWAS extracts ----------------
+# The v1.3.0 inputs above were hand-rounded (e.g. CLSA A180G -0.90152 / SE 0.0451165; eQTL -0.242728 / 0.0302926).
+# When Paper 2's unrounded GWAS Catalog harmonised extracts are present in the sibling repository
+# (../ero1a-txndc16-6bt-finemapping/data/extracts/*.tsv.gz), the same betas/SEs/EAFs are re-read from them.
+from pathlib import Path as _Path
+import gzip as _gzip
+
+_RAW_DIR = _Path(__file__).resolve().parents[3] / 'ero1a-txndc16-6bt-finemapping' / 'data' / 'extracts'
+
+
+def _load_raw_positions(gzname):
+    p = _RAW_DIR / gzname
+    if not p.exists():
+        return None
+    out = {}
+    with _gzip.open(p, 'rt') as fh:
+        for line in fh:
+            c = line.rstrip('\n').split('\t')
+            if len(c) < 9:
+                continue
+            try:
+                pos = int(c[1]); beta = float(c[4]); se = float(c[5]); eaf = float(c[6])
+            except ValueError:
+                continue
+            out[pos] = (beta, se, eaf)
+    return out
+
+
+_RAW_SPECS = {
+    'CLSA': ('loc_GCST90200201.tsv.gz', {'A180G': 52514946, 'D564G': 52457102, 'T186P': 52514929, 'E486K': 52470537, 'eQTL': 52595817}),
+    'GCKD': ('loc_GCST90264725.tsv.gz', {'A180G': 52514946, 'D564G': 52457102, 'E486K': 52470537, 'eQTL': 52595817}),
+    'GCKD_urine5BT': ('loc52_GCST90264678.tsv.gz', {'A180G': 52514946, 'D564G': 52457102, 'E486K': 52470537, 'eQTL': 52595817}),
+    'YANG': ('loc_GCST90616200.tsv.gz', {'A180G': 52514946, 'D564G': 52457102, 'E486K': 52470537, 'eQTL': 52595817}),
+}
+_RAW_PRECISION_USED = []
+for _cname, (_gz, _posmap) in _RAW_SPECS.items():
+    _d = _load_raw_positions(_gz)
+    if _d is None:
+        print(f'[raw-precision] {_gz} not found — keeping hard-coded (rounded) {_cname} values')
+        continue
+    _tgt = globals()[_cname]
+    for _v, _p in _posmap.items():
+        if _p not in _d or _v not in _tgt:
+            continue
+        _b, _se, _eaf = _d[_p]
+        if isinstance(_tgt[_v], dict):
+            _tgt[_v]['beta'] = _b; _tgt[_v]['se'] = _se; _tgt[_v]['eaf'] = _eaf
+        else:
+            _tgt[_v] = (_b, _se)
+    _RAW_PRECISION_USED.append(_cname)
+print('[raw-precision] overridden from unrounded extracts:', _RAW_PRECISION_USED)
+
 # INTERVAL whole blood eQTL (eQTL Catalogue r8 QTD001000, n=4,729)
 INT = {'eQTL': dict(beta=-0.644585, se=0.0269012), 'E486K': dict(beta=-0.309618, se=0.0196525),
        'A180G': dict(beta=0.0777251, se=0.0459305), 'D564G': dict(beta=-0.0972756, se=0.0427238)}
@@ -89,6 +141,8 @@ TISSUE_MAP = {
  'Skin_Sun_Exposed_Lower_leg':({'skin_sun_exposed':'QTD000316'}, 'skin_sun_exposed'),
 }
 res={'slope':{}, 'tissue_models':{}, 'cohort_consistency':{}, 'ld_conditional':{}}
+res['raw_precision_overridden_cohorts'] = list(_RAW_PRECISION_USED)
+res['raw_precision_note'] = ('v1.4: CLSA/GCKD/GCKD_urine5BT/YANG betas and SEs re-read from Paper 2 unrounded GWAS Catalog harmonised extracts; "raw" res',)
 
 # ---------------- slope: 6-BT per expression SD ----------------
 b6 = CLSA['eQTL']['beta']; se6 = CLSA['eQTL']['se']

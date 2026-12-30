@@ -1,4 +1,4 @@
-# 업데이트: 2026-12-26 19:10 KST
+# 업데이트: 2026-12-30 21:05 KST — v1.4.0 errata/reframing: eQTL scale unidentifiable (H2 not established); within-cohort ratio 3.72 (3.04-4.54; Q=1.25, p=0.534; raw precision; T186P 3.74 CLSA-only); single seed 1356536054 (± = within-seed diffusion jitter); Trx1-Trx3 0/20 softened (PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 A low confidence). DOIs unchanged.
 cff-version: 1.2.0
 message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771; v1.3.0 Version DOI 10.5281/zenodo.25652888) and the two prior papers it builds on."
 type: software
@@ -47,12 +47,22 @@ abstract: >-
   rs113569986 is negative in all 45 significant GTEx v10 tissues; E486K is the GTEx whole-blood eQTL haplotype (rs117748435, D' = 1).
   Hypothesis re-adjudication H1-H4: H2 (tissue/eQTL scale illusion) leading; H1 (dominant-negative/co-ERAD) possible but its
   necessity much weakened; H3 (D564G partial loss) partially supported; H4 unsupported.
+  v1.4.0 (errata/reframing, 2026-12-30): the eQTL scale is unidentifiable from these data (INTERVAL -0.6446 +/- 0.0269 vs
+  GTEx v10 whole blood -0.1840 +/- 0.0400, 3.5x, z = 9.56, unresolved data-quality question) -> H2 is NOT established; no
+  absolute-scale prediction test adjudicates H1 vs H2. Primary surviving (scale-invariant) finding: within-cohort ratio
+  A180G/rs113569986 = 3.72 (95 % CI 3.04-4.54; Q = 1.25, df 2, p = 0.534; raw-precision IVW of CLSA + GCKD plasma + Yang EUR;
+  CLSA 3.71, GCKD 4.28, Yang 2.99; within-cohort SE omits the numerator-denominator covariance); T186P 3.74 (2.34-5.96) is
+  CLSA-only; D564G 1.90 (1.49-2.42); E486K 1.29 (1.04-1.59). All 20 AF3 models = 4 conditions x 5 diffusion samples of a single
+  seed (1356536054): every +/- is within-seed diffusion jitter, not an inter-seed SE. Trx1-Trx3 direct contact 0/20 is a
+  static-model observation (intra-block PAE Trx1->Trx3 15.2, Trx3->Trx1 13.8 A; PAE-to-ERFAD Trx1 29.5, Trx2 28.8 A, low
+  confidence -> model placement uncertainty, not biological proof). Raw-precision updates: E486K slope 0.9599 (0.0907);
+  dslope z = 5.64, p = 1.7e-8; IVW Q = 31.85; RE slope 0.663 +/- 0.292; cohort Q 659.3/157.9/244.8/53.1.
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.3.0"
-date-released: 2026-12-26
+version: "1.4.0"
+date-released: 2026-12-30
 license: CC-BY-4.0
 keywords:
   - 6-bromotryptophan

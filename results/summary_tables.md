@@ -1,6 +1,6 @@
 # Curated result tables — ERp90 (TXNDC16) 6-BT variant mechanisms (Paper 3)
 
-Gilboda (@gilboda1), Ph.D. · v1.3.0 · 업데이트: 2026-12-26 18:25 KST
+Gilboda (@gilboda1), Ph.D. · v1.4.0 · 업데이트: 2026-12-30 21:05 KST
 
 All values are rebuilt from the shipped JSON files by `scripts/build_results.py`. Grades: [DB확인] public DB/API · [자체분석] direct calculation · [추론] interpretation · [미확인] not verified.
 
@@ -295,15 +295,15 @@ Backbone torsions are standard IUPAC signed dihedrals: φ = C(i−1)–N(i)–CA
 → All 20 models (WT 5 + A180G 5 + D564G 5 + T186P 5) have has_clash = 0.0, complex ipTM 0.76–0.78, ERFAD–ERp90 ipTM 0.78–0.80 and FAD(N5)–NADPH(C4N) 4.66–4.95 Å: the holo complex fold and catalytic geometry are unchanged by all three substitutions. Honest limitation (repeated): AF3 gives static geometry and confidence only — ΔΔG, stability and ERAD (M1) are not measured.
 
 
-## Table 16. v1.3.0 §3.13 paradox stress-test — slope(s), eQTL source, hypothesis tests [자체분석·DB확인]
+## Table 16. §3.13 paradox stress-test — slope(s), eQTL source, hypothesis tests (v1.4.0 raw precision) [자체분석·DB확인]
 
 | eQTL variant (source) | eQTL β (SE) | 6-BT β CLSA (SE) | slope (SE) | 95% CI |
 |---|---|---|---|---|
 | rs113569986 A (INTERVAL whole blood) | -0.644585 (0.0269012) | -0.242728 (0.0302926) | 0.3766 (0.0496) | 0.2794–0.4737 (bootstrap 0.2812–0.4763) |
-| rs7155490 T / E486K (INTERVAL whole blood) | -0.309618 (0.0196525) | -0.297 (0.021) | 0.9592 (0.0911) | 0.7806–1.1379 |
+| rs7155490 T / E486K (INTERVAL whole blood) | -0.309618 (0.0196525) | -0.297 (0.021) | 0.9599 (0.0907) | 0.7821–1.1377 |
 | rs113569986 A (GTEx v10 whole blood) | -0.184025 (0.0399751) | -0.242728 (0.0302926) | 1.319 (0.3304) | — |
 
-Between the two INTERVAL eQTL variants: slope diff 0.5827, z=5.616, p=1.95e-08; fixed-effect IVW 0.5095 (0.0435), Q=31.54, I²=96.8%, DerSimonian–Laird random-effects 0.6629 ± 0.2913 (τ=0.4054). Same variant rs113569986: INTERVAL −0.6446 vs GTEx v10 whole blood −0.1840 → 3.5× smaller, z=-9.56, p=1.20e-21.
+Between the two INTERVAL eQTL variants: slope diff 0.5833, z=5.643, p=1.67e-08; fixed-effect IVW 0.5106 (0.0435), Q=31.85, I²=96.9%, DerSimonian–Laird random-effects 0.6633 ± 0.2916 (τ=0.4059). Same variant rs113569986: INTERVAL −0.6446 vs GTEx v10 whole blood −0.1840 → 3.5× smaller, z=-9.56, p=1.20e-21.
 
 | test (A180G observed −0.9015) | prediction (SE) | obs/pred | z | p | verdict |
 |---|---|---|---|---|---|
@@ -336,12 +336,12 @@ Between the two INTERVAL eQTL variants: slope diff 0.5827, z=5.616, p=1.95e-08; 
 
 | variant | CLSA | GCKD plasma | GCKD urine 5-BT | Yang EUR | pooled (95% CI) | heterogeneity |
 |---|---|---|---|---|---|---|
-| A180G | 3.71 ± 0.5 | 4.29 ± 0.85 | 5.05 ± 3.96 | 2.97 ± 0.72 | 3.71 (3.04–4.52) | Q=1.4, p=0.5045309804397036 |
+| A180G | 3.71 ± 0.5 | 4.28 ± 0.86 | 5.01 ± 3.94 | 2.99 ± 0.75 | 3.72 (3.04–4.54) | Q=1.3, p=0.5343459655476483 |
 | T186P | 3.74 ± 0.89 | — | — | — | 3.74 (2.34–5.96) | — |
-| D564G | 1.72 ± 0.28 | 2.47 ± 0.55 | 3.64 ± 2.96 | 1.61 ± 0.52 | 1.9 (1.49–2.42) | Q=2.0, p=0.3643014531990012 |
-| E486K | 1.22 ± 0.18 | 1.51 ± 0.31 | 1.66 ± 1.34 | 1.18 ± 0.29 | 1.29 (1.04–1.59) | Q=0.9, p=0.6485655281013707 |
+| D564G | 1.72 ± 0.28 | 2.47 ± 0.56 | 3.61 ± 2.94 | 1.61 ± 0.54 | 1.9 (1.49–2.42) | Q=2.0, p=0.37697359655701035 |
+| E486K | 1.22 ± 0.18 | 1.51 ± 0.31 | 1.66 ± 1.34 | 1.18 ± 0.31 | 1.29 (1.04–1.59) | Q=0.8, p=0.6671139829317738 |
 
-→ A180G/rs113569986 = 3.71 (3.04–4.52), replicated (Q=1.4, df 2, p=0.50). Absolute β are 5–10× heterogeneous across cohorts (A180G Q=659, I²=99.4%; T186P Q=0.7, p=0.40).
+→ A180G/rs113569986 = 3.72 (3.04–4.54), replicated across CLSA + GCKD plasma + Yang EUR (Q=1.25, df 2, p=0.534; raw precision); within-cohort SE omits the numerator–denominator covariance; T186P 3.74 (2.34–5.96) is CLSA-only — the full A180G·T186P·D564G ranking is not multi-cohort replicated; D564G 1.90 (1.49–2.42); E486K 1.29 (1.04–1.59). Absolute β are 5–10× heterogeneous across cohorts (A180G Q=659, I²=99.4%; T186P Q=0.7, p=0.40). v1.4.0 note: eQTL scale is unidentifiable from these data (INTERVAL −0.6446 vs GTEx v10 whole blood −0.1840, 3.5×, z=9.56 — unresolved data-quality question).
 
 
 ## Table 19. 1000 Genomes phased LD and A180G–T186P independence [DB확인·자체분석]
@@ -373,16 +373,16 @@ Between the two INTERVAL eQTL variants: slope diff 0.5827, z=5.616, p=1.95e-08; 
 | Trx5 | 35.7 | 20 | 23.1 ± 0.85 | 799.2 ± 15.3 | 0.416 | 53.0 | 0.283 | 0.352 | 87.6 |
 | Cterm | 52.2 | 20 | 24.3 ± 4.82 | 1313.8 ± 172.3 | 18.786 | 126.0 | 0.274 | 0.446 | 52.3 |
 
-→ Trx1–Trx2 20/20 (1,334 ± 13 Å²); Trx2–Trx3 20/20 (1,053 ± 25 Å²); Trx1–Trx3 0/20 → Trx2 is the sole bridge of the Trx1–Trx3 core. Trx5: linker2–Trx5 2,789 ± 28 Å², Trx4–Trx5 547 ± 9, Cterm–Trx5 1,239 ± 13, no core contact. Conservation 52.5% vs 35.7%; disulfide C189–C199 vs none; WT RMSD 0.213 vs 0.416 Å; sequons only at N375, N433 (Trx4), N475 (linker2), N774 (Cterm); none in Trx2/Trx5; 0 sequons within 3 residues of variants 153/159/537.
+→ Trx1–Trx2 20/20 (1,334 ± 13 Å²); Trx2–Trx3 20/20 (1,053 ± 25 Å²); Trx1–Trx3 0/20 in these static, single-seed models → Trx2 contacts both Trx1 and Trx3. v1.4.0: ± = within-seed diffusion jitter (single seed 1356536054), not inter-seed SE; intra-block PAE Trx1→Trx3 15.2 / Trx3→Trx1 13.8 Å; PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 Å (low confidence) → the 0/20 absence is model placement uncertainty, not biological proof. Trx5: linker2–Trx5 2,789 ± 28 Å², Trx4–Trx5 547 ± 9, Cterm–Trx5 1,239 ± 13, no core contact. Conservation 52.5% vs 35.7%; disulfide C189–C199 vs none; WT RMSD 0.213 vs 0.416 Å; sequons only at N375, N433 (Trx4), N475 (linker2), N774 (Cterm); none in Trx2/Trx5; 0 sequons within 3 residues of variants 153/159/537.
 
 
-## Table 21. v1.3.0 hypothesis re-adjudication H1–H4 [판정·추론]
+## Table 21. Hypothesis re-adjudication H1–H4 (v1.4.0) [판정·추론]
 
 | id | claim | verdict | support | against |
 |---|---|---|---|---|
-| H1 | Trx2 dominant-negative / co-ERAD degradation of ERFAD | possible but no longer necessary — evidence most weakened | only under the INTERVAL whole-blood scale (A180G 2.4–2.5×, z=-7.8/-2.8); Trx2 is the Trx1–Trx3 core bridge; ERFAD face (Trx4/Trx5/Cterm) intact; LoF-tolerant gene | excess disappears under GTEx whole blood (z=+1.25), tissue d50 (all |z|≤1.21) and random-effects slope (z=-0.96, p=0.34); A180G no AF3 motion; Trx2–ERFAD contact weak (BSA 183 Å²); no direct co-IP/ERAD evidence |
-| H2 | tissue/eQTL scale illusion — whole-blood INTERVAL anchor overstates expression loss | leading explanation — the 'paradox' is a choice of scale | GTEx v10 whole-blood eQTL 3.5× smaller (z=9.56) → slope 1.32 → prediction −1.32 > observed; d50 1.2–2.8 SD in solid tissues; obs/pred 0.56–1.26, all non-significant; slope heterogeneity I²=97%; absolute β heterogeneous across cohorts (I² 99%) | which tissue makes 6-BT unknown; liver/kidney eQTLs nominal only; cause of INTERVAL vs GTEx 3.5× discrepancy unexplained; d50 is an empirical-TPM approximation |
-| H3 | D564G partial loss of function (hypomorph) | partially supported (consistent with data) — direct activity needed | D564G β = 46% of A180G; ratio 1.90 vs 3.71 across cohorts; only large local AF3 structural fingerprint (pLDDT −3.92, 1.39 Å) | no residual-activity measurement; A180G/T186P θ/d50 0.56–1.27 indistinguishable from complete loss |
-| H4 | Trx2-specific chaperone/substrate binding or ER-escape defect (T186P surface + A180G buried) | unsupported (untestable) | T186 is a partly exposed turn, A180 buried; Trx2 hydrophobic surface patch (0.335); T186P φ/ψ fingerprint; Trx2 is the core bridge | no known pocket/substrate/chaperone (NPB-29 docking failed ipTM 0.16); T186P conservation 17.4%, AlphaMissense 0.118; no N-glycosylation sequon; DKEL-independent |
+| H1 | Trx2 dominant-negative / co-ERAD degradation of ERFAD | possible but no longer necessary — evidence most weakened | only under the INTERVAL whole-blood scale (A180G 2.4–2.5×, z=-7.8/-2.8); static-model Trx2 domain asymmetry (Trx1–Trx3 0/20; single seed, within-seed jitter); ERFAD face (Trx4/Trx5/Cterm) intact; LoF-tolerant gene | excess disappears under GTEx whole blood (z=+1.25), tissue d50 (all |z|≤1.21) and random-effects slope (z=-0.96, p=0.34); A180G no AF3 motion; Trx2–ERFAD contact weak (BSA 183 Å²); no direct co-IP/ERAD evidence |
+| H2 | tissue/eQTL scale illusion — whole-blood INTERVAL anchor overstates expression loss | NOT established — the eQTL scale is unidentifiable from these data (INTERVAL vs GTEx v10 whole blood 3.5-fold, unresolved data-quality question) | GTEx v10 whole-blood eQTL 3.5× smaller (z=9.56) → slope 1.32 → prediction −1.32 > observed; d50 1.2–2.8 SD in solid tissues; obs/pred 0.56–1.26, all non-significant; slope heterogeneity I²=97%; absolute β heterogeneous across cohorts (I² 99%) | INTERVAL (−0.6446 ± 0.0269) vs GTEx v10 whole blood (−0.1840 ± 0.0400) differ 3.5-fold (z=9.56) — unresolved data-quality question; whichever scale is wrong decides the paradox; which tissue makes 6-BT unknown; liver/kidney eQTLs nominal only; d50 is an empirical-TPM approximation |
+| H3 | D564G partial loss of function (hypomorph) | partially supported (consistent with data) — direct activity needed | D564G β = 46% of A180G; ratio 1.90 vs 3.72 across cohorts; only large local AF3 structural fingerprint (pLDDT −3.92, 1.39 Å) | no residual-activity measurement; A180G/T186P θ/d50 0.56–1.27 indistinguishable from complete loss |
+| H4 | Trx2-specific chaperone/substrate binding or ER-escape defect (T186P surface + A180G buried) | unsupported (untestable) | T186 is a partly exposed turn, A180 buried; Trx2 hydrophobic surface patch (0.335); T186P φ/ψ fingerprint; Trx2 domain asymmetry (static model) | no known pocket/substrate/chaperone (NPB-29 docking failed ipTM 0.16); T186P conservation 17.4%, AlphaMissense 0.118; no N-glycosylation sequon; DKEL-independent |
 
-*업데이트: 2026-12-26 18:25 KST*
+*업데이트: 2026-12-30 21:05 KST*
