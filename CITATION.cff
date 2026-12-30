@@ -1,4 +1,4 @@
-# 업데이트: 2026-12-30 21:05 KST — v1.4.0 errata/reframing: eQTL scale unidentifiable (H2 not established); within-cohort ratio 3.72 (3.04-4.54; Q=1.25, p=0.534; raw precision; T186P 3.74 CLSA-only); single seed 1356536054 (± = within-seed diffusion jitter); Trx1-Trx3 0/20 softened (PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 A low confidence). DOIs unchanged.
+# 업데이트: 2026-12-30 22:35 KST — v1.4.0 errata/reframing: eQTL scale unidentifiable (H2 not established); within-cohort ratio 3.72 (3.04-4.54; Q=1.25, p=0.534; raw precision; T186P 3.74 CLSA-only); single seed 1356536054 (± = within-seed diffusion jitter); Trx1-Trx3 0/20 softened (PAE-to-ERFAD Trx1 29.5 / Trx2 28.8 A low confidence). DOIs unchanged.
 cff-version: 1.2.0
 message: "If you use this manuscript, dataset or code, please cite this record (Concept DOI 10.5281/zenodo.25649770; v1.2.0 Version DOI 10.5281/zenodo.25650617; v1.0.0 Version DOI 10.5281/zenodo.25649771; v1.3.0 Version DOI 10.5281/zenodo.25652888) and the two prior papers it builds on."
 type: software

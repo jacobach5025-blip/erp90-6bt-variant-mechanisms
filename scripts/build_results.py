@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DB = RES / "db"
 
-UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-30 21:05 KST"
+UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-30 22:35 KST"
 VERSION = "1.4.0"
 
 # ------------------------------------------------------------------ load
@@ -443,7 +443,7 @@ lines.append(md_table(
      ["E486 (mature 459, ref)", "Glu", 34.1, 15.9, "Glu 34.1 · Asp 28.4 · Ala 6.8 · Gln 5.5 · Lys 4.7"]]))
 lines.append("\nPaired MSA (n = 18,277) sensitivity: A180 97.8%, T186 25.9%, D564 56.9%.")
 
-lines.append("\n## Table 5. Predictors (Ensembl VEP REST, ENST00000281741) and gnomAD v4 frequencies [DB확인]\n")
+lines.append("\n## Table 5. Predictors (Ensembl VEP REST, MANE Select ENST00000281741.9; release 116) and gnomAD v4 frequencies [DB확인]\n")
 lines.append(md_table(
     ["rsid (allele)", "protein", "SIFT", "PolyPhen-2", "CADD", "REVEL", "AlphaMissense", "SpliceAI", "gnomAD exome AF % (hom)"],
     [["rs117463339 C", "p.Ala180Gly", "deleterious 0.00", "probably damaging 0.997", 25.4, 0.276, "0.467 (ambiguous)", 0.00, "2.786 (669)"],

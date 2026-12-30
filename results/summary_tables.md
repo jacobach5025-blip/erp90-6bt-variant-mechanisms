@@ -1,6 +1,6 @@
 # Curated result tables — ERp90 (TXNDC16) 6-BT variant mechanisms (Paper 3)
 
-Gilboda (@gilboda1), Ph.D. · v1.4.0 · 업데이트: 2026-12-30 21:05 KST
+Gilboda (@gilboda1), Ph.D. · v1.4.0 · 업데이트: 2026-12-30 22:35 KST
 
 All values are rebuilt from the shipped JSON files by `scripts/build_results.py`. Grades: [DB확인] public DB/API · [자체분석] direct calculation · [추론] interpretation · [미확인] not verified.
 
@@ -50,7 +50,7 @@ ERp90 closest atom to FAD-C4a: **Lys97 NZ 27.63 Å** (mature 70; 24.8–29.7 Å 
 
 Paired MSA (n = 18,277) sensitivity: A180 97.8%, T186 25.9%, D564 56.9%.
 
-## Table 5. Predictors (Ensembl VEP REST, ENST00000281741) and gnomAD v4 frequencies [DB확인]
+## Table 5. Predictors (Ensembl VEP REST, MANE Select ENST00000281741.9; release 116) and gnomAD v4 frequencies [DB확인]
 
 | rsid (allele) | protein | SIFT | PolyPhen-2 | CADD | REVEL | AlphaMissense | SpliceAI | gnomAD exome AF % (hom) |
 |---|---|---|---|---|---|---|---|---|
@@ -385,4 +385,4 @@ Between the two INTERVAL eQTL variants: slope diff 0.5833, z=5.643, p=1.67e-08; 
 | H3 | D564G partial loss of function (hypomorph) | partially supported (consistent with data) — direct activity needed | D564G β = 46% of A180G; ratio 1.90 vs 3.72 across cohorts; only large local AF3 structural fingerprint (pLDDT −3.92, 1.39 Å) | no residual-activity measurement; A180G/T186P θ/d50 0.56–1.27 indistinguishable from complete loss |
 | H4 | Trx2-specific chaperone/substrate binding or ER-escape defect (T186P surface + A180G buried) | unsupported (untestable) | T186 is a partly exposed turn, A180 buried; Trx2 hydrophobic surface patch (0.335); T186P φ/ψ fingerprint; Trx2 domain asymmetry (static model) | no known pocket/substrate/chaperone (NPB-29 docking failed ipTM 0.16); T186P conservation 17.4%, AlphaMissense 0.118; no N-glycosylation sequon; DKEL-independent |
 
-*업데이트: 2026-12-30 21:05 KST*
+*업데이트: 2026-12-30 22:35 KST*

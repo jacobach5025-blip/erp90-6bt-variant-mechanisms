@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 
-UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-30 21:05 KST"
+UPDATE_TS = os.environ.get("ERP90_UPDATE_TS") or "2026-12-30 22:35 KST"
 VERSION = "1.4.0"
 
 DEFAULT_DATA_DIRS = [
